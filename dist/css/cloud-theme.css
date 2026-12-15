@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/*! cloud-theme v0.1.0 | theme: Domyślny | includes TagBites.UI.Blazor.Bootstrap 0.1.97 (MIT) and Bootstrap (MIT) */
+/*! cloud-theme v0.1.1 | theme: Domyślny | includes TagBites.UI.Blazor.Bootstrap 0.1.97 (MIT) and Bootstrap (MIT) */
 /*!
  * Bootstrap  v5.3.0-alpha2 (https://getbootstrap.com/)
  * Copyright 2011-2023 The Bootstrap Authors
@@ -18310,8 +18310,7 @@ button[class*=btn-]:hover i {
 
 .tw-window.v-card {
   border-radius: 10px;
-  will-change: transfrom, opacity;
-  Aanimation: show-window 3s ease-out forwards;
+  will-change: transform, opacity;
   transition: opacity 0.4s ease-out, transform;
   position: absolute;
   --new-card-margin: 16px;
@@ -18342,21 +18341,6 @@ html[data-bs-theme=dark] .tw-window.v-card {
     transform: scale(0.1);
   }
 }
-@keyframes show-window {
-  0.01% {
-    opacity: 0;
-    transform: translateY(200px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
-  }
-}
-.tw-window:has(+ .tw-window.v-card) {
-  filter: blur(2px);
-  opacity: 1 !important;
-}
-
 .tw-split .tw-window.v-card {
   position: relative;
 }
