@@ -138,6 +138,6 @@ A deliberate change of the look needs a new reference, e.g. `classic.css` after 
 
 1. Update `version` in `package.json` and `CHANGELOG.md`.
 2. Run `npm run build` and `npm test`, then commit `dist` with the sources.
-3. Tag the commit, e.g. `v0.1.0`, and push the tag.
+3. Tag the commit with the version, e.g. `0.1.0`, and push the tag.
 
 jsDelivr serves `@0.1` as the newest `0.1.x` tag. A version range is cached for a while, so a new tag may need a purge at `https://purge.jsdelivr.net/gh/VendoERP/cloud-theme@0.1/dist/css/cloud-theme.min.css`.
