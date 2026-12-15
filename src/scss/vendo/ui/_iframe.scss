@@ -1,0 +1,99 @@
+.v-timeline-diference{
+    height: 100svh!important;
+}
+
+.t-documentation{
+    .tl-split{
+        height: 100%;
+    }
+}
+.t-documentation {
+    display: flex;
+    flex-direction: column;
+    width:100%;
+    flex-wrap: nowrap;
+    height:100%;
+}
+.t-documentation > div{
+    overflow:hidden;
+}
+.t-documentation > div:has(> .tl-split) {
+    flex: 1 1 auto;
+}
+.t-documentation iframe{
+    max-height: 100%;
+    padding: 0 var(--tv-default-margin);
+    padding-bottom: 0;
+}
+.t-documentation .tl-split-panel:has(iframe) div{
+    height:100%;
+    overflow:hidden;
+
+}
+
+.tw-window.t-documentation{
+    iframe{
+      max-height: calc(100vh - 200px);
+    }
+}
+
+
+section:has(>.v-conversation){
+    padding:0px;
+    overflow:hidden;
+    > .v-conversation {
+        padding:0;
+        max-height: 100%;
+    }
+}
+
+.tl:has(.v-task-timeline) {
+    height:100%;
+    display: flex;
+    flex-direction: column;
+}
+.row:has(.v-task-timeline) {
+    height:100%;
+}
+.v-task-timeline{
+    padding:0;
+}
+section section:has(.v-task-timeline){
+    padding:0;
+}
+section div:has(.v-aichat){
+    height:100%;
+}
+div:has(> .v-aichat) {
+  max-height: calc(100% - 47px)!important;
+}
+
+div:not(.tl):has(> div > .v-aichat) {
+  max-height: calc(100% - 47px)!important;
+}
+iframe.v-article-80vh{
+    height: 80vh!important;
+}
+
+.v-docraw{
+    height: 99% !important;
+}
+section div:has(.v-docraw){
+    height:95%;
+}
+
+
+.t-changelog{
+    height: calc(100svh - calc(calc(2 * var(--tv-default-full-margin)) + calc(4 * var(--tv-default-section-padding))))!important;
+}
+
+
+section section:has(section > iframe.t-githistory){
+    .tf-h-100{
+    height:100%;
+    }
+}
+
+.ts-modal .tw-modal .page:has(.v-aichat){
+    height: 100%;
+}

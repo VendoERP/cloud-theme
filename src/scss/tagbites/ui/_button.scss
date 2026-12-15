@@ -1,0 +1,322 @@
+button {
+	@extend .btn;
+}
+.tb-btn-group {
+	@extend .btn-group;
+}
+.tb-form-control-plaintext {
+	@extend .form-control-plaintext;
+}
+
+.tp-button {
+	@extend .btn-outline-secondary;
+	display: flex;
+	padding: 6px 18px;
+	align-items: center;
+	margin: var(--tv-default-margin);
+	overflow: hidden;
+	justify-content: center;
+	color: var(--t-font-color);
+	*:focus {
+		box-shadow: none;
+	}
+	i {
+		/*margin-right: 6px;*/
+		+ div,
+		+ span {
+			//display: inline-block;
+			margin-left: 6px;
+			//width: min-content;
+		}
+	}
+	span{
+		width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap
+	}
+	//border-color: var(--t-border-color);
+	border-radius: var(--button-border-radius);
+}
+.tb-button-group {
+	button {
+		display: inline-flex;
+		align-content: center;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: nowrap;
+		margin-bottom: 6px;
+		min-height: 38px;
+		div {
+			display: inline-block;
+			color: var(--tb-button-color) !important;
+		}
+		i {
+			color: var(--tb-button-color) !important;
+		}
+	}
+}
+.tb-button-group-custom-color {
+	@extend .tb-button-group;
+	button {
+		background-color: var(--tb-button-bg);
+	}
+}
+
+.tb-button-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, 220px);
+	grid-row-gap: 4px;
+	grid-column-gap: 8px;
+	justify-content: center;
+	button {
+		display: grid;
+		grid-template-columns: 50px calc(100% - 50px);
+		padding: 10px;
+		i {
+			font-size: 40px;
+			+ div {
+				margin-left: 0px;
+			}
+		}
+	}
+}
+.tb-button-grid-square {
+	@extend .tb-button-grid;
+	button {
+		grid-template-rows: 146px 72px;
+		grid-template-columns: none;
+		width: 220px;
+		height: 220px;
+		i {
+			font-size: 110px;
+			display: block;
+		}
+		div {
+			display: block;
+		}
+	}
+}
+
+.tl-stack {
+	@extend .row;
+	> button + button {
+		margin-top: 6px;
+	}
+	> * {
+		@extend .col-12;
+	}
+}
+
+.tl-formgroup {
+	//margin-bottom: 1rem;
+	button + button {
+		margin-top: 0px;
+	}
+}
+
+.tl-buttons {
+	@extend .btn-group;
+	@extend .form-control-plaintext;
+	//margin-bottom: 1rem;
+	border-top-width: 0px;
+	border-bottom-width: 0px;
+	width: auto;
+	.tf-checked {
+		@extend .active;
+		font-weight: 500;
+    	color: rgb(108, 117, 125)!important;
+    	background-color: rgb(225 225 225)!important;
+
+	}
+	.tp-button {
+		margin: 0px;
+
+	}
+}
+.tl-formgroup {
+	> .tl-buttons {
+		.tf-checked {
+			color: var(--bs-white)!important;
+			background-color: var(--bs-primary)!important;
+			border: 1px solid var(--t-border-color)!important;
+		}
+		.tp-button {
+			border: 1px solid var(--t-border-color);
+			// min-width: 60px;
+    		flex: 0 1 auto;
+			&:hover{
+				color: var(--bs-white)!important;
+				background-color: var(--bs-primary)!important;
+			}
+		}
+	}
+	.col-auto:has(.tn-toolbox){
+		display: flex;
+		align-items: center;
+		>.tn-toolbox{
+			height: 100%;
+			button{
+				height: 100%;
+			}
+		}
+	}
+}
+.tp-image {
+	@extend .img-fluid;
+	display: block !important;
+}
+
+.tp-button-dropdown {
+	@extend .dropdown-toggle;
+}
+
+.tn-toolbox {
+	button {
+		border: none;
+		&:active,
+		&:focus,
+		&:focus-visible {
+			outline: none !important;
+			border: none !important;
+			box-shadow: none !important;
+		}
+		& + button {
+			margin-top: 0px;
+		}
+	}
+}
+.col-auto .tn-toolbox {
+	/*margin-left: -1rem;*/
+}
+aside {
+	.tn-toolbox {
+		button {
+			color: var(--bs-white);
+		}
+	}
+}
+
+.tl-wrapgrid {
+	display: grid;
+	align-content: center;
+	justify-content: start;
+	align-items: center;
+	justify-items: stretch;
+
+	--grid-layout-gap: 0px;
+	--grid-column-count: 8; /* This gets overridden by an inline style. */
+	--grid-item--min-width: 250px; /* This gets overridden by an inline style. */
+	/**
+	 * Calculated values.
+	 */
+	--gap-count: calc(var(--data-columns) - 1);
+	--total-gap-width: calc(var(--gap-count) * var(--grid-layout-gap));
+	--grid-item--max-width: calc((100% - var(--total-gap-width)) / var(--data-columns));
+	row-gap: 26px;
+    column-gap: 26px;
+    padding: 0 16px !important;
+	grid-template-columns: repeat(auto-fill, minmax(max(var(--grid-item--min-width), var(--grid-item--max-width)), 1fr));
+
+	.tp-button.vstack{
+		max-height: 110px!important; 
+		margin:0!important;
+		i{
+			font-size: 32px;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	.tl-wrapgrid{
+		padding: 0 12px !important;
+		margin-top: 20px !important;
+		.tp-button.vstack{
+			// max-height: 60px!important; 
+			i{
+				font-size: 22px;
+			}
+		}
+	}
+}
+.btn-info, .btn-danger, .btn-success, .btn-primary{
+	color: #ffffff;
+}
+.btn-warning { 
+	color: var(--t-font-color)
+}
+
+
+.tl-wrapgrid > .tp-button.vstack {
+  --bs-btn-bg: var(--bs-body-bg);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-bg: var(--bs-primary-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-bg: var(--bs-primary-bg-subtle);
+  --bs-btn-active-border-color: var(--bs-primary);
+  /* Bootstrap przestawia tekst na biały, gdy przycisk obrysowy
+     wypełnia się na hoverze. Przy jasnym podświetleniu dawało to
+     kontrast 1,09:1 — podpis praktycznie znikał. */
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-active-color: var(--bs-body-color);
+
+  background-color: var(--bs-body-bg) !important;
+  border-color: var(--bs-border-color) !important;  /* było #6c757d */
+  border-radius: var(--bs-border-radius-lg) !important;  /* było 4px */
+  /* cień bez przesunięcia — rozmycie rozchodzi się równo dookoła */
+  box-shadow: 0 0 6px rgba(var(--bs-black-rgb), .12) !important;
+  padding: 16px 12px !important;
+  gap: 10px;
+  justify-content: center;
+  transition: border-color .12s ease, box-shadow .12s ease,
+              background-color .12s ease, color .12s ease !important;
+}
+
+/* Na ciemnym tle cień liczony z --bs-black-rgb jest niewidoczny —
+   tu potrzebna jest czerń z własnym, mocniejszym kryciem. */
+html[data-bs-theme="dark"] .tl-wrapgrid > .tp-button.vstack {
+  box-shadow: 0 0 6px rgba(0, 0, 0, .45) !important;
+}
+
+/* --- Ikona (tylko rozmiar i kolor) --------------------------- */
+.tl-wrapgrid > .tp-button.vstack > i {
+  font-size: 30px;                                  /* było 32px */
+  color: var(--bs-primary) !important;              /* było #0d6efd */
+  transition: transform .12s ease;
+}
+/* #3b71ca na ciemnym tle jest za ciemny — Bootstrap ma na to
+   gotowy, rozjaśniony wariant tego samego koloru. */
+html[data-bs-theme="dark"] .tl-wrapgrid > .tp-button.vstack > i {
+  color: var(--bs-primary-text-emphasis) !important;
+}
+
+/* --- Stany ---------------------------------------------------- */
+.tl-wrapgrid > .tp-button.vstack:hover {
+  background-color: var(--bs-primary-bg-subtle) !important;
+  border-color: var(--bs-primary) !important;
+  box-shadow: 0 0 14px rgba(var(--bs-black-rgb), .20) !important;
+}
+html[data-bs-theme="dark"] .tl-wrapgrid > .tp-button.vstack:hover {
+  box-shadow: 0 0 14px rgba(0, 0, 0, .60) !important;
+}
+.tl-wrapgrid > .tp-button.vstack:hover > i {
+  transform: scale(1.06);
+}
+
+/* podpis zostaje czytelny również pod kursorem i przy kliknięciu */
+.tl-wrapgrid > .tp-button.vstack:hover,
+.tl-wrapgrid > .tp-button.vstack:hover > span,
+.tl-wrapgrid > .tp-button.vstack:active,
+.tl-wrapgrid > .tp-button.vstack:active > span {
+  color: var(--bs-body-color) !important;
+}
+
+.tl-wrapgrid > .tp-button.vstack:active {
+  box-shadow: 0 0 3px rgba(var(--bs-black-rgb), .15) !important;
+}
+
+.tl-wrapgrid > .tp-button.vstack:focus-visible {
+  outline: none;
+  border-color: var(--bs-primary) !important;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color) !important;
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+dist/** linguist-generated=true
+test/fixtures/reference/** linguist-vendored=true
+src/scss/tagbites/** linguist-vendored=true

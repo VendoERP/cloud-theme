@@ -1,0 +1,60 @@
+  
+  
+  
+table.tl {  
+    border-spacing: 0 !important;  
+    border-collapse: collapse !important;  
+    width: 100%;  
+  }  
+  table.tl tr td{  
+   padding: 0;  
+   margin: 0;  
+   vertical-align: top;  
+  }  
+    
+  .tc-widget{  
+    color: var(--t-font-color);
+    padding: var(--tv-default-margin)!important;  
+    border: 1px solid var(--t-border-color);
+    border-radius: var(--t-border-radius);
+    background-color: var(--bs-gray-100) !important;  
+    overflow:hidden;  
+    margin: var(--tv-default-margin) !important;
+  }  
+  .tc-widget * .tp-text {  
+   margin: 2px;  
+   margin-left: 4px;  
+   margin-right: 4px;  
+   line-height: 1; 
+   word-wrap: anywhere; 
+  }  
+    
+  .tc-widget * .tp-image {  
+    padding: 0;  
+    margin: 2px;  
+    margin-left: 4px;  
+    margin-right: 4px;  
+  }  
+  .tc-widget * .tp-image i {  
+    vertical-align: middle;  
+  }  
+  .tc-widget * .tp-progress {  
+    margin: 4px!important;  
+    border-radius: var(--t-border-radius);
+    object-fit: scale-down;
+  }  
+  .tc-widget * .td-chart {  
+    margin: -7px -12px;
+      margin-top: 4px;  
+  }  
+  .tc-widget * .td-datagrid {  
+    margin: 0 -12px -6px -12px;
+    margin-top: 8px;  
+    min-height: 0;  
+  }  
+    
+  div.tl.tl-wrapgrid {  
+    margin-bottom: 6px;  
+    width: 100%;
+  }  
+  

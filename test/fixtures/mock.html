@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<!--
+  Makieta testowa Vendo.Cloud (Vendo Lite) — wierna struktura DOM zebrana z działającej aplikacji 03.12.2026.
+  Parametry adresu:
+    ?view=list | event | invoice      (lista faktur / karta zdarzenia / karta faktury)
+    &theme=light | dark               (data-bs-theme na <html>)
+    &v=base | t | e                  (base = obecny wygląd; t, e = style z ../warianty.js, np. ../../css/vendo-t.css)
+    &<atrybut grupy>=<id>             (wariant grupy, np. &data-vt-wstazka=2; bez parametru — pierwszy wariant)
+    &menu=<id>                        (to samo co &data-vv-menu=<id> — tło lewego menu stylu E)
+  Arkusze ładowane w tej samej kolejności co w aplikacji: Inter, Font Awesome, TagBites, vendo-theme, [wariant].
+-->
+<html lang="en" data-ui-mode="mini" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makieta Vendo.Cloud</title>
+<link rel="stylesheet" href="tagbites.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  :root { --bs-base-bg: #fff; --bs-base-color: #000; }
+  [data-bs-theme=dark] { --bs-base-bg: #000; --bs-base-color: #fff; }
+</style>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.setAttribute('data-bs-theme', q.get('theme') === 'dark' ? 'dark' : 'light');
+  // pakiet: styl z warianty.js (generuje narzedzia/build.py) → plik główny + pliki grup wariantów
+  const style = (window.WARIANTY || []).find(s => s.id === q.get('v'));
+  if (style) {
+    document.write('<link rel="stylesheet" href="../../css/' + style.main + '">');
+    for (const g of style.groups) {
+      document.write('<link rel="stylesheet" href="../../css/' + g.file + '">');
+      const legacy = g.attr === 'data-vv-menu' ? q.get('menu') : null;
+      document.documentElement.setAttribute(g.attr, q.get(g.attr) || legacy || g.variants[0][0]);
+    }
+  }
+</script>
+</head>
+<body>
+<app>
+<div>
+<div class="ts ts-toast"></div>
+
+<!-- ============ GŁÓWNE OKNO: menu boczne + strona z wstążką i zakładkami ============ -->
+<div class="tw tw-window">
+  <aside>
+    <div class="tl tl-stack">
+      <div>
+        <div class="tc tc-widget">
+          <table class="tl tl-grid">
+            <colgroup><col style="width:40px"><col><col style="width:30px"></colgroup>
+            <tr><td class="align-middle" rowspan="2"><span style="display:inline-flex;width:32px;height:32px;border-radius:6px;background:#cddc39;align-items:center;justify-content:center;font-weight:600">CW</span></td>
+                <td><span class="tp tp-text fw-bold">FIRMA</span></td>
+                <td class="text-center align-middle" rowspan="2"><i class="img-fluid fal tp tp-image ms-auto me-auto">&#xf078;</i></td></tr>
+            <tr><td><span class="tp tp-text text-secondary">Czarnecki Wojciech</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="tf-h-100">
+        <input class="te te-search" type="search" placeholder="Szukaj ...">
+        <ul class="tn tn-navbar tf-h-100" id="navbar"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page">
+    <nav>
+      <div class="tn tn-ribbon">
+        <header>
+          <div class="tn tn-toolbox"><button class="justify-content-start"><i class="img-fluid fal fa-lg fw-bold text-primary">&#xf0c9;</i></button></div>
+          <button><i class="img-fluid fal">&#xf078;</i></button>
+          <a class="tf-active">Dokumenty sprzedaży</a>
+          <div class="flex-fill"></div>
+          <button><i class="img-fluid fal text-success fal-2x">&#xf0e8;</i></button>
+          <button><span></span></button>
+          <button><i class="img-fluid fal text-success fal-2x">&#xf108;</i></button>
+          <div class="tn tn-toolbox"></div>
+        </header>
+        <section>
+          <ul>
+            <li><ul>
+              <li><i class="img-fluid fal text-success fal-2x">&#x2b;</i><span>Dodaj dokument</span></li>
+            </ul><footer>Ogólne</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf363;</i><span>Ustaw status</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf279;</i><span>Pokaż na mapie</span></li>
+            </ul><footer>Funkcje</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal fal-2x">&#xf021;</i><span>Odśwież</span></li>
+              <li><i class="img-fluid fal text-danger fal-2x">&#xf0b0;</i><span>Filtry</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf02f;</i><span>Wydruk</span></li>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf1c3;</i><span>Eksport</span></li>
+              <li><i class="img-fluid fal text-primary fal-2x">&#xf68b;</i><span>Podsumowanie</span></li>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf06e;</i><span>Tryb podglądu</span></li>
+            </ul><footer>Widok</footer></li>
+          </ul>
+        </section>
+      </div>
+    </nav>
+
+    <section>
+      <div class="tc tc-workspace tf-h-100">
+        <div class="tc-workspace-bs"></div>
+        <div class="tc tc-tabs">
+          <header>
+            <ul>
+              <li><a>Kalendarz</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li><a>Klient poczty</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li class="tf-active tf-topactive"><a>Dokumenty sprzedaży</a><button><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li><a>Dokumenty zakupu</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li><a>Dokumenty magazynowe</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li><a>Klienci</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+              <li><a>Towary</a><button class="invisible"><i class="img-fluid fal">&#xf00d;</i></button></li>
+            </ul>
+          </header>
+          <section class="d-none"></section>
+          <section>
+            <div class="tc tc-tabs tf-h-100 tf-noborder">
+              <header>
+                <ul>
+                  <li class="tf-active"><a>FV</a></li><li><a>PR</a></li><li><a>ZA</a></li><li><a>ZO</a></li><li><a>AW</a></li><li><a>OF</a></li><li><a>PF</a></li>
+                </ul>
+              </header>
+              <section>
+                <div class="tl tl-grid t-fill-box v-list tf-h-100">
+                  <div class="row tf-h-100">
+                    <div class="col-lg-12 tf-h-100">
+                      <div class="tl tl-split tf-h-100">
+                        <div class="tl-split-panel">
+                          <div class="td td-datagrid tf-fill tf-focusable">
+                            <header><input class="te te-search" type="search" placeholder="Szukaj ..."></header>
+                            <section>
+                              <table>
+                                <colgroup>
+                                  <col style="width:30px"><col style="width:30px"><col style="width:120px"><col style="width:40px"><col style="width:80px"><col style="width:95px"><col style="width:80px"><col><col style="width:40px"><col style="width:110px"><col style="width:110px"><col style="width:75px"><col style="width:110px"><col style="width:90px">
+                                </colgroup>
+                                <thead>
+                                  <tr class="td-datagrid-cols">
+                                    <th class="text-center"><span class="tp tp-checkbox"><span></span></span></th>
+                                    <th class="text-center"><span>Rodzaj ikona</span></th>
+                                    <th><span>Numer</span></th>
+                                    <th class="text-center"><span>Nie wydany</span></th>
+                                    <th class="text-end"><span>Data 2</span></th>
+                                    <th><span>Zlecenie numer</span></th>
+                                    <th><span>Stan realizacji</span></th>
+                                    <th><span>Klient</span></th>
+                                    <th class="text-center"><span>Pracownik 1 awatar</span></th>
+                                    <th class="text-end"><span>Wartość netto</span></th>
+                                    <th class="text-end"><span>Wartość brutto</span></th>
+                                    <th><span>Typ</span></th>
+                                    <th class="text-end"><span>Pozostało do zapłaty</span></th>
+                                    <th class="text-center"></th>
+                                  </tr>
+                                </thead>
+                                <tbody id="rows"></tbody>
+                              </table>
+                            </section>
+                            <footer></footer>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ OKNO KARTY (zdarzenie / faktura) — wstawiane skryptem ============ -->
+<div id="cardhost"></div>
+
+</div>
+</app>
+
+<template id="tpl-event">
+<div class="tw tw-window v-card" style="position:fixed;inset:12px;z-index:100">
+  <div class="page">
+    <nav>
+      <div class="tn tn-ribbon">
+        <header>
+          <button><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i></button>
+          <button><i class="img-fluid fal fal-2x">&#xf078;</i></button>
+          <a class="tf-active">Ogólne</a><a>Flagi</a><a>Działania</a>
+          <span class="flex-fill text-center">4289/ZAD</span>
+          <div class="tn tn-toolbox">
+            <button class="justify-content-start"><i class="img-fluid fal">&#xf2d1;</i></button>
+            <button class="justify-content-start"><i class="img-fluid fal">&#xf00d;</i></button>
+          </div>
+        </header>
+        <section>
+          <ul>
+            <li><ul>
+              <li><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i><span>Zapisz</span></li>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf00c;</i><span>Wykonaj</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf05e;</i><span>Anuluj</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf0c5;</i><span>Utwórz kopię</span></li>
+              <li><i class="img-fluid fal text-danger fal-2x">&#xf1f8;</i><span>Usuń zdarzenie</span></li>
+            </ul><footer>Ogólne</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal fal-2x">&#xf02f;</i><span>Drukuj</span></li>
+            </ul><footer>Wydruk</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf04b;</i><span>Rozpocznij pracę</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf160;</i><span>Priorytet</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf03a;</i><span>Utwórz sprawę</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf093;</i><span>Wyślij maila</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf544;</i><span>Asystent AI</span></li>
+            </ul><footer>Funkcje</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal fal-2x">&#xf095;</i><span>Zadzwoń</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf124;</i><span>Nawiguj</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf075;</i><span>Wyślij chatem</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf064;</i><span>Udostępnij</span></li>
+            </ul><footer>Komunikacja</footer></li>
+          </ul>
+        </section>
+      </div>
+    </nav>
+    <section>
+      <div class="tc tc-workspace tf-h-100">
+        <div class="tc-workspace-bs"></div>
+        <div class="tc-workspace-gr tc-workspace-gr-h">
+          <div class="tc-workspace-it" style="flex:1 1 50%">
+            <div class="tc tc-tabs">
+              <header><ul>
+                <li class="tf-active"><a>Ogólne</a></li><li><a>Załącznik główny</a></li><li><a>Oś czasu</a></li><li><a>Mapa</a></li>
+              </ul></header>
+              <section>
+                <div class="tl tl-stack"><div><div class="tl tl-stack">
+                  <div><div class="tl tl-grid">
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup">
+                        <label class="tp tp-label"><a>Właściciel</a></label>
+                        <div class="tl tl-grid"><div class="row">
+                          <div class="col"><div class="tc tc-input-group">
+                            <input class="te te-lookup" type="text" value="Czarnecki Wojciech"><button>x</button><button>...</button>
+                          </div></div>
+                          <div class="col-auto"><div class="tn tn-toolbox">
+                            <button class="justify-content-start"><i class="img-fluid fal">&#xf133;</i></button>
+                            <button class="justify-content-start"><i class="img-fluid fas text-primary">&#xf007;</i></button>
+                          </div></div>
+                        </div></div>
+                      </div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup">
+                        <label class="tp tp-label"><a>Wpisujący</a></label>
+                        <input class="te te-lookup" type="text" value="Czarnecki Wojciech">
+                      </div></div>
+                    </div>
+                    <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup">
+                      <label class="tp tp-label">Temat</label>
+                      <textarea class="te te-textarea" rows="1">Telefon po ofercie 34/POZ/22/OF</textarea>
+                    </div></div></div>
+                    <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup">
+                      <label class="tp tp-label">Opis</label>
+                      <textarea class="te te-textarea" rows="2">2022-08-30 10:41 [admin] fgsdfg fd sdfg sd</textarea>
+                    </div></div></div>
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup">
+                        <label class="tp tp-label"><a>Klient</a></label>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ALBA EKOPLUS sp.z o.o."><button>x</button><button>...</button></div>
+                      </div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup">
+                        <label class="tp tp-label"><a>Osoba klienta</a></label>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value=""><button>...</button></div>
+                      </div></div>
+                    </div>
+                  </div></div>
+                  <div><div class="tl tl-grid"><div class="row">
+                    <div class="col-lg-4"><div class="tl tl-formgroup">
+                      <label class="tp tp-label">Stan realizacji</label>
+                      <span class="te te-combo form-control text-truncate text-primary"><i class="img-fluid fal text-primary me-2">&#xf044;</i>W realizacji</span>
+                    </div></div>
+                    <div class="col-lg-4"><div class="tl tl-formgroup">
+                      <label class="tp tp-label"><a>Status</a></label>
+                      <span class="te te-combo form-control text-truncate"></span>
+                    </div></div>
+                    <div class="col-lg-4"><div class="tl tl-grid"><div class="row"><div class="col-lg-12"><div class="tl tl-formgroup">
+                      <label class="tp tp-label">Priorytet</label>
+                      <input class="te te-numeric text-end" type="number" value="135">
+                    </div></div></div></div></div>
+                  </div></div></div>
+                  <div><div class="tl tl-grid"><div class="row">
+                    <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Data rozpoczęcia</label><input class="te te-date" type="datetime-local" value="2026-11-30T14:00"></div></div>
+                    <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Data zakończenia</label><input class="te te-date" type="datetime-local" value="2026-11-30T16:00"></div></div>
+                    <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Termin</label><input class="te te-date" type="datetime-local" value="2027-08-14T00:00"></div></div>
+                  </div></div></div>
+                </div></div></div>
+              </section>
+            </div>
+          </div>
+          <div class="tc-workspace-sp tc-workspace-sp-h"></div>
+          <div class="tc-workspace-it" style="flex:1 1 50%">
+            <div class="tc-workspace-gr tc-workspace-gr-v">
+              <div class="tc-workspace-it" style="flex:1 1 50%">
+                <div class="tc tc-tabs">
+                  <header><ul>
+                    <li class="tf-active"><a>Użytkownicy</a></li><li><a>Dokumenty</a></li><li><a>Załączniki</a></li><li><a>Prace</a></li>
+                  </ul></header>
+                  <section>
+                    <div class="tl tl-grid t-fill-box v-list tf-h-100"><div class="row tf-h-100"><div class="col-lg-12 tf-h-100"><div class="tl tl-split tf-h-100"><div class="tl-split-panel">
+                      <div class="td td-datagrid tf-fill tf-focusable">
+                        <header><input class="te te-search" type="search" placeholder="Szukaj ..."></header>
+                        <section><table>
+                          <colgroup><col style="width:120px"><col style="width:90px"><col><col style="width:90px"><col style="width:50px"></colgroup>
+                          <thead><tr class="td-datagrid-cols"><th><span>Użytkownik</span></th><th><span>Login</span></th><th><span>Opis</span></th><th class="text-center"><span>Do wiadomości</span></th><th class="text-center"></th></tr></thead>
+                          <tbody>
+                            <tr class="tf-active"><td>Czarnecki Wojciech</td><td><a>admin</a></td><td></td><td class="text-center"></td>
+                              <td class="td-datagrid-toolbox"><button><i class="img-fluid fal text-success">&#xf00c;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
+                            <tr><td>Kowalski Jan</td><td><a>jkowalski</a></td><td>Handlowiec</td><td class="text-center"></td>
+                              <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
+                          </tbody>
+                        </table></section>
+                        <footer></footer>
+                      </div>
+                    </div></div></div></div></div>
+                  </section>
+                </div>
+              </div>
+              <div class="tc-workspace-sp tc-workspace-sp-v"></div>
+              <div class="tc-workspace-it" style="flex:1 1 50%">
+                <div class="tc tc-tabs">
+                  <header><ul><li class="tf-active tf-topactive"><a>Chat</a></li></ul></header>
+                  <section><div class="td td-webview v-conversation tf-fill" style="padding:12px;color:var(--bs-secondary-color)">(okno czatu — iframe)</div></section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer></footer>
+  </div>
+</div>
+</template>
+
+<template id="tpl-invoice">
+<div class="tw tw-window v-card" style="position:fixed;inset:12px;z-index:100">
+  <div class="page">
+    <nav>
+      <div class="tn tn-ribbon">
+        <header>
+          <button><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i></button>
+          <button><i class="img-fluid fal fal-2x">&#xf078;</i></button>
+          <a class="tf-active">Ogólne</a><a>Działania</a><a>CRM</a>
+          <span class="flex-fill text-center">Faktura VAT 15/POZ/26/FV</span>
+          <div class="tn tn-toolbox">
+            <button class="justify-content-start"><i class="img-fluid fal">&#xf2d1;</i></button>
+            <button class="justify-content-start"><i class="img-fluid fal">&#xf00d;</i></button>
+          </div>
+        </header>
+        <section>
+          <ul>
+            <li><ul>
+              <li><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i><span>Zapisz</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf14a;</i><span>Zamknij</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf0c5;</i><span>Utwórz kopię</span></li>
+              <li><i class="img-fluid fal text-danger fal-2x">&#xf1f8;</i><span>Usuń dokument</span></li>
+            </ul><footer>Ogólne</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf03a;</i><span>Z zamówienia</span></li>
+              <li><i class="img-fluid fal text-success fal-2x">&#x2b;</i><span>Dodaj pozycję</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf56f;</i><span>Import pozycji</span></li>
+              <li><i class="img-fluid fal text-success fal-2x">&#xf0c1;</i><span>Dokumenty skojarzone</span></li>
+            </ul><footer>Pozycje</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal fal-2x">&#xf02f;</i><span>Drukuj</span></li>
+            </ul><footer>Wydruk</footer></li>
+            <li><ul>
+              <li><i class="img-fluid fal text-primary fal-2x">&#xf46d;</i><span>Podsumowanie</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf363;</i><span>Ustaw status</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf0c1;</i><span>Rozlicz</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf080;</i><span>Raport realizacji</span></li>
+              <li><i class="img-fluid fal fal-2x">&#xf544;</i><span>Asystent AI</span></li>
+            </ul><footer>Funkcje</footer></li>
+          </ul>
+        </section>
+      </div>
+    </nav>
+    <section>
+      <div class="tc tc-workspace tf-h-100">
+        <div class="tc-workspace-bs"></div>
+        <div class="tc-workspace-gr tc-workspace-gr-h">
+          <div class="tc-workspace-it" style="flex:0 0 30%">
+            <div class="tc tc-tabs">
+              <header><ul><li class="tf-active"><a>Ogólne</a></li><li><a>Rozrachunki</a></li><li><a>Dane kontrahenta</a></li></ul></header>
+              <section style="overflow:auto">
+                <div class="tl tl-stack">
+                  <div>
+                    <div class="tc tc-group-header"><span>Dane kontrahenta</span></div>
+                    <div class="tl tl-stack">
+                      <div><div class="tl tl-formgroup"><label class="tp tp-label"><a>Nabywca</a></label>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ABIS Sp. z o.o."><button>x</button><button>...</button></div></div></div>
+                      <div><div class="tl tl-formgroup"><label class="tp tp-label"><a>Odbiorca</a></label>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ABIS Sp. z o.o."><button>x</button><button>...</button></div></div></div>
+                    </div>
+                  </div>
+                  <div><div class="tl tl-grid">
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Data wystawiania</label><input class="te te-date" type="date" value="2026-10-31"></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Data sprzedaży</label><input class="te te-date" type="date" value="2026-10-31"></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Data płatności</label><input class="te te-date" type="date" value="2026-11-30"></div></div>
+                      <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Dni do zapłaty</label><input class="te te-numeric text-end" type="number" value="30"></div></div>
+                      <div class="col-lg-4"><div class="tl tl-formgroup"><label class="tp tp-label">Forma płatności</label><span class="te te-combo form-control text-truncate">przelew</span></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Magazyn</label><input class="te te-text" type="text" value="Magazyn Główny"></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Obrót magazynowy</label><span class="te te-combo form-control text-truncate text-success">Wydany</span></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Numer</label><span class="te te-combo form-control text-truncate">15/POZ/26/FV</span></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Stan realizacji</label><span class="te te-combo form-control text-truncate text-primary"><i class="img-fluid fal text-primary me-2">&#xf044;</i>W buforze</span></div></div>
+                    </div>
+                    <div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Waluta</label><span class="te te-combo form-control text-truncate">PLN</span></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Podrodzaj</label><span class="te te-combo form-control text-truncate">Kraj</span></div></div>
+                    </div>
+                    <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup"><label class="tp tp-label">Pozostało do zapłaty</label>
+                      <div class="tc tc-input-group"><input class="te te-numeric text-end" type="text" value="797,04"><span class="input-group-text">PLN</span></div></div></div></div>
+                  </div></div>
+                  <div>
+                    <div class="tc tc-group-header"><span>Pozostałe</span></div>
+                    <div class="tl tl-grid"><div class="row">
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Grupa cenowa</label><span class="te te-combo form-control text-truncate">2. Hurtowa</span></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Oddział</label><input class="te te-text" type="text" value="Firma sp.z o.o."></div></div>
+                    </div></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="tc-workspace-sp tc-workspace-sp-h"></div>
+          <div class="tc-workspace-it" style="flex:1 1 70%">
+            <div class="tc tc-tabs">
+              <header><ul><li class="tf-active"><a>Pozycje</a></li><li><a>Rozliczenia</a></li></ul></header>
+              <section>
+                <div class="tl tl-grid t-fill-box v-list tf-h-100"><div class="row tf-h-100"><div class="col-lg-12 tf-h-100"><div class="tl tl-split tf-h-100"><div class="tl-split-panel">
+                  <div class="td td-datagrid tf-fill tf-focusable">
+                    <header><input class="te te-search" type="search" placeholder="Szukaj ..."></header>
+                    <section><table>
+                      <colgroup><col style="width:30px"><col style="width:40px"><col style="width:220px"><col><col style="width:80px"><col style="width:100px"><col style="width:110px"><col style="width:90px"></colgroup>
+                      <thead><tr class="td-datagrid-cols"><th class="text-center"><span class="tp tp-checkbox"><span></span></span></th><th class="text-end"><span>Lp</span></th><th><span>Towar</span></th><th><span>Nazwa</span></th><th class="text-end"><span>Ilość</span></th><th class="text-end"><span>Cena netto</span></th><th class="text-end"><span>Wartość netto</span></th><th></th></tr></thead>
+                      <tbody>
+                        <tr class="tf-active"><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">1</td><td><a>KEAN - Rozrusznik KEAN</a></td><td class="fw-bold"><a>Rozrusznik KEAN</a></td><td class="text-end"><a>2 szt</a></td><td class="text-end">324,00 PLN</td><td class="text-end">648,00 PLN</td>
+                          <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf0c5;</i></button><button><i class="img-fluid fal text-danger">&#xf1f8;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
+                        <tr><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">2</td><td><a>FILTR-01 - Filtr oleju</a></td><td class="fw-bold"><a>Filtr oleju</a></td><td class="text-end"><a>10 szt</a></td><td class="text-end">18,50 PLN</td><td class="text-end">185,00 PLN</td>
+                          <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf0c5;</i></button><button><i class="img-fluid fal text-danger">&#xf1f8;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
+                      </tbody>
+                    </table></section>
+                    <footer></footer>
+                  </div>
+                </div></div></div></div></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer></footer>
+  </div>
+</div>
+</template>
+
+<script>
+  // menu boczne
+  const groups = ['Ogólne','Dokumenty','Sprzedaż','Zakupy','Magazyn','Kartoteki','Płatności','CRM','Projekty','Produkcja','Serwis','Analizy','Księga handlowa','Środki trwałe','Kadry i płace','Administracja','Pomoc'];
+  const nb = document.getElementById('navbar');
+  nb.innerHTML = '<li><span>Ulubione<i class="img-fluid fal me-2">&#xf078;</i></span><ul>'
+    + '<li><a><i class="img-fluid fal">&#xf005;</i><span>Marek</span></a></li>'
+    + '<li><a><i class="img-fluid fal">&#xf0ae;</i><span>Moje Akceptacje</span></a></li>'
+    + '<li><a><i class="img-fluid fal">&#xf080;</i><span>Pulpit menadżerski</span></a></li></ul></li>'
+    + groups.map(g => '<li><span>' + g + '<i class="img-fluid fal me-2">&#xf054;</i></span></li>').join('');
+
+  // wiersze listy faktur
+  const data = [
+    ['489/KRA/26/FV','01-12-2026','Zamknięty','success','CFI Systemy Informatyczne sp. z o.o.','LB','1 000,00 EUR','1 000,00 EUR','0,00 EUR',1],
+    ['488/KRA/26/FV','01-12-2026','Zamknięty','success','CFI Systemy Informatyczne sp. z o.o.','LB','1 000,00 EUR','1 230,00 EUR','0,00 EUR',1],
+    ['16/POZ/26/FV','22-11-2026','W buforze','primary','BS ELECTRIC S.C. BARTŁOMIEJ ZIELONKA, SEBASTIAN','WC','780,00 PLN','959,40 PLN','959,40 PLN',1],
+    ['15/POZ/26/FV','31-10-2026','W buforze','primary','ABIS Sp. z o.o.','JK','648,00 PLN','797,04 PLN','797,04 PLN',0],
+    ['14/POZ/26/FV','31-10-2026','W buforze','primary','ABIS Sp. z o.o.','JK','648,00 PLN','797,04 PLN','797,04 PLN',0],
+    ['12/POZ/26/FV','27-10-2026','W buforze','primary','VERCOM SPÓŁKA AKCYJNA','AJ','1 217,38 PLN','1 497,38 PLN','1 497,38 PLN',1],
+    ['487/KRA/26/FV','16-10-2026','Zamknięty','success','VERCOM SPÓŁKA AKCYJNA','AJ','5 570,63 PLN','6 851,87 PLN','6 851,87 PLN',0],
+    ['486/KRA/26/FV','15-10-2026','Zamknięty','success','BANK POLSKA KASA OPIEKI - SPÓŁKA AKCYJNA','JN','3 515,53 PLN','4 324,10 PLN','4 324,10 PLN',0],
+    ['485/KRA/26/FV','15-10-2026','Zamknięty','success','BUDIMEX SPÓŁKA AKCYJNA','JK','3 264,12 PLN','4 014,87 PLN','4 014,87 PLN',0],
+    ['484/KRA/26/FV','14-10-2026','Zamknięty','success','ORANGE POLSKA SPÓŁKA AKCYJNA','JN','9 600,01 PLN','11 808,01 PLN','11 808,01 PLN',0],
+    ['483/KRA/26/FV','14-10-2026','Zamknięty','success','ORANGE POLSKA SPÓŁKA AKCYJNA','JN','6 590,89 PLN','8 106,79 PLN','8 106,79 PLN',0],
+    ['482/KRA/26/FV','14-10-2026','Zamknięty','success','LPP SPÓŁKA AKCYJNA','JK','9 705,91 PLN','11 938,27 PLN','11 938,27 PLN',0],
+    ['481/KRA/26/FV','13-10-2026','Zamknięty','success','VERCOM SPÓŁKA AKCYJNA','AJ','9 242,27 PLN','11 367,99 PLN','11 367,99 PLN',0],
+    ['480/KRA/26/FV','13-10-2026','Zamknięty','success','CD PROJEKT RED SPÓŁKA AKCYJNA','WC','7 551,41 PLN','9 288,23 PLN','9 288,23 PLN',0],
+    ['479/KRA/26/FV','12-10-2026','Zamknięty','success','SYNEKTIK SPÓŁKA AKCYJNA','MW','8 457,54 PLN','10 402,77 PLN','10 402,77 PLN',0],
+    ['478/KRA/26/FV','12-10-2026','Zamknięty','success','LPP SPÓŁKA AKCYJNA','JK','5 044,62 PLN','6 204,88 PLN','6 204,88 PLN',0],
+    ['477/KRA/26/FV','09-10-2026','Zamknięty','success','"AB SPÓŁKA AKCYJNA"','MW','4 030,36 PLN','4 957,34 PLN','4 957,34 PLN',0],
+  ];
+  const av = {LB:'#7bd389',WC:'#e88fd0',JK:'#8f9ff0',AJ:'#6f7fe0',JN:'#f0a07a',MW:'#c58ff0'};
+  document.getElementById('rows').innerHTML = data.map((r, i) =>
+    '<tr' + (i === 0 ? ' class="tf-active"' : '') + '>'
+    + '<td class="text-center"><span class="tp tp-checkbox"><span></span></span></td>'
+    + '<td class="text-center"><svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#3b71ca"/><text x="8" y="11" font-size="6" fill="#fff" text-anchor="middle">FV</text></svg></td>'
+    + '<td class="fw-bold"><a>' + r[0] + '</a></td>'
+    + '<td class="text-center">' + (r[9] ? '<i class="img-fluid fal text-danger">&#xf321;</i>' : '') + '</td>'
+    + '<td class="text-end">' + r[1] + '</td>'
+    + '<td></td>'
+    + '<td><a><i class="img-fluid fal text-' + r[3] + '">' + (r[3] === 'success' ? '&#xf14a;' : '&#xf044;') + '</i><span><span class="tp tp-badge bg-' + r[3] + '">' + r[2] + '</span></span></a></td>'
+    + '<td><a>' + r[4] + '</a></td>'
+    + '<td class="text-center"><span class="rounded-circle" style="display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;font-size:8px;color:#fff;background:' + av[r[5]] + '">' + r[5] + '</span></td>'
+    + '<td class="text-end">' + r[6] + '</td>'
+    + '<td class="text-end">' + r[7] + '</td>'
+    + '<td><span class="tp tp-badge bg-warning">Dokument</span></td>'
+    + '<td class="text-end' + (r[8].startsWith('0,00') ? '' : ' text-danger') + '">' + r[8] + '</td>'
+    + '<td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf56f;</i></button><button><i class="img-fluid fal">&#xf0c5;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td>'
+    + '</tr>').join('');
+
+  // widok karty
+  const view = q.get('view') || 'list';
+
+  // ?view=mlist — lista w trybie mobilnym (budowa zebrana z aplikacji 04.12.2026, okno < 768 px):
+  // jeden <tbody> na rekord; wiersz: td.text-center (checkbox) + td.td-datagrid-details > table > tbody > tr > td etykieta / td.text-end wartość.
+  // Zaznaczony rekord: tbody.tf-active. Pod listą stopka ze stronicowaniem (nav.tn.tn-pagination).
+  if (view === 'mlist') {
+    // w aplikacji na telefonie menu boczne jest schowane — makieta też je chowa
+    document.querySelector('app > div > .tw-window > aside').style.display = 'none';
+    const tbl = document.querySelector('#rows').closest('table');
+    const v = (l, val, cls) => '<tr><td>' + l + '</td><td class="text-end' + (cls ? ' ' + cls : '') + '">' + val + '</td></tr>';
+    tbl.innerHTML = data.slice(0, 8).map((r, i) =>
+      '<tbody' + (i === 1 ? ' class="tf-active"' : '') + '><tr>'
+      + '<td class="text-center"><span class="tp tp-checkbox"><span></span></span></td>'
+      + '<td class="td-datagrid-details"><table><colgroup><col style="width: 100px;"><col style="width: 100%;"></colgroup><tbody>'
+      + v('Rodzaj ikona', '<svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#3b71ca"/><text x="8" y="11" font-size="6" fill="#fff" text-anchor="middle">FV</text></svg>', 'text-primary')
+      + v('Numer', '<a>' + r[0] + '</a>', 'fw-bold text-primary')
+      + v('Nie wydany', r[9] ? '<i class="img-fluid fal text-danger">&#xf321;</i>' : '')
+      + v('Data 2', r[1])
+      + v('Stan realizacji', '<a><i class="img-fluid fal text-' + r[3] + ' me-1">' + (r[3] === 'success' ? '&#xf14a;' : '&#xf044;') + '</i><span><span class="tp tp-badge bg-' + r[3] + '">' + r[2] + '</span></span></a>')
+      + v('Klient', '<a>' + r[4] + '</a>')
+      + v('Pracownik 1 awatar', '<span class="rounded-circle" style="display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;font-size:8px;color:#fff;background:' + av[r[5]] + '">' + r[5] + '</span>')
+      + v('Wartość netto', r[6])
+      + v('Wartość brutto', r[7])
+      + v('Typ', '<span class="tp tp-badge bg-warning">Dokument</span>')
+      + v('Pozostało do zapłaty', r[8], r[8].startsWith('0,00') ? '' : 'text-danger')
+      + '</tbody></table></td></tr></tbody>').join('');
+    const foot = tbl.closest('.td-datagrid').querySelector(':scope > footer');
+    foot.innerHTML = '<nav class="tn tn-pagination"><ul><li class="tf-active"><a>1</a></li><li><a>2</a></li><li><a>3</a></li><li><a>4</a></li><li><a>5</a></li><li><a>…</a></li><li><a>13</a></li><li><a>&gt;</a></li></ul></nav>';
+  }
+  if (view === 'event' || view === 'invoice') {
+    // W aplikacji karta przykrywa okno główne — tu je chowamy, żeby nie prześwitywało.
+    document.querySelector('app > div > .tw-window').style.display = 'none';
+    document.getElementById('cardhost').appendChild(document.getElementById('tpl-' + view).content.cloneNode(true));
+    const w = document.querySelector('#cardhost .tw-window');
+    w.style.zIndex = 2000; w.style.background = 'var(--bs-body-bg)';
+  }
+</script>
+</body>
+</html>

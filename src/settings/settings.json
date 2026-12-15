@@ -1,0 +1,1508 @@
+{
+  "sections": [
+    {
+      "name": "Ogólne",
+      "column": 1,
+      "groups": [
+        {
+          "name": "Paleta",
+          "settings": [
+            {
+              "key": "palette",
+              "label": "Paleta (jasny i ciemny)",
+              "preview": "palette",
+              "options": [
+                [
+                  "bootstrap",
+                  "Bootstrap 5"
+                ],
+                [
+                  "minty",
+                  "Minty — pastelowa (Bootswatch)"
+                ],
+                [
+                  "catppuccin",
+                  "Catppuccin Latte / Mocha — pastelowa"
+                ],
+                [
+                  "nord",
+                  "Nord — stonowana, chłodna"
+                ],
+                [
+                  "quartz",
+                  "Quartz — cukierkowa (Bootswatch)"
+                ],
+                [
+                  "vapor",
+                  "Vapor — neonowa (Bootswatch)"
+                ],
+                [
+                  "dracula",
+                  "Dracula / Alucard — neonowa"
+                ],
+                [
+                  "flatly",
+                  "Flatly — płaska (Bootswatch)"
+                ],
+                [
+                  "cosmo",
+                  "Cosmo — żywa (Bootswatch)"
+                ],
+                [
+                  "pulse",
+                  "Pulse — fioletowa (Bootswatch)"
+                ],
+                [
+                  "united",
+                  "United — Ubuntu (Bootswatch)"
+                ],
+                [
+                  "solar",
+                  "Solarized (Bootswatch Solar)"
+                ],
+                [
+                  "material",
+                  "Material — Google (MUI)"
+                ],
+                [
+                  "fluent",
+                  "Fluent 2 — Microsoft"
+                ]
+              ],
+              "hideWhen": {
+                "app-colors": [
+                  "vendo"
+                ]
+              }
+            },
+            {
+              "key": "app-colors",
+              "label": "Paleta i kolory statusów",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "vendo",
+                  "Kolory aplikacji Vendo"
+                ]
+              ],
+              "hint": "Kolory aplikacji Vendo zamiast palety motywu (np. plakietki, ikony rodzajów). Tekst w kolorze akcentu i statusu jest ciemniejszy niż wypełnienie. Ikony w kolorze statusu (zielone, żółte, czerwone, niebieskie SVG) mają kolor aplikacji. Zastępuje ustawienie „Paleta (jasny i ciemny)”."
+            }
+          ]
+        },
+        {
+          "name": "Czcionka",
+          "settings": [
+            {
+              "key": "font",
+              "label": "Czcionka",
+              "options": [
+                [
+                  "inter",
+                  "Inter"
+                ],
+                [
+                  "segoe",
+                  "Segoe UI Variable"
+                ],
+                [
+                  "system",
+                  "Systemowa"
+                ]
+              ]
+            },
+            {
+              "key": "digits",
+              "label": "Cyfry",
+              "options": [
+                [
+                  "proportional",
+                  "Proporcjonalne"
+                ],
+                [
+                  "tabular",
+                  "Tabelaryczne"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Kolory i kształty",
+          "settings": [
+            {
+              "key": "text-colors",
+              "label": "Kolory tekstu, linii i tła",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "neutral",
+                  "Neutralne szarości, ciemniejszy tekst"
+                ]
+              ],
+              "hint": "Tekst, etykiety, ikony, nieaktywne zakładki, najechanie, lupa i tor w neutralnych szarościach, tekst ciemniejszy. Tekst i linie frameworka w tych samych kolorach. W trybie ciemnym ciemniejsze tło kart."
+            },
+            {
+              "key": "radius",
+              "label": "Zaokrąglenie",
+              "options": [
+                [
+                  "medium",
+                  "Średnie — pola 8, okienka 10, combo 6, panele 12, kalendarz 7 px"
+                ],
+                [
+                  "small",
+                  "Małe — pola 4, okienka 6, combo 2, panele 6, kalendarz 3 px"
+                ],
+                [
+                  "large",
+                  "Duże — pola 12, okienka 14, combo 10, panele 18, kalendarz 11 px"
+                ],
+                [
+                  "none",
+                  "Bez zaokrągleń — pola 0, okienka 0, combo 0, panele 0, kalendarz 0 px"
+                ]
+              ]
+            },
+            {
+              "key": "radius-scale",
+              "label": "Skala zaokrągleń",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "graded",
+                  "Stopniowane 4 / 6 / 8 / 10 px"
+                ]
+              ],
+              "hint": "Przyciski, menu i Szukaj nad listą 6 px, pozycje i przyciski w polu 4 px, tory i okienka 8 px, panele 10 px, pole wyboru 4 px."
+            },
+            {
+              "key": "shadows",
+              "label": "Cienie",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "floating-only",
+                  "Tylko na warstwach pływających"
+                ]
+              ],
+              "hint": "Przyciski, firma i użytkownik w menu, panele i kafle bez cienia (także po najechaniu). Okno karty ma cień warstwy pływającej: obwódka 1 px i cień 24 px zamiast szarej poświaty. Listy rozwijane bez zmian."
+            }
+          ]
+        },
+        {
+          "name": "Tło aplikacji",
+          "settings": [
+            {
+              "key": "app-background",
+              "label": "Tło aplikacji",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "framed",
+                  "Prawie białe, wyraźniejsze ramki"
+                ],
+                [
+                  "muted",
+                  "Stonowane"
+                ],
+                [
+                  "cool",
+                  "Chłodne"
+                ],
+                [
+                  "light",
+                  "Jasne"
+                ]
+              ]
+            },
+            {
+              "key": "workspace-spacing",
+              "label": "Obszar roboczy i panel okna",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "framework",
+                  "Marginesy 10 px, panel bez poświaty"
+                ]
+              ],
+              "hint": "Margines obszaru 10 px, dopełnienie pola okna głównego 10 px, panel okna głównego zaokrąglony 10 px bez poświaty po najechaniu."
+            },
+            {
+              "key": "phone-list-background",
+              "label": "Tło listy na telefonie",
+              "options": [
+                [
+                  "white",
+                  "Białe"
+                ],
+                [
+                  "gray",
+                  "Szare (fiszki na szarym tle)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tło formularza",
+          "settings": [
+            {
+              "key": "form-background",
+              "label": "Tło formularza",
+              "options": [
+                [
+                  "none",
+                  "Białe"
+                ],
+                [
+                  "light-gray",
+                  "Jasnoszare (pola białe)"
+                ],
+                [
+                  "glow-left",
+                  "Poświata z lewego górnego rogu"
+                ],
+                [
+                  "glow-right",
+                  "Poświata z prawego górnego rogu"
+                ],
+                [
+                  "haze",
+                  "Mgiełka (jak menu boczne)"
+                ],
+                [
+                  "mesh",
+                  "Mesh lawendowy"
+                ]
+              ],
+              "hint": "Przy tle innym niż białe zmienia się też: • tapeta formularzy i okna głównego (obszar wokół kart i list) jest biała — ustawienie „Tło aplikacji” nie jest wtedy brane pod uwagę; • linia pod tytułami groupboxów i podgrup jest ciemniejsza (wyraźniejsza na tle); • tory tabulatorów formularza i przełączników Nie / – / Tak są ciemniejsze, z obwódką, a aktywna pozycja z cieniem; • panel filtrów nie ma własnego tła."
+            },
+            {
+              "key": "form-background-mode",
+              "label": "Tło formularza widoczne",
+              "options": [
+                [
+                  "both",
+                  "W jasnym i ciemnym"
+                ],
+                [
+                  "dark-only",
+                  "Tylko w trybie ciemnym"
+                ]
+              ],
+              "hint": "„Tylko w trybie ciemnym”: w trybie jasnym formularze zostają białe.",
+              "hideWhen": {
+                "form-background": [
+                  "none"
+                ]
+              }
+            },
+            {
+              "key": "glow-color",
+              "label": "Kolor poświaty",
+              "options": [
+                [
+                  "accent",
+                  "Akcent palety (primary)"
+                ],
+                [
+                  "sea",
+                  "Morski (info)"
+                ],
+                [
+                  "mint",
+                  "Miętowy (success)"
+                ],
+                [
+                  "lavender",
+                  "Lawendowy"
+                ],
+                [
+                  "cyan",
+                  "Cyjan (błękit)"
+                ],
+                [
+                  "amber",
+                  "Bursztynowy (warning)"
+                ],
+                [
+                  "peach",
+                  "Brzoskwiniowy"
+                ],
+                [
+                  "graphite",
+                  "Grafitowy (neutralny)"
+                ]
+              ],
+              "hint": "Kolor, od którego zaczyna się poświata i mgiełka (ustawienie „Tło formularza”); dalej zawsze przechodzi w biel. Kolory z palety.",
+              "hideWhen": {
+                "form-background": [
+                  "none",
+                  "light-gray",
+                  "mesh"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Okno karty",
+          "settings": [
+            {
+              "key": "window-title",
+              "label": "Tytuł okna",
+              "options": [
+                [
+                  "plain",
+                  "Sam napis"
+                ],
+                [
+                  "badge",
+                  "W plakietce z obwódką"
+                ],
+                [
+                  "accent-badge",
+                  "W plakietce w kolorze akcentu"
+                ],
+                [
+                  "accent-text",
+                  "W kolorze akcentu — sam tekst"
+                ],
+                [
+                  "gray-background",
+                  "Na szarym tle, bez obwódki"
+                ]
+              ]
+            },
+            {
+              "key": "top-bar",
+              "label": "Pasek u góry okna i tytuł okna",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "plain-title",
+                  "Pasek 40 px, tytuł jako zwykły napis"
+                ]
+              ],
+              "hint": "Pasek nad wstążką i pasek okna 40 px (standardowo 39 / 38 / 44), przyciski paska w kolorze tekstu drugorzędnego. Tytuł okna karty jako zwykły napis od lewej, bez plakietki."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Formularze",
+      "column": 2,
+      "groups": [
+        {
+          "name": "Zakładki formularza i rodzaje dokumentów",
+          "settings": [
+            {
+              "key": "tab-strips",
+              "label": "Zakładki kart i rodzaje dokumentów",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "underline",
+                  "Pasek z linią, aktywna zakładka podkreślona"
+                ]
+              ],
+              "hint": "Pasek na całą szerokość z linią pod spodem, zakładki 36 px (rodzaje 32 px, napis 13 px), aktywna w kolorze tekstu, kreska pod kursorem. Zastępuje ustawienie „Zakładki”."
+            },
+            {
+              "key": "form-tabs",
+              "label": "Zakładki",
+              "options": [
+                [
+                  "pills",
+                  "Pigułki"
+                ],
+                [
+                  "underline",
+                  "Podkreślenie"
+                ],
+                [
+                  "gray-pills",
+                  "Szare pigułki, bez toru"
+                ]
+              ],
+              "hideWhen": {
+                "tab-strips": [
+                  "underline"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Groupboxy (np. Schemat widoku, Dane kontrahenta)",
+          "settings": [
+            {
+              "key": "group-title-style",
+              "label": "Rodzaj tytułu",
+              "options": [
+                [
+                  "line",
+                  "Z linią"
+                ],
+                [
+                  "accent-line",
+                  "Z linią w kolorze akcentu"
+                ],
+                [
+                  "gray-bar",
+                  "Belka szara"
+                ],
+                [
+                  "blue-bar",
+                  "Belka niebieska"
+                ],
+                [
+                  "none",
+                  "Bez wyróżnienia"
+                ]
+              ]
+            },
+            {
+              "key": "group-title-text",
+              "label": "Napis tytułu",
+              "options": [
+                [
+                  "caps-bold",
+                  "Wersaliki pogrubione"
+                ],
+                [
+                  "caps",
+                  "Wersaliki niepogrubione"
+                ],
+                [
+                  "bold",
+                  "Normalny tekst pogrubiony"
+                ],
+                [
+                  "regular",
+                  "Normalny tekst niepogrubiony"
+                ]
+              ]
+            },
+            {
+              "key": "group-title-size",
+              "label": "Wielkość napisu",
+              "options": [
+                [
+                  "11",
+                  "11 px"
+                ],
+                [
+                  "12",
+                  "12 px"
+                ],
+                [
+                  "13",
+                  "13 px"
+                ],
+                [
+                  "14",
+                  "14 px"
+                ],
+                [
+                  "15",
+                  "15 px"
+                ]
+              ]
+            },
+            {
+              "key": "group-title-gap",
+              "label": "Odstęp nad tytułem",
+              "options": [
+                [
+                  "0",
+                  "Mały"
+                ],
+                [
+                  "4",
+                  "Średni — +4 px"
+                ],
+                [
+                  "8",
+                  "Duży — +8 px"
+                ]
+              ]
+            },
+            {
+              "key": "group-title-mark",
+              "label": "Kreska przed nazwą",
+              "options": [
+                [
+                  "dash",
+                  "Niebieska kreska"
+                ],
+                [
+                  "none",
+                  "Bez kreski"
+                ]
+              ]
+            },
+            {
+              "key": "group-bars",
+              "label": "Tytuły i paski grup formularza",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "gray-bars",
+                  "Tytuł sekcji z linią, grupy na szarym pasku"
+                ]
+              ],
+              "hint": "Tytuł sekcji (np. „Dane kontrahenta”) 16 px z linią w kolorze obwódek. Tytuł grupy na szarym pasku 13 px z zaokrągleniem 6 px, 8 px nad paskiem i 4 px pod nim. Grupa z dopełnieniem 10 px i rogami 6 px jak we frameworku."
+            }
+          ]
+        },
+        {
+          "name": "Podgrupy (grupa w grupie, np. Samochody)",
+          "settings": [
+            {
+              "key": "subgroup-title-style",
+              "label": "Rodzaj tytułu",
+              "options": [
+                [
+                  "line",
+                  "Z linią"
+                ],
+                [
+                  "accent-line",
+                  "Z linią w kolorze akcentu"
+                ],
+                [
+                  "gray-bar",
+                  "Belka szara"
+                ],
+                [
+                  "blue-bar",
+                  "Belka niebieska"
+                ],
+                [
+                  "none",
+                  "Bez wyróżnienia"
+                ]
+              ]
+            },
+            {
+              "key": "subgroup-title-text",
+              "label": "Napis tytułu",
+              "options": [
+                [
+                  "caps-bold",
+                  "Wersaliki pogrubione"
+                ],
+                [
+                  "caps",
+                  "Wersaliki niepogrubione"
+                ],
+                [
+                  "bold",
+                  "Normalny tekst pogrubiony"
+                ],
+                [
+                  "regular",
+                  "Normalny tekst niepogrubiony"
+                ]
+              ]
+            },
+            {
+              "key": "subgroup-title-size",
+              "label": "Wielkość napisu",
+              "options": [
+                [
+                  "11",
+                  "11 px"
+                ],
+                [
+                  "12",
+                  "12 px"
+                ],
+                [
+                  "13",
+                  "13 px"
+                ],
+                [
+                  "14",
+                  "14 px"
+                ],
+                [
+                  "15",
+                  "15 px"
+                ]
+              ]
+            },
+            {
+              "key": "subgroup-title-gap",
+              "label": "Odstęp nad tytułem",
+              "options": [
+                [
+                  "0",
+                  "Mały"
+                ],
+                [
+                  "4",
+                  "Średni — +4 px"
+                ],
+                [
+                  "8",
+                  "Duży — +8 px"
+                ]
+              ]
+            },
+            {
+              "key": "subgroup-title-mark",
+              "label": "Kreska przed nazwą",
+              "options": [
+                [
+                  "none",
+                  "Bez kreski"
+                ],
+                [
+                  "dash",
+                  "Niebieska kreska"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pola",
+          "settings": [
+            {
+              "key": "fields",
+              "label": "Pola",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "solid-border",
+                  "Jednolita ramka"
+                ],
+                [
+                  "dark-border",
+                  "Ciemniejsza ramka 3:1"
+                ]
+              ]
+            },
+            {
+              "key": "field-style",
+              "label": "Pola, etykiety i przyciski",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "gray-border",
+                  "Szare ramki, fokus z poświatą 3 px"
+                ]
+              ],
+              "hint": "Szare ramki pól, fokus z poświatą 3 px, ramka pola wyboru o kontraście 3,8 : 1, jaśniejsza podpowiedź, etykieta 18 px bez rozstrzelenia, przycisk 12 px od boków. Zastępuje ustawienia „Kolor obramowania” i „Kolor wypełnienia”."
+            },
+            {
+              "key": "field-border",
+              "label": "Kolor obramowania",
+              "color": true,
+              "options": [
+                [
+                  "default",
+                  "Szary"
+                ],
+                [
+                  "light",
+                  "Jaśniejszy"
+                ],
+                [
+                  "dark",
+                  "Ciemniejszy (3:1)"
+                ],
+                [
+                  "blue",
+                  "Niebieskawy"
+                ]
+              ],
+              "hideWhen": {
+                "field-style": [
+                  "gray-border"
+                ]
+              }
+            },
+            {
+              "key": "field-fill",
+              "label": "Kolor wypełnienia",
+              "color": true,
+              "options": [
+                [
+                  "default",
+                  "Białe"
+                ],
+                [
+                  "gray",
+                  "Jasnoszare"
+                ],
+                [
+                  "blue",
+                  "Lekko niebieskie"
+                ]
+              ],
+              "hideWhen": {
+                "field-style": [
+                  "gray-border"
+                ]
+              }
+            },
+            {
+              "key": "field-height",
+              "label": "Wysokość pola (wewnątrz)",
+              "options": [
+                [
+                  "26",
+                  "26 px"
+                ],
+                [
+                  "28",
+                  "28 px"
+                ],
+                [
+                  "30",
+                  "30 px"
+                ],
+                [
+                  "32",
+                  "32 px"
+                ],
+                [
+                  "34",
+                  "34 px"
+                ]
+              ]
+            },
+            {
+              "key": "field-gap",
+              "label": "Odstęp między polami",
+              "options": [
+                [
+                  "24",
+                  "24 px"
+                ],
+                [
+                  "28",
+                  "28 px"
+                ],
+                [
+                  "30",
+                  "30 px"
+                ],
+                [
+                  "34",
+                  "34 px"
+                ],
+                [
+                  "40",
+                  "40 px"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wartości logiczne i trójstanowe",
+          "settings": [
+            {
+              "key": "toggle-style",
+              "label": "Przełącznik Nie / – / Tak",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "field",
+                  "Jak pole formularza"
+                ]
+              ],
+              "hint": "Jak pole formularza: tło i ramka pola, segment 26 px, wybrany — 10 % koloru tekstu, bez cienia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Listy",
+      "column": 3,
+      "groups": [
+        {
+          "name": "Kształt listy",
+          "settings": [
+            {
+              "key": "list-style",
+              "label": "Wygląd listy",
+              "options": [
+                [
+                  "bar",
+                  "Osobna zaokrąglona belka nagłówka"
+                ],
+                [
+                  "card",
+                  "Karta: lista w ramce, prosta belka"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wiersze",
+          "settings": [
+            {
+              "key": "row-height",
+              "label": "Wysokość wiersza listy",
+              "options": [
+                [
+                  "32",
+                  "Zwarta — 32 px"
+                ],
+                [
+                  "34",
+                  "Zwarta — 34 px"
+                ],
+                [
+                  "36",
+                  "36 px"
+                ],
+                [
+                  "37",
+                  "37 px"
+                ],
+                [
+                  "40",
+                  "Wygodna — 40 px"
+                ]
+              ]
+            },
+            {
+              "key": "row-avatars",
+              "label": "Awatar w wierszu",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "inline",
+                  "20 px w linii tekstu"
+                ]
+              ],
+              "hint": "Awatar 20 px w linii tekstu (standardowo 24 px jako blok)."
+            },
+            {
+              "key": "badges",
+              "label": "Plakietki",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "compact",
+                  "Mniejsze, niebieska z obwódką"
+                ]
+              ],
+              "hint": "Napis 12 px / 500, wysokość 18 px; niebieska plakietka słabsza i z obwódką."
+            }
+          ]
+        },
+        {
+          "name": "Nagłówki kolumn",
+          "settings": [
+            {
+              "key": "column-header",
+              "label": "Kolumny",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "no-background",
+                  "Nagłówek bez tła"
+                ],
+                [
+                  "zebra",
+                  "Pasy zamiast linii"
+                ],
+                [
+                  "lines-and-stripes",
+                  "Linie i pasy"
+                ]
+              ]
+            },
+            {
+              "key": "column-header-bar",
+              "label": "Belka nagłówka kolumn",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "tab-tone",
+                  "W tonie paska zakładek, linia pod spodem"
+                ]
+              ],
+              "hint": "Belka w tonie paska zakładek bez obwódki i szczeliny, linia 1 px pod spodem, 36 px. Napis w kolorze tekstu drugorzędnego."
+            },
+            {
+              "key": "column-title-text",
+              "label": "Napis nagłówka kolumny",
+              "options": [
+                [
+                  "caps-bold",
+                  "Wersaliki pogrubione"
+                ],
+                [
+                  "caps",
+                  "Wersaliki niepogrubione"
+                ],
+                [
+                  "bold",
+                  "Normalny tekst pogrubiony"
+                ],
+                [
+                  "regular",
+                  "Normalny tekst niepogrubiony"
+                ]
+              ]
+            },
+            {
+              "key": "column-title-size",
+              "label": "Wielkość napisu kolumny",
+              "options": [
+                [
+                  "11",
+                  "11 px"
+                ],
+                [
+                  "12",
+                  "12 px"
+                ],
+                [
+                  "13",
+                  "13 px"
+                ],
+                [
+                  "14",
+                  "14 px"
+                ]
+              ]
+            },
+            {
+              "key": "column-header-height",
+              "label": "Wysokość nagłówka",
+              "options": [
+                [
+                  "32",
+                  "32 px"
+                ],
+                [
+                  "34",
+                  "34 px"
+                ],
+                [
+                  "36",
+                  "36 px"
+                ],
+                [
+                  "38",
+                  "38 px"
+                ],
+                [
+                  "40",
+                  "40 px"
+                ]
+              ]
+            },
+            {
+              "key": "list-header-radius",
+              "label": "Zaokrąglenie belki",
+              "options": [
+                [
+                  "0",
+                  "Prostokątna"
+                ],
+                [
+                  "4",
+                  "Lekko zaokrąglona 4 px"
+                ],
+                [
+                  "8",
+                  "Zaokrąglona 8 px"
+                ],
+                [
+                  "14",
+                  "Mocno zaokrąglona 14 px"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Kolory wierszy",
+          "settings": [
+            {
+              "key": "row-hover",
+              "label": "Wiersz pod kursorem",
+              "color": true,
+              "options": [
+                [
+                  "default",
+                  "Szary"
+                ],
+                [
+                  "blue",
+                  "Niebieskawy"
+                ],
+                [
+                  "warm",
+                  "Ciepły szary"
+                ],
+                [
+                  "strong",
+                  "Wyraźny szary"
+                ]
+              ]
+            },
+            {
+              "key": "selection",
+              "label": "Zaznaczenie",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "blue",
+                  "Błękit 14 %"
+                ],
+                [
+                  "neutral",
+                  "Neutralne szare"
+                ]
+              ]
+            },
+            {
+              "key": "row-selected-color",
+              "label": "Zaznaczony wiersz (własny kolor)",
+              "color": true,
+              "options": [
+                [
+                  "default",
+                  "Jak zaznaczenie"
+                ],
+                [
+                  "blue",
+                  "Błękit 16 %"
+                ],
+                [
+                  "gray",
+                  "Neutralny szary"
+                ],
+                [
+                  "yellow",
+                  "Żółtawy"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Filtry",
+          "settings": [
+            {
+              "key": "filters",
+              "label": "Filtry — oddzielenie od listy",
+              "options": [
+                [
+                  "plain",
+                  "Bez tła"
+                ],
+                [
+                  "gray",
+                  "Szare"
+                ],
+                [
+                  "lighter",
+                  "Jaśniejsze"
+                ],
+                [
+                  "very-light",
+                  "Bardzo jasne"
+                ],
+                [
+                  "very-light-line",
+                  "Bardzo jasne, wyraźna linia"
+                ],
+                [
+                  "cool",
+                  "Jasne chłodne"
+                ],
+                [
+                  "docked",
+                  "Bardzo jasne, zadokowane przy lewej krawędzi"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wyszukiwanie",
+          "settings": [
+            {
+              "key": "list-search-size",
+              "label": "Szukaj nad listą",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "compact",
+                  "Niższe: 32 px, lupa 16 px"
+                ]
+              ],
+              "hint": "Pole 32 px z marginesem 4 px, lupa 16 px, 12 px do listy. Zaokrąglenie daje pozycja „Skala zaokrągleń”."
+            },
+            {
+              "key": "list-search",
+              "label": "Pole wyszukiwania",
+              "options": [
+                [
+                  "full-width",
+                  "Na całą szerokość"
+                ],
+                [
+                  "narrow",
+                  "Węższe 360 px"
+                ]
+              ],
+              "hideWhen": {
+                "list-search-size": [
+                  "compact"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rodzaje list",
+          "settings": [
+            {
+              "key": "multiline-rows",
+              "label": "Liczba linii komórki",
+              "options": [
+                [
+                  "2",
+                  "2"
+                ],
+                [
+                  "3",
+                  "3 (domyślnie)"
+                ],
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "6",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "key": "tile-min-width",
+              "label": "Najmniejsza szerokość kafelka",
+              "options": [
+                [
+                  "140",
+                  "140 px"
+                ],
+                [
+                  "180",
+                  "180 px (domyślnie)"
+                ],
+                [
+                  "220",
+                  "220 px"
+                ],
+                [
+                  "280",
+                  "280 px"
+                ]
+              ]
+            },
+            {
+              "key": "tile-gap",
+              "label": "Odstęp kafelków",
+              "options": [
+                [
+                  "8",
+                  "8 px"
+                ],
+                [
+                  "12",
+                  "12 px"
+                ],
+                [
+                  "16",
+                  "16 px (domyślnie)"
+                ],
+                [
+                  "24",
+                  "24 px"
+                ]
+              ]
+            },
+            {
+              "key": "card-gap",
+              "label": "Odstęp fiszek",
+              "options": [
+                [
+                  "8",
+                  "8 px"
+                ],
+                [
+                  "12",
+                  "12 px"
+                ],
+                [
+                  "16",
+                  "16 px (domyślnie)"
+                ],
+                [
+                  "24",
+                  "24 px"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wstążka i zakładki",
+      "column": 4,
+      "groups": [
+        {
+          "name": "Wstążka",
+          "settings": [
+            {
+              "key": "ribbon",
+              "label": "Wstążka",
+              "options": [
+                [
+                  "flat",
+                  "Płaska, ikony kolorowe"
+                ],
+                [
+                  "compact",
+                  "Zwarta 54 px (ikony 16 px)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Zakładki okna głównego",
+          "settings": [
+            {
+              "key": "window-tabs",
+              "label": "Zakładki okna",
+              "options": [
+                [
+                  "pills",
+                  "Pigułki"
+                ],
+                [
+                  "underline",
+                  "Podkreślenie, bez pigułek"
+                ]
+              ]
+            },
+            {
+              "key": "inactive-tabs",
+              "label": "Nieaktywne zakładki",
+              "options": [
+                [
+                  "muted",
+                  "Przygaszone"
+                ],
+                [
+                  "lighter",
+                  "Jaśniejsze"
+                ],
+                [
+                  "lighter-regular",
+                  "Jaśniejsze, zwykła grubość"
+                ],
+                [
+                  "light-regular",
+                  "Rozjaśnione do granicy normy, zwykła grubość"
+                ],
+                [
+                  "very-light-regular",
+                  "Bardzo jasne, zwykła grubość (3,5:1 — poniżej WCAG)"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Menu boczne",
+      "column": 4,
+      "groups": [
+        {
+          "name": "Tło",
+          "settings": [
+            {
+              "key": "menu-background",
+              "label": "Tło menu",
+              "options": [
+                [
+                  "glow",
+                  "Poświata"
+                ],
+                [
+                  "plain",
+                  "Kolor paska bocznego"
+                ],
+                [
+                  "cool-gray",
+                  "Chłodny szary"
+                ],
+                [
+                  "white",
+                  "Białe z linią"
+                ],
+                [
+                  "gray",
+                  "Szare płaskie"
+                ]
+              ]
+            },
+            {
+              "key": "menu-line",
+              "label": "Linia z prawej, otwarta strona",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "right-line",
+                  "Linia 1 px z prawej, cieńszy napis otwartej strony"
+                ]
+              ],
+              "hint": "Linia 1 px z prawej krawędzi menu, napis otwartej strony o grubości 500 zamiast 600, wygaszanie w kolorze tła menu."
+            }
+          ]
+        },
+        {
+          "name": "Elementy",
+          "settings": [
+            {
+              "key": "menu-search",
+              "label": "Szukaj w menu",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "transparent",
+                  "Przezroczyste z jasną ramką"
+                ],
+                [
+                  "filled",
+                  "Wypełnione bez ramki"
+                ],
+                [
+                  "pill",
+                  "Pigułka"
+                ]
+              ]
+            },
+            {
+              "key": "account",
+              "label": "Firma i użytkownik w menu",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "persona",
+                  "Bez ramki"
+                ],
+                [
+                  "filled",
+                  "Wypełnione bez ramki"
+                ],
+                [
+                  "tinted",
+                  "Tonalne tło, okrągły awatar"
+                ]
+              ]
+            },
+            {
+              "key": "menu-item-color",
+              "label": "Kolor elementów menu",
+              "options": [
+                [
+                  "light",
+                  "Szary jaśniejszy"
+                ],
+                [
+                  "dark",
+                  "Ciemny jak grupa"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

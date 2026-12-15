@@ -1,0 +1,195 @@
+html[data-bs-theme="dark"] {
+    --dark-background: var(--bs-body-bg);
+    --t-body-color: var(--dark-background);
+    --nav-background-color: var(--dark-background);
+    --content-background-color: var(--dark-background);
+    --content-background-hover-color: #383838;
+    --bs-body-color: rgb(195 200 205);
+    --t-background-color: var(--dark-background);
+    --t-table-accent-background-color: var(--dark-background);
+    --t-font-color: var(--bs-body-color);
+    --t-font-color-light: var(--bs-body-color);
+    --scheduler-background: var(--content-background-color);
+    --table-active-background-color: #272727;
+
+    // Lista kafelkowa na telefonie. Kafelek jest JAŚNIEJSZY od tła — to on
+    // ma wyglądać na uniesiony. Etykieta przygaszona względem wartości,
+    // bo na ciemnym tle wszystko jasne zwraca uwagę.
+    --table-tile-page: #1a1d21;
+    --table-tile-surface: #24282d;
+    --table-tile-label-bg: #2b3036;
+    --table-tile-border: #3a4046;
+    --table-tile-line: #33383e;
+    --table-tile-label-color: #9aa3ad; // kontrast 5,2:1 na tle etykiety
+    --table-tile-link-color: #7eb0ff; // $primary daje tu 3,1:1, ten odcień 6,7:1
+    --table-tile-accent: #5b9bff;
+    --table-tile-active-bg: #1f2a3a;
+    --table-tile-active-label-bg: #26344a;
+    --table-tile-active-ring: rgba(91, 155, 255, 0.18);
+    --table-tile-shadow: rgba(0, 0, 0, 0.35);
+
+    .tc-group {
+        --bs-card-cap-bg: var(--content-background-hover-color);
+    }
+
+    .td-datagrid-details table tbody tr td:first-of-type {
+        color: var(--t-font-color);
+        background-color: var(--content-background-color);
+    }
+    .td-datagrid > section > table > tbody {
+        box-shadow: 3px 3px 5px 0px #494949;
+    }
+
+
+    .tc-tabs > section,
+    .tc-tabs > header,
+    .tc-tabs::after,
+    div.page > header {
+        background-color: var(--content-background-color);
+    }
+    section:has(> .tc-workspace) {
+        background: var(--content-background-color);
+    }
+    .td-datagrid > section > table > tbody tr {
+        background: var(--content-background-color);
+    }
+
+    .tc-widget,
+    .tc-component {
+        background-color: var(--content-background-hover-color) !important;
+    }
+    .page > footer {
+        background-color: var(--content-background-color);
+    }
+
+    .tn-ribbon > header > a:hover,
+    .tn-ribbon > footer > a:hover {
+        background-color: var(--content-background-hover-color) !important;
+        color: var(--t-font-color) !important;
+    }
+    .tc-tabs > header,
+    .tc-tabs .tc-group > header {
+        border-color: var(--t-border-color);
+    }
+
+    .tc-tabs .tc-group header span,
+    .tn-ribbon header span,
+    div.page > header span,
+    .tc-input-group button{
+        color: var(--t-font-color-light) !important;
+    }
+    .tn-ribbon header span{
+        font-weight: bold!important;
+    }
+
+    .td-datagrid table > tbody.tf-active > tr > td,
+    table > tbody.tf-active > *,
+    table > tbody.tf-active > tr > td,
+    tbody > tr.tf-active,
+    .td-datagrid > section > table > tbody > tr.tf-active > td {
+        background-color: var(--content-background-hover-color);
+    }
+    .tc-group-header {
+        border-color: var(--t-border-color);
+        span{
+            color:var(--t-font-color-light);
+        }
+    }
+    .tc-workspace > .tc-tabs:hover,
+    .tc-workspace-it > .tc-tabs:hover {
+        box-shadow: 0px 0px 10px 0px rgb(53, 53, 53);
+    }
+    .tn-ribbon .nav-tabs .nav-link.active,
+    .tn-ribbon .nav-tabs .tl-buttons .nav-link.tf-checked,
+    .tl-buttons .tn-ribbon .nav-tabs .nav-link.tf-checked,
+    .tn-ribbon .nav-tabs .tn-ribbon > header > a.active,
+    .tl-buttons .tn-ribbon .nav-tabs .tn-ribbon > header > a.tf-checked,
+    .tn-ribbon .nav-tabs .tn-ribbon > footer > a.active,
+    .tl-buttons .tn-ribbon .nav-tabs .tn-ribbon > footer > a.tf-checked,
+    .tn-ribbon > header .nav-link.active,
+    .tn-ribbon > header .tl-buttons .nav-link.tf-checked,
+    .tl-buttons .tn-ribbon > header .nav-link.tf-checked,
+    .tn-ribbon > header > a.active,
+    .tl-buttons .tn-ribbon > header > a.tf-checked,
+    .tn-ribbon > header .tn-ribbon > footer > a.active,
+    .tl-buttons .tn-ribbon > header .tn-ribbon > footer > a.tf-checked,
+    .tn-ribbon > footer .nav-link.active,
+    .tn-ribbon > footer .tl-buttons .nav-link.tf-checked,
+    .tl-buttons .tn-ribbon > footer .nav-link.tf-checked,
+    .tn-ribbon > footer .tn-ribbon > header > a.active,
+    .tl-buttons .tn-ribbon > footer .tn-ribbon > header > a.tf-checked,
+    .tn-ribbon > footer > a.active,
+    .tl-buttons .tn-ribbon > footer > a.tf-checked,
+    .tn-ribbon .nav-tabs .nav-link.tf-active,
+    .tn-ribbon .nav-tabs .tn-ribbon > header > a.tf-active,
+    .tn-ribbon .nav-tabs .tn-ribbon > footer > a.tf-active,
+    .tn-ribbon > header .nav-link.tf-active,
+    .tn-ribbon > header > a.tf-active,
+    .tn-ribbon > header .tn-ribbon > footer > a.tf-active,
+    .tn-ribbon > footer .nav-link.tf-active,
+    .tn-ribbon > footer .tn-ribbon > header > a.tf-active,
+    .tn-ribbon > footer > a.tf-active {
+        background-color: var(--content-background-hover-color);
+    }
+    table tbody tr:hover,
+    .tn-navbar li li:hover,
+    .tc-tabs > header > ul > li:not(.tf-active):hover,
+    .tn-ribbon > section > ul > li > ul > li:hover:not(.text-muted),
+    :not(.td-datagrid-toolbox, li, .tc-input-group) > button:not(.tp-button):hover,
+    .td-datagrid-toolbox button:hover {
+        background-color: var(--content-background-hover-color) !important;
+    }
+    .tn-ribbon > section > ul > li > ul > li:hover:not(.text-muted) {
+        color: var(--t-font-color);
+    }
+    .tn-navbar li ul li:hover {
+        color: var(--t-font-color-light);
+    }
+
+    .tl-buttons .tf-checked {
+        background-color: var(--content-background-hover-color) !important;
+    }
+
+    .tn-ribbon > header > a,
+    .tn-ribbon > footer > a {
+        background-color: var(--content-background-color) !important;
+        color: var(--t-font-color) !important;
+    }
+    .tn-menu li:focus {
+        background-color: var(--content-background-hover-color) !important;
+    }
+    .td-datagrid:focus .tf-active td {
+        background-color: var(--content-background-hover-color);
+    }
+    .tbs-scheduler td,
+    .tbs-scheduler-allday {
+        border-color: var(--t-border-color);
+    }
+
+    .td-datagrid > section > table i {
+        color: rgb(191 191 191);
+    }
+
+    .tc-tabs {
+        .tc-group {
+            header {
+                background-color: var(--content-background-hover-color);
+            }
+        }
+    }
+    .td-datagrid:not([readonly]) tbody tr[data-handle]:not([data-handle="-1"]) td:not([readonly]):not(.td-datagrid-toolbox, .td-datagrid-expand):not(:has(input)) {
+        background: transparent;
+        cursor: text;
+        color: var(--t-font-color-light);
+        position: relative;
+    }
+    .td-datagrid > section > table .tf-editor button{
+        background-color: transparent!important;
+        &:last-of-type{
+            border-right: 1px solid var(--t-border-color);
+        }
+    }
+    .td-datagrid table thead tr *{
+        color: var(--t-font-color-light);
+    }
+}

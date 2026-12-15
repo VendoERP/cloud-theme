@@ -1,0 +1,39 @@
+.v-list{
+    table-layout: fixed;
+}
+
+.v-list .v-card.tf-noborder {
+    margin: var(--tv-default-margin) !important;
+    margin-bottom: 0px!important;
+    height: calc(100% - var(--tv-default-full-margin)) !important;
+    > header {
+        background-color: #f7f7f7;
+        border: 1px solid #e1e5e9;
+        border-bottom: none;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+    > section {
+        border: 1px solid #e1e5e9;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+
+html[data-bs-theme="dark"] .v-list .v-card.tf-noborder > header {
+    background-color: unset;
+    border-color: var(--t-border-color);
+}
+
+html[data-bs-theme="dark"] .v-list .v-card.tf-noborder > section {
+    border: 1px solid var(--t-border-color);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+
+.te-search:not(:placeholder-shown){
+    -webkit-appearance: none;
+    border-color: var(--bs-danger)!important;
+    box-shadow: none !important;
+}

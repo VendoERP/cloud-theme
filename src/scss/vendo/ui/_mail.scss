@@ -1,0 +1,208 @@
+.v-mail-client__list tbody:hover tr,
+.v-mail-list tbody:hover tr {
+    background-color: #ebf1fa !important;
+    transition: 0.1s;
+}
+
+.tl-stack:has(> * > .v-mail-view) {
+    flex-wrap: nowrap;
+    flex-direction: column;
+    height: 100%;
+}
+div:has(> .v-mail-view) {
+    flex: 1;
+}
+.v-mail-view {
+    min-height: 300px;
+}
+.v-mail-editor {
+    min-height: 500px;
+}
+html[data-bs-theme="dark"] {
+    .v-mail-client__list tbody:hover tr {
+        background-color: var(--content-background-hover-color) !important;
+    }
+    .v-mail-client__list a i {
+        color: #7be995 !important;
+    }
+}
+
+.v-mail-client__list {
+    tbody:not(.td-datagrid-rs) > tr > td {
+        border: none !important;
+        border-width: 0 !important;
+    }
+    .td-datagrid-rs > tr > td {
+        border: none;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+  .v-mail-client__list tbody:not(.td-datagrid-rs) > tr > td,
+  .v-mail-client__list tbody:not(.td-datagrid-rs) > tr,
+  .v-mail-client__list tbody:not(.td-datagrid-rs){
+    border: none !important;
+    border-width: 0 !important;
+    background-color:unset!important;
+  }
+  .v-mail-client__list .td-datagrid-rs > tr > td,
+  .v-mail-client__list .td-datagrid-rs > tr {
+    border: none;
+    height:1px!important;
+  }
+  .v-mail-client__list .td-datagrid-rs{
+    border: none;
+    border-top-width: 1px;
+  }
+  .v-mail-client__list{
+    table{
+        background-color: unset!important;
+    }
+  }
+}
+
+/* Lista poczty w widoku kafelkowym (TagBites ui/_listMobile.scss).
+   Poczta nie ma zagnieżdżonej tabeli .td-datagrid-details — to płaskie
+   wiersze z rowspan="3":
+
+     tbody
+       tr
+         td.text-center[rowspan=3]   <- zaznaczanie
+         td.text-center[rowspan=3]   <- awatar
+         td[colspan=4]               <- nadawca
+         td.text-center              <- pobranie
+         td.td-datagrid-toolbox[rowspan=3]
+       tr > td[colspan=5]            <- temat
+       tr > td                       <- data, status, załącznik
+
+   Rekordy mają się stykać, rozdzielone jedną linią u góry — cofamy
+   ozdoby kafelka (ramka, zaokrąglenie, cień). Prefiks "section > table"
+   wyrównuje specyficzność z regułami kafelka z TagBites, a ten arkusz
+   ładuje się po nim, więc wygrywa. */
+@media (max-width: 767.98px) {
+    // margines 16 px z obu stron: sekcja daje 12, padding sekcji
+    // datagridu (TagBites) 4 — znosimy tylko ujemny margines datagridu
+    .v-mail-client__list {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .v-mail-client__list section > table {
+        // Kolumna zaznaczania zwinięta do zera (decyduje <col> — tabela
+        // ma table-layout: fixed), kwadracik przeniesiony nad awatar.
+        > colgroup > col:first-child {
+            width: 0 !important;
+        }
+
+        // Punktem odniesienia dla kwadracika jest ta komórka, nie tbody:
+        // Safari/iOS ignoruje position: relative na tbody/tr. Komórka
+        // ma 0 px szerokości i zaczyna się w lewym górnym rogu rekordu
+        // (rowspan=3), więc współrzędne kwadracika się nie zmieniają.
+        > tbody:not(.td-datagrid-rs) > tr > td.text-center:first-child {
+            position: relative;
+            width: 0 !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            overflow: visible;
+        }
+
+        > tbody:not(.td-datagrid-rs) {
+            border: none !important;
+            border-top: 1px solid var(--table-tile-border) !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible;
+
+            // Zaznaczenie jak na liście standardowej: pionowe paski po
+            // bokach. Barwienie górnej krawędzi czytało się jak separator.
+            &.tf-active {
+                border-top-color: var(--table-tile-border) !important;
+                // 1 px: z lewej drugi piksel i tak przykrywa tło komórki,
+                // przy 2 px wychodziło 1 px z lewej i 2 px z prawej
+                border-left: 1px solid var(--table-tile-accent) !important;
+                border-right: 1px solid var(--table-tile-accent) !important;
+                box-shadow: none !important;
+            }
+
+            // tło rekordu zostaje przezroczyste — inaczej kafelek przykryje
+            // podświetlenie wiersza z tbody:hover
+            &:not(.tf-active) > tr > td:not([style*="background"]) {
+                background-color: transparent !important;
+            }
+
+            // Awatar przyklejony do góry rekordu, nie wyśrodkowany — trzyma
+            // pozycję, gdy temat zawinie się na dwie linie. Rekord ma 100 px
+            // (nadawca 0–34, temat 34–67, data 67–100); awatar 18 px, więc
+            // padding 37 px stawia jego środek na 50, w linii z tematem.
+            > tr > td.text-center[rowspan]:nth-child(2) {
+                vertical-align: top !important;
+                padding-top: 37px !important;
+            }
+
+            // Kwadracik nad awatarem, w tej samej osi (15 px = środek
+            // 30-pikselowej kolumny awatara), w poziomie na linii nadawcy.
+            > tr > td.text-center:first-child .tp-checkbox {
+                position: absolute;
+                top: 17px;
+                left: 15px;
+                transform: translate(-50%, -50%) scale(1.1);
+                z-index: 3;
+            }
+        }
+
+        // zerowy odstęp — separator zwijamy do niczego
+        > tbody.td-datagrid-rs,
+        > tbody.td-datagrid-rs > tr,
+        > tbody.td-datagrid-rs > tr > td {
+            height: 0 !important;
+            line-height: 0 !important;
+            font-size: 0 !important;
+            border: none !important;
+        }
+    }
+}
+
+section:has(> .v-mail-client) {
+    height: 100%;
+    overflow: hidden;
+}
+
+.v-mail-client {
+    height: 100%;
+    *:not(input, header, table, colgroup, section, footer) {
+        height: inherit;
+    }
+    .v-mail-client__structure {
+        height: calc(100% - 8px);
+        overflow: auto;
+    }
+    .v-mail-client__preview {
+        height: calc(100% - 8px);
+        overflow: auto;
+    }
+    .v-mail-client__list {
+        height: calc(100% - 8px);
+        overflow: auto;
+    }
+}
+
+.v-mail-client__list,
+.v-mail-list {
+    tbody * {
+        border: none;
+    }
+    tbody.td-datagrid-rs {
+        height: 1px !important;
+        tr td {
+            background-color: var(--t-border-color) !important;
+            padding: 0px !important;
+        }
+        td {
+            height: 1px;
+        }
+    }
+}
+.v-mail-client__structure table > tbody > tr{
+border-bottom: none;
+}

@@ -1,0 +1,241 @@
+/* Rules for single app modules. They are always loaded,
+   because a rule whose class is absent from the page costs almost nothing. Their !important declarations are in exceptions.css */
+
+html:not(#cloud-theme-off) {
+
+/* Context menu and dropdown lists */
+.tw-menu > .page { overflow: hidden; border: 1px solid var(--p-border); border-radius: var(--p-r-pop); background: var(--p-surface); box-shadow: var(--p-shadow-menu);
+  > nav { --p-fade-bg: var(--p-surface); } }
+.tw-menu .tn-menu { padding: 4px; border: 0; border-radius: 0; background: transparent;
+  > li { margin: 1px 0; padding: 6px 12px; border-radius: var(--p-r-item); color: var(--p-text); transition: background-color .1s;
+    &:hover { background-color: var(--p-hover); }
+    &.tf-active, &.tf-selected { background-color: var(--p-active-bg); color: var(--p-active-text); font-weight: 500; } }
+}
+
+/* Page window */
+app > div > .tw-window:not(.v-card, .position-absolute) > .page {                          /* + W30 */
+  > header { position: relative; align-items: center; }
+  > header > span.flex-fill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  > header > .tn-toolbox:last-child { margin-left: auto; }
+}
+
+/* Modal with a list: only the rows scroll, not the whole window. This applies to any modal with a filling list,
+   also with tabs or document kinds above the list. The container chain is a column flexbox without wrapping */
+@media (min-width: 768px) {
+  .tw-modal .page > section:has(.td-datagrid.tf-fill) {                                    /* + W31 */
+    display: flex; flex-direction: column;
+    > .tl-grid { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+    > .tl-grid > .row:has(.td-datagrid.tf-fill) { flex: 1 1 auto; min-height: 0; }
+    > .tl-grid > .row > .col-lg-12:has(.td-datagrid.tf-fill) { display: flex; flex-direction: column; align-self: stretch; min-height: 0; max-height: 100%; overflow: hidden; }
+  }
+  .tw-modal .tl-split:has(> .tl-split-panel > .td-datagrid.tf-fill) { flex: 1 1 auto; min-height: 0; }
+}
+
+/* Tiles. The top margin aligns them with the fields */
+.tl-wrapgrid:has(> .tp-button.vstack) { margin-top: 20px; gap: 24px; }                     /* + W32 */
+:is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack {                                          /* + W32 */
+  transition: box-shadow .15s, transform .15s, border-color .15s, background-color .15s;
+  &:hover { transform: translateY(-1px); }
+  > i { width: auto; height: auto; transition: transform .18s ease; }
+  &:hover > i { transform: scale(1.15); }
+}
+.tl-wrapgrid > .tp-button.vstack > i { font-size: 28px; }
+.tl-wrap > .tp-button.vstack { margin-top: 12px; > i { font-size: 40px; margin-bottom: 6px; } }
+
+/* Dashboard: each group box is a card with the chart at full height */
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(.td-chart) .tc-group:not(.tc-group .tc-group) {   /* + W33 */
+  display: flex; flex-direction: column; height: calc(100% - 24px); padding-bottom: 8px; overflow: hidden;
+  border-radius: var(--p-r-card); background: var(--p-surface); box-shadow: var(--p-shadow-sm);
+  > section { flex: 1 1 auto; min-height: 0; height: auto; }
+  > section > .tl-grid { height: 100%; }                                                    /* Row and columns: W33 */
+}
+
+/* Calendar: the pane always uses the surface color, an event tile a tint of its own color, the tile text a shade of it */
+.tc-tabs > section:has(> .v-scheduler-container) {                                         /* + W34 */
+  --p-form-fade: var(--p-surface); --p-fade-bg: var(--p-surface); --p-list-bw: 0px; --p-list-r: 0px; --p-list-bg: var(--p-surface);
+  --p-belt-bg: var(--p-surface-2); --p-belt-edge: var(--p-border); --p-belt-r: var(--p-r-bar); --p-row-r: var(--p-r-bar);
+  --p-list-pas: none;
+  background: var(--p-surface); padding-inline: 0;
+}
+.v-scheduler-container .tbs-scheduler { border-radius: 0 0 var(--p-r-card) var(--p-r-card); }   /* + W34 */
+.tbs-scheduler {
+  td { border-color: var(--p-line); border-left-color: var(--p-border-strong); border-right-color: var(--p-border-strong); }
+  .tbs-scheduler-interval { border-color: color-mix(in srgb, var(--p-line), transparent 40%); }
+  table > tbody { border-color: var(--p-line); border-left: 0; border-right: 0; }
+}
+.tbs-scheduler-content-hours tr { height: 13.2px; }                                       /* One row per quarter hour, which makes an hour 20% taller */
+.tbs-scheduler-content-hours td:first-child { border-left-color: transparent; color: var(--p-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.tbs-scheduler-header { border-top: 1px solid var(--p-border); border-bottom: 1px solid var(--p-border-strong); background-color: var(--p-surface-2); }
+.tbs-scheduler-header td, .tbs-scheduler-allday td { background-color: transparent; }    /* + W34 (borders) */
+.tbs-scheduler-header-days-timeline td > span { display: inline-block; margin: 8px 0; padding: 0; vertical-align: baseline; }
+.tbs-scheduler-header-days-timeline td > span:first-child { margin-right: 4px; color: var(--p-muted); font-size: 11.5px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.tbs-scheduler-header-days-timeline td > span:last-child { padding: 1px 9px; border-radius: 999px; color: var(--p-text); font-size: 14px; font-weight: 600; }
+.tbs-scheduler-header-days-timeline td > span:last-child::before { display: none; }
+.tbs-scheduler-header-days-timeline td.tf-current > span:first-child { color: rgb(var(--bs-primary-rgb)); }
+.tbs-scheduler-header-days-timeline td.tf-current > span:last-child { margin-left: 3px; background: var(--bs-primary); color: var(--p-ink-primary); }
+.tbs-scheduler-allday { min-height: 30px; border-bottom: 0; scrollbar-width: none; }
+.tbs-scheduler-task-container div {                                                        /* Event tile, + W34 (background) */
+  --p-cal: var(--p-cal-c, var(--tv-background-color));
+  container-type: size; padding: 3px 8px; border: 1px solid var(--p-surface); border-radius: max(0px, calc(var(--p-r) - 1px));
+  background-clip: padding-box; outline: 1px solid color-mix(in srgb, var(--p-cal) 55%, var(--p-surface)); outline-offset: -2px;
+  box-shadow: none; transition: box-shadow .15s;
+  &:hover { box-shadow: var(--p-shadow-md); }
+  h5 { color: color-mix(in srgb, var(--p-cal) var(--p-cal-k), var(--p-cal-ink)); font-weight: 600; }
+  h5 i { color: var(--p-cal); }
+  span, p { color: color-mix(in srgb, var(--p-cal) var(--p-cal-k2), var(--p-cal-ink)); }
+  @container (max-height: 34px) { span, p { display: none; } }                            /* Single-line tile */
+}
+/* Default Bootstrap colors written inline by the app, mapped to the palette */
+.tbs-scheduler-task-container {
+  div[style*="--tv-background-color: #0d6efd" i] { --p-cal-c: var(--bs-primary); }
+  div[style*="--tv-background-color: #6c757d" i] { --p-cal-c: var(--bs-secondary); }
+  div[style*="--tv-background-color: #198754" i] { --p-cal-c: var(--bs-success); }
+  div[style*="--tv-background-color: #0dcaf0" i] { --p-cal-c: var(--bs-info); }
+  div[style*="--tv-background-color: #ffc107" i] { --p-cal-c: var(--bs-warning); }
+  div[style*="--tv-background-color: #dc3545" i] { --p-cal-c: var(--bs-danger); }
+  div[style*="--tv-background-color: #fd7e14" i] { --p-cal-c: var(--bs-orange); }
+  div[style*="--tv-background-color: #6f42c1" i] { --p-cal-c: var(--bs-purple); }
+  div[style*="--tv-background-color: #d63384" i] { --p-cal-c: var(--bs-pink); }
+  div[style*="--tv-background-color: #20c997" i] { --p-cal-c: var(--bs-teal); }
+  div[style*="--tv-background-color: #6610f2" i] { --p-cal-c: var(--bs-indigo); }
+}
+.tbs-scheduler-view { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: var(--p-thumb) transparent; } }
+.tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
+.tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
+  background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+.tbs-scheduler-content::after { position: sticky; bottom: 0; z-index: 60; display: block; height: 36px; margin-top: -36px;
+  background: linear-gradient(transparent, var(--p-surface)); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.v-scheduler-container .td-webview { > div { color: var(--p-muted); font-size: 12px; }
+  ul > li { border-radius: var(--p-r); transition: background-color .12s; &:hover { background-color: var(--p-hover); } } }
+/* Task panel next to the calendar: the app renders a bare <b> and <ul> without any framework rules.
+   A row is title | icon | date, so the dates stay in one column. The span font size and the <b> weight are inline: W34a */
+.v-scheduler-datails { padding: 12px 14px 4px; font-size: 13px;
+  > b { display: block; margin-bottom: 8px; color: var(--p-text); font-size: 13px; letter-spacing: -.005em; }
+  > br { display: none; }
+  ul { margin: 0 0 18px; padding: 0; list-style: none; }
+  /* A row is a flexbox, not a 3-column grid. Rows in the all-day events list have plain customer text before the link,
+     no icon and two dates, which breaks the grid columns */
+  li { position: relative; display: flex; align-items: center; column-gap: 8px;
+    min-height: 28px; margin: 0 -6px; padding: 3px 6px; border-radius: var(--p-r-item); transition: background-color .12s;
+    &:hover { background-color: var(--p-hover); }
+    /* Separator on a pseudo-element, because a shadow or border follows the row radius and curls at the ends.
+       The absolute position does not move the rows */
+    & + li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--p-line); pointer-events: none; }
+    > a:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+    > a + a, > span { flex: none; }
+    > span { color: var(--p-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  }
+}
+
+/* Calendar panel in the `Panel` view: event list, all-day events, bookings and summary.
+   A row is a grid subject | date | ▷ with fixed columns. The summary is a table description | count.
+   The line under a row is a pseudo-element, because a border follows the row radius and curls at the ends.
+   Float, margins and inline width: W34b */
+.v-scheduler-container .td-webview {
+  > div { color: var(--p-muted); font-size: 12px; }
+  br { display: none; }
+  b { display: block; margin: 10px 4px 6px; padding-bottom: 4px; border-bottom: 1px solid var(--p-line); color: var(--p-text-2);
+    font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+    &::before { content: ""; display: inline-block; width: 3px; height: 12px; margin-right: 8px; border-radius: 2px; background: var(--bs-primary); vertical-align: -1px; } }
+  ul { margin: 0 0 8px; padding: 0; list-style: none; }
+  ul > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px;
+    padding: 5px 8px 6px; border-radius: var(--p-r-item); font-size: 14px; transition: background-color .1s;   /* Bottom 6px leaves room for the 1px line */
+    &:hover { background-color: var(--p-hover); }
+    &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--p-line); pointer-events: none; }
+    > a:first-child { order: 1; min-width: 0; overflow: hidden; color: var(--p-active-text); font-weight: 500; text-decoration: none;
+      text-overflow: ellipsis; white-space: nowrap; }
+    > span { order: 2; color: var(--p-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    > a:not(:first-child) { order: 3; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: var(--p-r-item); color: var(--bs-success);
+      &:hover { background-color: color-mix(in srgb, var(--bs-success) 14%, transparent); } } }
+  .container { padding: 0; }
+  .container > .row { margin: 0; }
+  .container > .row > [class*=col-] { padding: 6px 8px; border-bottom: 1px solid var(--p-line); color: var(--p-text-2); font-size: 13px; }
+  .container > .row > .col-4 { color: var(--p-text); font-variant-numeric: tabular-nums; text-align: right; }
+}
+
+/* App icons: the document kind icon as an SVG circle with letters, <i> icons with a Bootstrap color */
+svg:has(> svg > circle[r="70"] + text) { clip-path: inset(0 round 4px); }
+circle[r="70"] {                                                                            /* Circle in the fill color of the kind, not the text color */
+  &[style*="--bs-primary-rgb"] { --bs-primary-rgb: var(--p-fill-primary); }
+  &[style*="--bs-secondary-rgb"] { --bs-secondary-rgb: var(--p-fill-secondary); }
+  &[style*="--bs-success-rgb"] { --bs-success-rgb: var(--p-fill-success); }
+  &[style*="--bs-info-rgb"] { --bs-info-rgb: var(--p-fill-info); }
+  &[style*="--bs-warning-rgb"] { --bs-warning-rgb: var(--p-fill-warning); }
+  &[style*="--bs-danger-rgb"] { --bs-danger-rgb: var(--p-fill-danger); }
+}                                                                                           /* Circle letters and <i> icons: W35, inline needs !important */
+/* Setting `app-colors`: .text-* icons in the ribbon, menu and lists use the fill colors --p-fill-*.
+   The value `vendo` darkens only the text, and a blue <i> keeps the accent text color. By default Bootstrap colors the icons,
+   so there is no fallback value. The rule applies only with --p-ico-fill: 1 through a style container query */
+@container style(--p-ico-fill: 1) {
+  i.text-success, svg.text-success { --bs-success-rgb: var(--p-fill-success); }
+  i.text-warning, svg.text-warning { --bs-warning-rgb: var(--p-fill-warning); }
+  i.text-danger, svg.text-danger { --bs-danger-rgb: var(--p-fill-danger); }
+  svg.text-primary { --bs-primary-rgb: var(--p-fill-primary); }
+  /* An icon in a .text-primary cell takes the color of the text next to it, also a .text-danger / -success / -warning icon */
+  .text-primary i:is(.text-success, .text-warning, .text-danger) { --bs-success-rgb: var(--bs-primary-rgb); --bs-warning-rgb: var(--bs-primary-rgb);
+    --bs-danger-rgb: var(--bs-primary-rgb); }
+}
+
+/* Chat and timeline: the new entry bar looks like a chat field */
+.tl-grid:has(> .row > .col > textarea.v-task-timeline-newmessage) {
+  > .row { align-items: center; gap: 8px; padding: 8px 12px 10px; border-top: 0; background: var(--p-frame-wall, var(--p-surface)); }   /* + W36. With setting `form-background` the card background shows */
+  textarea.v-task-timeline-newmessage { min-height: 40px; border: 1px solid var(--p-border); border-radius: var(--p-r-pop);   /* + W36 */
+    background: var(--p-field-bg); color: var(--p-text);
+    &:focus { border-color: var(--p-focus); box-shadow: none; outline: none; } }
+  > .row > .col-auto .tn-toolbox > button { --p-send-bg: var(--bs-primary);                /* + W36 */
+    display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; border-radius: var(--p-r);
+    &:hover { --p-send-bg: var(--p-primary-hover); }
+    i { font-size: 15px; } }
+}
+
+/* Map in a panel. The stylesheet inside the iframe clips the corners */
+.tc-tabs > section:has(> iframe.v-map) { display: flex; flex-direction: column;            /* + W37 */
+  > iframe.v-map { flex: 1 1 auto; min-height: 0; background: transparent; } }
+
+/* File drop zone */
+.td-filedropzone { --p-drop-bd: var(--p-border); cursor: pointer; transition: background-color .15s, border-color .15s;   /* + W38 */
+  border-radius: var(--p-r); color: var(--p-muted); background-color: transparent;
+  &:hover { --p-drop-bd: color-mix(in srgb, var(--bs-primary) 45%, var(--p-border)); background-color: color-mix(in srgb, var(--bs-primary) 5%, transparent); }
+  > div, > label { border-radius: var(--p-r); }
+  i { color: var(--p-active-text); font-size: 36px; }
+}
+
+/* Mail list. Only the avatar in the first two rows of a record is round, the thumbnails stay square.
+   On desktop the list pane scrolls */
+.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) {
+  > tr:first-child > td:nth-child(3) { color: var(--p-text); font-weight: 600; }
+  > tr:first-child > td.text-end, > tr:nth-child(2) > td.text-end { color: var(--p-muted); font-size: 13px; }
+  > tr:nth-child(2) > td:first-child { color: var(--p-text); }
+  > tr > td > img.img-fluid[style*="24"], > tr:first-child > td:nth-child(2) > img.img-fluid { border-radius: 50%; }
+  /* Selection and hover get rounded ends. The cells paint the background, and a `tbody` in table layout ignores `border-radius`.
+     The edges are the `rowspan` cells that span all three rows of the record, so they get the corners.
+     The first and last row are not the edge. Hover background and record border: W24 */
+  > tr > td { transition: background-color .12s; }
+  /* The left edge is the first `rowspan` cell, the selection checkbox. The avatar gets the corners only when that cell is empty,
+     in a list without selection. Otherwise the highlight looks like two overlapping bars */
+  > tr:first-child > td[rowspan]:first-child, > tr:first-child > td[rowspan]:first-child:not(:has(> .tp-checkbox)) + td[rowspan] {
+    border-start-start-radius: var(--p-r); border-end-start-radius: var(--p-r); }
+  > tr:first-child > td[rowspan]:last-child {
+    border-start-end-radius: var(--p-r); border-end-end-radius: var(--p-r); }
+}
+@media (min-width: 768px) {
+  .v-mail-client__list.tf-fill { display: flex; flex-direction: column; overflow: hidden; > section { min-height: 0; overflow-y: auto; } }
+}
+
+/* Pagination */
+.tn-pagination > ul { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0;
+  > li > a { --p-page-bg: transparent; --p-page-fg: var(--p-text-2); --p-page-bd: transparent;   /* + W39 */
+    display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px;
+    border-radius: var(--p-r); font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color .12s;
+    &:hover { --p-page-bg: var(--p-hover); --p-page-fg: var(--p-text); } }
+  > li.tf-active > a { --p-page-bg: var(--p-page-on-bg, var(--bs-primary)); --p-page-fg: var(--p-page-on-fg, var(--p-ink-primary));   /* Setting `app-colors`: light selection background */
+    --p-page-bd: var(--bs-primary); font-weight: 600; }
+  @media (max-width: 599.98px) {                                                           /* Phone layout */
+    flex-wrap: wrap; justify-content: center;
+    > li > a { --p-page-bd: var(--p-border); min-width: 34px; height: 34px; margin: 0; box-shadow: var(--p-shadow-xs); }
+    > li.tf-active > a { --p-page-bd: var(--bs-primary); }
+  }
+}
+
+}

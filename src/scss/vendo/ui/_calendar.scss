@@ -1,0 +1,45 @@
+.v-scheduler-container {
+    height: 100%;
+    overflow: hidden;
+
+    .tf-h-100 {
+        height: 100%;
+    }
+
+    *:has(.td-webview) {
+        height: 100%;
+    }
+    .td-webview,
+    .tl-split-panel {
+        overflow-y: auto;
+    }
+    .td-webview {
+        height: 100%;
+    }
+    .tbs-scheduler {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    section:has(> .v-scheduler-container) {
+        padding: 0;
+    }
+}
+
+
+.v-scheduler-datails{
+    ul{
+        padding-left:0rem;
+        li{
+            display:flex;
+            justify-content: space-between;
+            padding: 1px 0;
+            > span{
+                white-space:nowrap;
+                margin-left:6px;
+            }
+        }
+    }
+}

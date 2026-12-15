@@ -1,0 +1,23 @@
+{
+  "name": "cloud-theme",
+  "version": "0.1.0",
+  "description": "Complete Vendo.Cloud stylesheet: Bootstrap with the TagBites layout, the original vendo-theme rules and the theme from themes/default.json.",
+  "private": true,
+  "type": "module",
+  "style": "dist/css/cloud-theme.css",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build/build.mjs",
+    "start": "node configurator/server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sass": "^1.109.0"
+  }
+}

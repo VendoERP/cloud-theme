@@ -1,0 +1,275 @@
+/* Theme variables. First file of the cascade: variables.css, the generated theme variables, roles.css, lists.css,
+   modules.css, phone.css, exceptions.css. No framework selector belongs here.
+   The values are the light mode base, and generator.mjs writes only the differences from them.
+   html:not(#cloud-theme-off) matches every <html> without that id, with specificity 1,0,1.
+   The variables win over the :root of Bootstrap and vendo-theme,
+   and the theme rules win over every framework rule without !important.
+   The ancestor filter still works, because the root is a plain ancestor and not a :where() around the whole selector.
+   A variable read in several places is declared here. An optional parameter is read in one place and has no declaration.
+   The place of use holds its default, e.g. var(--p-search-w, 100%). A setting writes it only for a value other than the base.
+   The list of optional parameters is at the end of this file.
+   Inheritance chain kind → object → global, e.g. --p-sub-size (subgroup) → --p-grp-size (group box) → 14px.
+   Dark mode and the phone below 600px are value-only blocks. */
+
+html:not(#cloud-theme-off) {
+  /* Global */
+  --p-thumb-c: var(--p-thumb);         /* scrollbar thumb color. Lists, tabs and the ribbon hide it until hover */
+  --p-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;   /* setting `font` */
+  --p-r: 8px;                         /* corners of fields, buttons and pills: 8 / 4 / 12 / 0 - setting `radius` */
+  --p-r-bar: var(--p-r);              /* header bar and row bar corners - setting `list-header-radius` */
+  --p-field-h: 32px;                  /* bordered field - setting `field-height` plus the 2px border */
+  --p-field-gap: 34px;                /* gap between fields - setting `field-gap` */
+  --p-row-h: 34px;                    /* list row - setting `row-height` */
+  --p-head-h: 38px;                   /* list header bar - setting `column-header-height` */
+  --p-glow: #12b4e8;                  /* glow color of the form background - setting `glow-color` */
+  --p-mesh-k: 1;                      /* spot strength of the `mesh` form background */
+  --p-rb-k: 0;                        /* ribbon density: 0 = 64px, 1 = compact 54px - setting `ribbon`. roles.css derives the sizes */
+
+  /* Derived values */
+  --p-r-pop: min(calc(var(--p-r) + 2px), calc(var(--p-r) * 100));   /* tracks, popups, window title: 10 / 6 / 14 / 0. min() keeps 0 for --p-r: 0 */
+  --p-r-item: max(0px, calc(var(--p-r-pop) - 4px));                  /* menu and combo items: 6 / 2 / 10 / 0 */
+  --p-r-card: calc(var(--p-r) * 1.5);                                /* panels, the list object, filters, detail cards, tiles: 12 */
+  --p-pad: var(--tv-default-section-padding, 10px);                  /* tab pane padding, a framework constant */
+  --p-border-hover: color-mix(in srgb, var(--p-border-strong), var(--p-text) 18%);   /* field border on hover - setting `field-style` */
+  --p-primary-hover: color-mix(in srgb, var(--bs-primary), #000 12%);                /* primary button on hover */
+
+  /* Layout, phone values in the block at the end */
+  --p-ws-gap: 6px;                    /* workspace margin */
+  --p-form-x: 24px;                   /* fields and tab strips from the panel edge */
+  --p-list-x: 22px;                   /* document kinds and filters in line with the list search */
+  --p-fade-top: 40px;                 /* top fade of a scrolling pane */
+  --p-fade-bottom: 40px;              /* bottom fade of a scrolling pane */
+  --p-fade-len: 40px;                 /* scroll distance over which the fade appears or disappears, an animation-range */
+
+  /* Light mode colors */
+  --p-app-bg: #f8f9fa;                /* application background - setting `app-background` */
+  --p-sidebar: #f8f9fa;               /* sidebar base - setting `menu-line` */
+  --p-surface: #fff;                  /* panels, ribbon, lists */
+  --p-surface-2: #f5f7fa;             /* list header bar, window tab bar, window title - setting `app-background` */
+  --p-track: #eef1f5;                 /* pill track - setting `text-colors` */
+  --p-field-bg: #fff;                 /* fields and buttons - settings `field-fill`, `field-style` */
+  --p-border: #e4e8ee;                /* panel outlines - setting `app-background` */
+  --p-border-strong: #d3d9e2;         /* field and button borders - settings `field-border`, `field-style` */
+  --p-line: #eef1f5;                  /* row lines, line under a group box title - setting `app-background` */
+  --p-text: #1f2633;                  /* text - setting `text-colors` */
+  --p-text-2: #4a5464;                /* secondary text, icons - setting `text-colors` */
+  --p-muted: #626b7a;                 /* muted text, labels, 5:1 - setting `text-colors` */
+  --p-tab-inactive: #62666d;          /* inactive tabs, 5:1 - settings `inactive-tabs`, `text-colors` */
+  --p-hover: rgba(30, 41, 59, .055);  /* hover - setting `text-colors` */
+  --p-active-bg: rgba(var(--bs-primary-rgb), .10);   /* selection in the menu and the ribbon - setting `selection` */
+  --p-active-text: #2c5fb4;           /* selection text - settings `palette`, `app-colors` */
+  --p-focus: color-mix(in srgb, var(--bs-primary) 55%, #3d9bff);   /* 1px focus ring - setting `field-style` */
+  --p-thumb: rgba(30, 41, 59, .22);   /* scrollbar thumb */
+  --p-pill-on: var(--p-surface);      /* active pill and selected segment of the segmented switch */
+  --p-seg-track: color-mix(in srgb, var(--p-text) 4%, transparent);   /* segmented switch track - settings `toggle-style`, `form-background` */
+  --p-seg-on-shadow: 0 0 0 1px var(--p-border), 0 1px 3px rgba(0, 0, 0, .10);   /* ring and shadow of the selected segment - setting `toggle-style` */
+  --p-rb-icon-fg: currentColor;       /* ribbon icon without a text-* color, lighter in dark mode */
+  --p-tile-value: var(--p-text);      /* values on detail cards on the phone */
+  --p-card-bg: var(--p-surface);      /* detail cards and list cards */
+  --p-card-bd: color-mix(in srgb, var(--p-border), transparent 30%);   /* detail card outline */
+  --p-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a93a3' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.8'/%3E%3Cpath d='M10.6 10.6 14 14'/%3E%3C/svg%3E");   /* magnifier, the color is written into the SVG - setting `text-colors` */
+
+  /* Shadows, xs to md turned off by setting `shadows` */
+  --p-shadow-xs: 0 1px 2px rgba(16, 24, 40, .06);
+  --p-shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 6px rgba(16, 24, 40, .05);
+  --p-shadow-md: 0 2px 4px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .07);
+  --p-shadow-menu: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
+  --p-shadow-card: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .08), 0 12px 24px -8px rgba(16, 24, 40, .14);
+  --p-shadow-lift: var(--p-shadow-card);   /* raised detail card, i.e. the selected one */
+
+  /* Palette - setting `palette`. --p-ink-* is the text on a color fill,
+     --p-fill-* the r, g, b fill behind a document kind icon */
+  --p-ink-primary: #fff;  --p-ink-secondary: #fff;  --p-ink-success: #fff;
+  --p-ink-info: #fff;  --p-ink-warning: #1f2633;  --p-ink-danger: #fff;
+  --p-fill-primary: var(--bs-primary-rgb);  --p-fill-secondary: var(--bs-secondary-rgb);  --p-fill-success: var(--bs-success-rgb);
+  --p-fill-info: var(--bs-info-rgb);  --p-fill-warning: var(--bs-warning-rgb);  --p-fill-danger: var(--bs-danger-rgb);
+
+  /* Form background, the value `none` of setting `form-background`.
+     Every other value writes a package: these variables plus tab and group box values. Setting `list-style` shapes the list */
+  --p-form-bg: var(--p-surface);      /* panels and forms, a gradient in the package */
+  --p-form-attach: scroll;            /* fixed for every package value except `light-gray` */
+  --p-form-fade: var(--p-surface);    /* fade color in form panes */
+  --p-wall: var(--p-app-bg);          /* backdrop around cards and lists, --p-surface in the package and on the phone */
+  --p-form-pane: var(--p-surface);    /* scrolling form pane. Opaque, so scrolling does not repaint. Transparent in the package */
+
+  /* List: the header bar and the records form one rounded object */
+  --p-row-hover: var(--p-hover);      /* row under the cursor - setting `row-hover` */
+  --p-row-active: #e9ecf0;            /* selected row - setting `row-selected-color` */
+  --p-row-line: var(--p-line);        /* line between rows - setting `column-header` */
+  --p-row-r: var(--p-r-bar);          /* row bar corners on hover and selection - settings `list-style`, `column-header` */
+  --p-list-r: 0px;                    /* list pane corners, 0 because the header bar and the row bar carry them. --p-r-card for setting `list-style` = `card` */
+  --p-list-bg: var(--p-surface);      /* list pane background. Opaque, so scrolling does not repaint */
+  --p-belt-bg: var(--p-surface-2);    /* header bar background - settings `column-header`, `column-header-bar` */
+  --p-belt-edge: var(--p-border);     /* top and side lines of the header bar, hidden by the bar color for a card list */
+  --p-belt-r: var(--p-r-bar);         /* header bar corners - settings `list-style`, `column-header`, `column-header-bar` */
+
+  /* Group box. A subgroup inherits each value through var(--p-sub-x, var(--p-grp-x)) in roles.css */
+  --p-grp-bg: transparent;            /* title background, gray or blue for a bar - setting `group-title-style` */
+  --p-grp-line: var(--p-line);        /* line under the title, --bs-primary for the accent, transparent for none - setting `group-title-style` */
+  --p-grp-belka: 0;                   /* 0 = title with a line, 1 = title on a bar. Paddings and corners derive from this number */
+  --p-grp-gap: 4px;                   /* space above the title - setting `group-title-gap` */
+  --p-grp-pb: 4px;                    /* space between the title text and the line under it, 6px in the framework mobile DOM below */
+  --p-grp-size: 14px;                 /* title text size - setting `group-title-size` */
+  --p-grp-case: none;                 /* uppercase - setting `group-title-text` */
+  --p-grp-weight: 600;                /* text weight - setting `group-title-text` */
+  --p-grp-mark: inline-block;         /* blue dash before the name, none hides it - setting `group-title-mark` */
+
+  /* Tabs, filters, phone, sidebar, badges */
+  --p-track-bg: var(--p-track);       /* pill track background, darker in the package - settings `form-tabs`, `tab-strips` */
+  --p-track-ring: none;               /* outline of the pill track and the segmented switch, 1px in the package */
+  --p-filters-bg: color-mix(in srgb, var(--p-surface-2) 65%, var(--p-surface));   /* filter panel background - setting `filters` */
+  --p-m-list-bg: var(--p-surface);    /* detail card list background on the phone - setting `phone-list-background` */
+  --p-side-bg: radial-gradient(120% 60% at 0% 0%, rgba(var(--bs-primary-rgb), .13), transparent 70%),
+    radial-gradient(90% 40% at 100% 100%, rgba(var(--bs-primary-rgb), .06), transparent 70%), var(--p-sidebar);   /* sidebar, the `glow` value of setting `menu-background` */
+  --p-badge-a: 14%;                   /* badge background opacity in a palette color */
+
+  /* Modules: calendar and AI assistant */
+  --p-cal-tint: 32%;  --p-cal-ink: #000;  --p-cal-k: 35%;  --p-cal-k2: 42%;   /* calendar tile: background tint, text base color, tile color in the title and the text */
+  --p-ai-tint: 7%;  --p-ai-line: 18%;                                         /* background and outline of an AI answer bubble */
+  --p-frame-wall: var(--p-surface);       /* iframe background: AI chat, chat, timeline. Transparent in the package, so the card background shows */
+
+  /* Bridges to framework variables */
+  --bs-font-sans-serif: var(--p-font);  --bs-body-font-family: var(--p-font);
+  --t-border-radius: var(--p-r);  --bs-border-radius: var(--p-r);  --bs-border-radius-sm: var(--p-r-item);
+  --bs-border-radius-lg: var(--p-r-pop);  --bs-border-radius-xl: var(--p-r-card);  --bs-border-radius-xxl: var(--p-r-card);
+  --content-background-color: var(--p-surface);  --nav-background-color: var(--p-sidebar);
+  --dark-background: var(--p-surface);  --scheduler-background: var(--p-surface);
+}
+
+/* Dark mode: only the values that depend on the mode */
+html:not(#cloud-theme-off)[data-bs-theme=dark] {
+  --p-app-bg: #121418;  --p-sidebar: #16191e;  --p-surface: #1c2026;  --p-surface-2: #23272e;  --p-track: #262b33;
+  --p-field-bg: #16191e;  --p-border: #2d333c;  --p-border-strong: #3a414b;  --p-line: #262b32;
+  --p-text: #dde2e8;  --p-text-2: #b5bcc6;  --p-muted: #8d96a3;
+  --p-tab-inactive: #979ba2;   /* at least 5:1 on the track #262b33 (5.10), the bar #23272e (5.37) and the panel (5.86) */
+  --p-hover: rgba(255, 255, 255, .05);  --p-active-bg: rgba(var(--bs-primary-rgb), .20);  --p-active-text: #8fb3ee;
+  --p-row-active: #2a2f37;  --p-focus: color-mix(in srgb, var(--bs-primary) 50%, #6fb4ff);  --p-thumb: rgba(255, 255, 255, .18);
+  --p-pill-on: var(--p-border-strong);  --p-seg-track: color-mix(in srgb, var(--p-text) 7%, transparent);
+  --p-rb-icon-fg: var(--p-text);  --p-tile-value: #c9cfd8;  --p-badge-a: 20%;  --p-mesh-k: 2.2;
+  --p-seg-on-shadow: 0 0 0 1px var(--p-border-strong);
+  --p-cal-tint: 20%;  --p-cal-ink: #fff;  --p-cal-k: 10%;  --p-cal-k2: 18%;  --p-ai-tint: 13%;  --p-ai-line: 30%;
+  --p-card-bg: color-mix(in srgb, var(--p-surface) 90%, #fff);  --p-card-bd: var(--p-border-strong);
+  --p-side-bg: radial-gradient(120% 60% at 0% 0%, rgba(var(--bs-primary-rgb), .22), transparent 70%),
+    radial-gradient(90% 40% at 100% 100%, rgba(var(--bs-primary-rgb), .10), transparent 70%), var(--p-sidebar);
+  --p-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237d8794' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.8'/%3E%3Cpath d='M10.6 10.6 14 14'/%3E%3C/svg%3E");
+  --p-shadow-xs: 0 1px 2px rgba(0, 0, 0, .35);
+  --p-shadow-sm: 0 1px 2px rgba(0, 0, 0, .30), 0 2px 8px rgba(0, 0, 0, .22);
+  --p-shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 10px 24px rgba(0, 0, 0, .3);
+  --p-shadow-menu: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
+  --p-shadow-card: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 4px rgba(0, 0, 0, .35), 0 8px 20px rgba(0, 0, 0, .45);
+  --p-shadow-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 14px -4px rgba(0, 0, 0, .55), 0 16px 28px -10px rgba(0, 0, 0, .6);
+}
+
+/* Framework mobile DOM below 768px: only the values that depend on framework rules at this width */
+@media (max-width: 767.98px) {
+  html:not(#cloud-theme-off) { --p-grp-pb: 6px; }   /* group box title: gap to the line as in the framework */
+}
+
+/* Phone below 600px: values only. The generated theme variables come after this block, so a setting wins over it */
+@media (max-width: 599.98px) {
+  html:not(#cloud-theme-off) { --p-ws-gap: 0px;  --p-form-x: 16px;  --p-list-x: 16px;  --p-fade-top: 36px;  --p-fade-bottom: 56px;  --p-wall: var(--p-surface);
+    --p-tor-x: 16px; }   /* optional parameter: tab track inset from the sides, 10px at the place of use outside the phone */
+}
+
+/* Optional parameters
+   An optional parameter has no declaration, and the place of use holds its default. The settings that write it follow the dash.
+   A setting with the options `standard` and one other writes its parameters only for the other option.
+   Without the parameter a rule keeps the base value, or the framework value where the framework sets it.
+
+   Window bar
+   --p-wt-bg / -bd / -fg: window title badge, in roles.css - `window-title`, `top-bar`
+   --p-wt-flex / -m / -pad / -maxw / -bw / -r / -lh: window title as plain text from the left, like the framework .flex-fill,
+     -flex in W3 - `top-bar`
+   --p-bar-h / --p-bar-fg: top bar height and button color - `top-bar`
+   --p-btab-r / -h / -self / -hover-bg / -hover-line / -on-bg / -on-fg / -on-w / -line / -px: top bar tabs and page title,
+     pills by default - `window-tabs`
+
+   Workspace and main window
+   --p-ws-t: workspace margin, W1 - `workspace-spacing`
+   --p-pane-pt / -pb: main window pane padding, W5 - `workspace-spacing`
+   --p-wtabs-r / -glow / -bd: window panel - `workspace-spacing`, `text-colors`
+   --p-wtab-h / -bw / -on-w / -line / -hover-line: main window tab bar and line, framework look by default, W40 - `window-tabs`
+   --p-wtab-on-fg / -pl / -x-d / -x-c / -x-w / -x-ml / -x-pad: active tab text, tab padding, close button - `window-tabs`
+   --p-wtab-x-on / -x-pe: close button of the active tab without hover, opacity 0 or 1 and pointer events.
+     Hidden by default - `window-tabs`
+   --p-win-sh: card window shadow, read inside @container style(--p-shadow-sm: none) in roles.css - `shadows`
+
+   Tabs
+   --p-track-pad: pill track padding - `form-tabs`, `tab-strips`
+   --p-tabs-ring: pill track outline, --p-track-ring by default - `form-tabs`, `tab-strips`
+   --p-tor-x: pill track inset from the sides, also set in the phone block above
+   --p-tor-top: pill track inset from the top - `tab-strips`
+   --p-tor-r: pill track corners, --p-r-pop by default - `tab-strips`
+   --p-tor-w / -mb / -h / -ai / -li-pad / -gap / -line: full-width tab strip with a line under it, W6 - `tab-strips`
+   --p-tk-top / --p-tk-x: pill track in a card panel - `tab-strips`
+   --p-pill-weight / -on-weight: pill text weight - `inactive-tabs`, `tab-strips`
+   --p-pill-on-bg / -on-fg / -r / -shadow: active pill - `form-tabs`, `tab-strips`, `form-background`
+   --p-pill-hover-bg / -hover-line: pill under the cursor, W6 - `tab-strips`
+   --p-list-pane-pt: gap between the tabs and the list in a card window or modal, 0 by default - `tab-strips`
+
+   Document kinds
+   --p-kind-off-fg / -on-bg / -on-fg: inactive text, active fill, the kind color by default - `form-tabs`, `tab-strips`
+   --p-tr-x / --p-kind-fs: track inset and font size - `tab-strips`
+   --p-kind-h: track height, --p-tor-h by default
+   --p-kind-pane-pb: space under the document kinds, 0 by default - `tab-strips`
+   --p-pane-pt-kind: top padding of a pane with document kinds, --p-pane-pt by default, W5 - `tab-strips`
+
+   Group box and subgroup
+   --p-grp-color: title text color, --p-text by default
+   --p-sub-bg / -line / -belka / -gap / -mark / -size / -case / -weight: subgroup title, like the group box or a gray bar
+     by default - `subgroup-title-style`, `-text`, `-size`, `-gap`, `-mark`
+   --p-sub-card-bg: subgroup card background, the framework --bs-body-bg by default - `form-background`
+   --p-gh-gap / -size / -line: level 1 title .tc-group-header - `group-bars`
+   --p-gbox-belka / -bg / -line / -gap / -size / -r: title of a top-level group box as a bar - `group-bars`
+   --p-gbox-card-r / -mx / -pad: corners, margin and padding of a top-level group box, W7 - `group-bars`
+   With --p-gbox-belka: 1, @container style() rules set the title line height 22 / 20px in roles.css and the bar margin in W44.
+
+   Fields and buttons
+   --p-label / -ls / -lh / -top: field label - `text-colors`, `field-style`
+   --p-ph: placeholder in a field - `field-style`
+   --p-field-bd / -r / -ring: field border, corners and focus ring - `fields`, `field-style`
+   --p-check-r / --p-check-bd: checkbox, W8 - `radius-scale`, `field-style`
+   --p-r-btn: corners of buttons, menus and the list search - `radius-scale`
+   --p-btn-px: button padding - `field-style`
+   --p-seg-ring / -ring-h / -h / -on-bg: segmented switch - `toggle-style`
+
+   List
+   --p-col-size / -case / -weight: column title text - `column-title-size`, `column-title-text`
+   --p-search-w: list search width - `list-search`, `list-search-size`
+   --p-search-m / -bp / -bs / -h / -gap: list search above the list, W10 - `list-search-size`
+   --p-belt-line: line under the header bar - `column-header`
+   --p-belt-bt / -bb / -sh / -h / -gap: column header bar - `column-header-bar`
+   --p-belt-cap: end of the header bar above the scrollbar, none hides it - `column-header-bar`, `list-style`
+   --p-sort-mt: sort arrow in the header bar, W43 - `column-header-bar`
+   --p-row-zebra: stripe of even rows - `column-header`
+   --p-row-active-hover: selected row under the cursor - `selection`
+   --p-list-bw / -grow: list pane border width and growth - `list-style`
+   --p-list-pas: header bar line and bar drawn over the scrollbar lane - `list-style`
+   --p-num: digits in numeric cells - `digits`
+   --p-ava-d / -m / -h / -va: avatar in a row - `row-avatars`
+   --p-badge-pad / -fs / -w / -ls / -lh / -va / -ring / -k1: badge, W41 - `badges`
+
+   Filters
+   --p-filters-line / -bw / -fade: filter panel line, border width and fade - `filters`, `form-background`
+   --p-filters-ml / -mt / -r / -dock: docked filter panel next to a list under document kinds - `filters`
+   --p-filters-direct-r / -direct-bg / -direct-sh / -fill, --p-split-bg / -sh / -h: docked filter panel next to a list
+     placed directly in a tab pane, W42 - `filters`
+
+   Sidebar
+   --p-side-item-fg: item color - `menu-item-color`
+   --p-side-line / --p-side-on-w: line on the right, text weight of the open page - `menu-line`
+   --p-ms-bd / -bg / -r: menu search field, -bg in W12 - `menu-search`
+   --p-acc-bd / -bd-h / -bg / -bg-h / -shadow / -shadow-h / -img-r: account box, -bg and -bg-h in W12 - `account`
+
+   Palette and paging
+   --p-ico-fill: 1 colors the .text-* icons with --p-fill-*. Only an @container style() condition in modules.css reads it
+     - `app-colors`
+   --p-page-on-bg / -on-fg: active page of the paging, a primary fill by default - `app-colors`
+
+   Picker window
+   --p-pick-h: picker window height, W31 - `list-style`
+
+   List types, read in lists.css
+   --p-wiel-lines - `multiline-rows`
+   --p-kafelki-min / --p-kafelki-gap - `tile-min-width`, `tile-gap`
+   --p-fiszki-gap - `card-gap` */

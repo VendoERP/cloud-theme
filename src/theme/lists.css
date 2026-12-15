@@ -1,0 +1,82 @@
+/* List types. A list type is a class mapped to a named style, and several classes can share one style.
+   A type style is a variable block, plus a layout where needed. Corners, palette, header bar, hover and selection
+   come from the shared list variables for every type, so a type changes only what sets it apart.
+   Parameter chain kind → object → global, e.g. --p-kafelki-gap (setting `tile-gap`) → --p-list-gap → 16px.
+
+   List class → style
+   .td-datagrid, .lista-zwykla          rows, the default. Only the list variables of variables.css, no block
+   .lista-wielolinijkowa, .lista-uwag   multiline. A cell wraps its text to N lines
+   .lista-kafelki, .lista-sklep         tiles like in a shop: picture, name, price
+   .lista-fiszki                        detail cards in one column. On the phone the framework builds them, see phone.css
+   For a new type, add its class to an existing block, or add a variable block and a layout.
+   The application does not use these classes yet. */
+
+html:not(#cloud-theme-off) {
+
+/* Type variables */
+.td-datagrid:is(.lista-wielolinijkowa, .lista-uwag) {
+  --p-cell-ws: normal;                                          /* cell text wrapping */
+  --p-row-lines: var(--p-wiel-lines, 3);                        /* lines per cell - setting `multiline-rows` */
+}
+.td-datagrid:is(.lista-kafelki, .lista-sklep) {
+  --p-list-cols: repeat(auto-fill, minmax(var(--p-kafelki-min, 180px), 1fr));   /* grid columns - setting `tile-min-width` */
+  --p-list-gap: var(--p-kafelki-gap, 16px);                     /* setting `tile-gap` */
+}
+.td-datagrid.lista-fiszki {
+  --p-list-cols: 1fr;
+  --p-list-gap: var(--p-fiszki-gap, 16px);                      /* setting `card-gap` */
+}
+
+/* Layout
+   Each type class is written out separately, without :is() and without nesting under a class list.
+   An ancestor with a single class goes into the browser's ancestor filter, so a cell of a plain list is rejected at once.
+   The filter skips :is() with several arguments, also a nested & under a class list,
+   and every cell of every list would go through full matching. A new type class needs a new line in each selector list below. */
+
+/* Multiline: text in a <span> or <div> of a cell is clamped to N lines. Bare text in a td wraps without a limit */
+.td-datagrid.lista-wielolinijkowa > section > table > tbody > tr > td > span,
+.td-datagrid.lista-uwag > section > table > tbody > tr > td > span,
+.td-datagrid.lista-wielolinijkowa > section > table > tbody > tr > td > div,
+.td-datagrid.lista-uwag > section > table > tbody > tr > td > div {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--p-row-lines); overflow: hidden;
+}
+
+/* Cards of tiles and detail cards: the <tr> row is the card.
+   roles.css sets the row state for hover and selection as --p-cell-state on the <tr>.
+   The whole card paints it, and the cells stay transparent.
+   The card background is a background-image layer, because W11 keeps the <tr> background color transparent with !important. */
+.td-datagrid.lista-kafelki > section,
+.td-datagrid.lista-sklep > section,
+.td-datagrid.lista-fiszki > section {
+  mask-image: none; animation: none;                            /* no side mask and no list pane fade, the grid does not scroll sideways */
+}
+.td-datagrid.lista-kafelki > section::after,
+.td-datagrid.lista-sklep > section::after,
+.td-datagrid.lista-fiszki > section::after { display: none; }
+.td-datagrid.lista-kafelki > section > table,
+.td-datagrid.lista-sklep > section > table,
+.td-datagrid.lista-fiszki > section > table { display: block; }
+.td-datagrid.lista-kafelki > section > table > thead,
+.td-datagrid.lista-sklep > section > table > thead,
+.td-datagrid.lista-fiszki > section > table > thead { display: none; }
+.td-datagrid.lista-kafelki > section > table > tbody,
+.td-datagrid.lista-sklep > section > table > tbody,
+.td-datagrid.lista-fiszki > section > table > tbody {
+  display: grid; grid-template-columns: var(--p-list-cols); gap: var(--p-list-gap); padding: 4px;
+}
+.td-datagrid.lista-kafelki > section > table > tbody > tr,
+.td-datagrid.lista-sklep > section > table > tbody > tr,
+.td-datagrid.lista-fiszki > section > table > tbody > tr {
+  --p-card-now: var(--p-cell-state, var(--p-card-bg));
+  display: grid; padding: 12px; border: 1px solid var(--p-card-bd); border-radius: var(--p-r-card);
+  background-image: linear-gradient(var(--p-card-now), var(--p-card-now)), linear-gradient(var(--p-card-bg), var(--p-card-bg));
+  box-shadow: var(--p-shadow-card);
+}
+.td-datagrid.lista-kafelki > section > table > tbody > tr > td,
+.td-datagrid.lista-sklep > section > table > tbody > tr > td,
+.td-datagrid.lista-fiszki > section > table > tbody > tr > td {
+  --p-cell-bg: transparent; --p-r-top: 0px; --p-r-bot: 0px;
+  display: block; border: 0; box-shadow: none;
+}
+
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konfigurator stylu Vendo</title>
+<style>
+  html, body { margin: 0; background: #14181e; color: #fff; font: 12px/1.35 Inter, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 10px; background: #1b2028; }
+  header { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  footer { position: sticky; bottom: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+  main { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px; }
+  .logo { margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: #4dabf7; color: #111; font-weight: 700; letter-spacing: .04em; font-size: 11px; }
+  .spacer { flex: 1; }
+  .name, .message { opacity: .65; margin: 0 6px; }
+  .status { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+  .status.error { background: #e5484d; color: #fff; cursor: help; }
+  button, input, select { font: inherit; color: #fff; border: 0; border-radius: 8px; }
+  .btn, .theme { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); cursor: pointer; white-space: nowrap; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.primary, header > .btn { background: rgba(110, 160, 255, .55); font-weight: 600; }
+  .theme { min-width: 26px; background: transparent; }
+  .theme.active { background: rgba(255, 255, 255, .2); font-weight: 700; }
+  input { padding: 4px 6px; background: rgba(255, 255, 255, .14); }
+  select { width: 100%; min-width: 0; padding: 4px 6px; background: rgba(255, 255, 255, .12); cursor: pointer; }
+  select.changed { background: rgba(110, 160, 255, .42); }
+  option { color: #000; }
+  .column { flex: 1 1 300px; min-width: 280px; display: flex; flex-direction: column; }
+  .section { margin: 0 0 8px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; background: rgba(255, 255, 255, .035); overflow: hidden; }
+  .section > summary { padding: 7px 10px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, .11); border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .inner { padding: 2px 10px 8px; }
+  .group { margin: 12px 0 4px; padding-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8fb8ff; border-bottom: 1px solid rgba(143, 184, 255, .28); }
+  .row { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 6px; margin: 3px 0; }
+  .label { opacity: .8; overflow-wrap: anywhere; }
+  .dimmed { opacity: .5; }
+  .difference, .flag { display: inline-flex; align-items: center; margin-left: 4px; padding: 0 5px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 15px; vertical-align: 1px; cursor: help; background: #f5b301; color: #1f2633; }
+  .flag { justify-content: center; width: 16px; height: 16px; padding: 0; border-radius: 50%; font-size: 11px; }
+  .flag.off { background: rgba(255, 255, 255, .18); color: #fff; }
+  .control { display: flex; gap: 4px; align-items: center; min-width: 0; }
+  .palette { margin: 4px 0 8px 124px; display: grid; gap: 2px; font-size: 10px; }
+  .palette .mode { margin-top: 4px; font-weight: 600; opacity: .75; }
+  .palette .note { opacity: .65; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; border-radius: 4px; padding: 2px; }
+  .swatch { border-radius: 4px; padding: 3px 0; text-align: center; font-weight: 600; }
+  .picker { width: 28px; height: 24px; padding: 0; background: none; cursor: pointer; flex: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<script type="module" src="/panel.js"></script>
+</body>
+</html>

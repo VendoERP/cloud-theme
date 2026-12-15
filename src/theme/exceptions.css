@@ -1,0 +1,254 @@
+/* Closed list of !important. Each entry starts with its number, which "+ W…" comments in the other theme files point to.
+   Reason codes: fw - the framework has !important, bs - a Bootstrap utility class has it, inline - an app style attribute.
+   An !important declaration in a layer beats !important in unlayered sheets. A normal one in a layer loses to any unlayered rule,
+   so every declaration here must be !important. One declaration per property, states change a variable in the role rule. */
+
+@layer theme-exceptions {
+/* W2 Scrollbar thumb - fw: ::-webkit-scrollbar-thumb #d2d2d2. No ancestor selector, like the global scrollbars in roles.css */
+::-webkit-scrollbar-thumb { background: var(--p-thumb-c) padding-box !important; }
+
+html:not(#cloud-theme-off) {
+
+/* W1 Workspace margin and height - fw: .tc-workspace. Panel splitters - inline: width set while dragging */
+:is(.tw-window, .tw-modal) > .page > section > .tc-workspace { margin: var(--p-ws-gap) !important;   /* Setting `workspace-spacing` sets --p-ws-t to the framework margin of 10px */
+  @media (min-width: 600px) { margin: var(--p-ws-t, var(--p-ws-gap)) !important; height: calc(100% - 2 * var(--p-ws-t, var(--p-ws-gap))) !important; } }
+.tc-workspace-sp-h { width: 16px !important; }
+.tc-workspace-sp-v { height: 16px !important; }
+
+
+/* W3 Window bar. Ribbon tabs - fw: color #757575, hover background. Bar buttons - fw: background.
+   Title - bs: .flex-fill, fw: color and weight in dark mode. Window buttons - bs: .justify-content-* */
+.tn-ribbon > header > a, .tn-ribbon > footer > a, :is(.tw-window, .tw-modal) > .page > header > a {
+  background-color: var(--p-tab-bg) !important; color: var(--p-tab-fg) !important; }
+.tn-ribbon > header > button, :is(.tw-window, .tw-modal) > .page > header > button,
+.tn-ribbon > header .tn-toolbox button, :is(.tw-window, .tw-modal) > .page > header .tn-toolbox button { background-color: var(--p-bar-bg) !important; }
+:is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
+:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {   /* Setting `top-bar`: --p-wt-flex makes the title grow like .flex-fill */
+  flex: var(--p-wt-flex, 0 1 auto) !important; color: var(--p-wt-fg, var(--p-text)) !important; font-weight: 600 !important; }
+:is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child > button,
+:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child > button { justify-content: center !important; }
+
+/* W4 Ribbon button - fw: hover background. Icons of disabled and checked buttons - bs: .text-* color */
+.tn-ribbon > section > ul > li > ul > li { background-color: var(--p-rb-bg) !important; }
+.tn-ribbon > section > ul > li > ul > li.text-muted > i, .tn-ribbon > section > ul > li > ul > li.text-muted > span {
+  color: color-mix(in srgb, var(--p-muted) 55%, var(--p-surface)) !important; }
+.tn-ribbon > section > ul > li > ul > li.tf-checked > i, .tn-ribbon > section > ul > li > ul > li.tf-checked > span { color: var(--p-active-text) !important; }
+
+/* W5 Main window pane 4px / 8px - fw: pane padding. Document kinds above a list at full height - fw: .tf-h-100 minus 10px */
+@media (min-width: 768px) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {   /* Setting `workspace-spacing` sets --p-pane-pt / -pb to the framework 10px */
+    padding-top: var(--p-pane-pt, 4px) !important; padding-bottom: var(--p-pane-pb, 8px) !important;
+    &:has(> .tc-tabs.tf-noborder) { padding-top: var(--p-pane-pt-kind, var(--p-pane-pt, 4px)) !important; }   /* Setting `tab-strips`: document kinds right under the window tabs */
+    > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { height: 100% !important; } }
+}
+
+/* W6 Pill track and pills - fw: collapsed card border, bold .tf-topactive, hover and selection background and shadow */
+.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
+  border: 0 !important; border-bottom: var(--p-tor-line, 0) !important;                    /* Setting `tab-strips`: line under the tab bar */
+  > ul { border: 0 !important; }
+  > ul > li { border: 0 !important; background-color: var(--p-pill-bg) !important; font-weight: var(--p-pill-w) !important;
+    &.tf-active { box-shadow: var(--p-pill-shadow, none) !important; }
+    &:not(.tf-active):hover { box-shadow: var(--p-pill-hover-line, none) !important; }   /* Setting `tab-strips`: underline on hover, framework value none */
+    > a { font-weight: inherit !important; } } }
+
+/* W40 Main window tabs with setting `window-tabs` set to `underline`: line under the active and hovered tab as a shadow.
+   fw: li.tf-active, li:hover { box-shadow: none !important }. Without the setting the value is none, like the framework */
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
+  &.tf-active { box-shadow: var(--p-wtab-line, none) !important; }
+  &:not(.tf-active):hover { box-shadow: var(--p-wtab-hover-line, none) !important; } }
+
+/* W7 Group box and subgroup - fw: .tc-group > header and .tc-group-header padding, borders, background, 12px uppercase text.
+   Only the top-level group box loses the framework card. A subgroup keeps it */
+.tc-group:not(.tc-group .tc-group) { margin: 0 var(--p-gbox-mx, 0) !important; border: 0 !important;   /* Setting `group-bars`: card margin and padding through --p-gbox-mx / -pad */
+  > section { padding: var(--p-gbox-pad, 0) !important; border: 0 !important; } }
+.tc-group-header, .tc-group > header {
+  padding: calc(var(--p-t-k) * 6px + (1 - var(--p-t-k)) * (10px + var(--p-t-gap))) calc(var(--p-t-k) * var(--p-pad)) calc(var(--p-grp-pb) + var(--p-t-k) * 2px) !important;
+  margin-inline: var(--p-t-mx) !important;
+  border-top: calc(var(--p-t-k) * var(--p-t-gap)) solid transparent !important; border-bottom: 1px solid var(--p-t-line) !important;
+  background: var(--p-t-bg) padding-box !important;
+  > span { font-size: var(--p-t-size) !important; text-transform: var(--p-t-case) !important; font-weight: var(--p-t-weight) !important;
+    color: var(--p-grp-color, var(--p-text)) !important; } }
+
+/* W8 Fields. Input group buttons and addons - fw: .tc-input-group button border, vendo-theme color in dark mode.
+   Checkbox - fw */
+.tc-input-group > button, .tc-input-group > span { border-color: var(--p-border-strong) !important; color: var(--p-in-fg) !important; }
+.tl-formgroup .tc-input-group:not(:has(> span)) > button { border: 0 !important; background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; }
+.tp.tp-checkbox { border: 1.5px solid var(--p-check-bd, var(--p-border-strong)) !important;   /* --p-check-bd / -r: settings `field-style` and `radius-scale` */
+  border-radius: var(--p-check-r, clamp(2px, calc(var(--p-r) / 2 + 1px), 6px)) !important; }
+
+/* W9 Button - fw: background, border, padding. Segmented switch segment - fw: .tl-buttons .tf-checked color and background */
+.tp.tp-button { background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; border: var(--p-btn-bw) solid var(--p-btn-on-bd, var(--p-btn-bd)) !important;
+  padding: var(--p-btn-pad) !important; }   /* The state variable --p-btn-on-* comes before the value, see roles.css */
+.tl-buttons > .tp.tp-button { color: var(--p-btn-fg) !important; }
+.tl-buttons > .tp.tp-button.tf-checked i, .tl-buttons > .tp.tp-button.tf-checked span { color: inherit !important; }
+
+/* W10 Lists. Badge - bs: .bg-*. Record separator - fw: vendo-theme mail list. Search bar - fw: background, border, margin -8px.
+   Group box or tab that starts with a list - fw: 10px */
+.tp-badge[class*=bg-] { background-color: color-mix(in srgb, var(--p-badge-c) calc(var(--p-badge-a) + var(--p-badge-k, 0%)), transparent) !important; }
+.td-datagrid > section > table > tbody.td-datagrid-rs > tr > td { height: 1px !important; background: var(--p-line) !important; }   /* The rest of the separator: roles.css */
+.td-datagrid > header { background: transparent !important; border-top: 0 !important; padding: 0 !important; margin: 0 0 var(--p-search-gap, 8px) !important;
+  > .te-search { width: var(--p-search-w, 100%) !important; } }
+.tc-group > section:has(> .td-datagrid:first-child) { padding-top: 0 !important; }
+:is(.tw-window.v-card, .tw-modal) .tc-tabs > section:has(> .tl-grid.v-list) { padding-top: var(--p-list-pane-pt, 0) !important; }   /* Setting `tab-strips`: 10px under the tabs */
+
+/* W11 List header bar and cells - fw: html[data-ui-mode=mini] padding, `thead tr *` 12px uppercase text,
+   row hover background */
+@media (min-width: 768px) {
+  .td-datagrid > section > table {
+    > thead > tr > th { padding: calc((var(--p-head-h) - 22px) / 2) .24rem !important; font-size: var(--p-col-size, 14px) !important;
+      text-transform: var(--p-col-case, none) !important; font-weight: var(--p-col-weight, 600) !important;
+      > span, > div, > div > span { font-size: inherit !important; text-transform: inherit !important; font-weight: inherit !important; } }
+    > tbody:not(.td-datagrid-rs) > tr > td { padding-block: var(--p-cell-pad) !important; background-color: var(--p-cell-bg, transparent) !important;
+      &.tf-editor { padding-block: 1px 2px !important; } }
+  }
+}
+
+.td-datagrid > section > table > tbody > tr { background-color: transparent !important; }   /* W11 Row background - fw: hover #ebf1fa. The cell paints it */
+/* W11a Editable list - fw: editable cells get a light blue background, which draws stripes through the whole list.
+   The cell takes its background from the same state variables as in W11. :has() only on the list container */
+.td-datagrid:has(td[readonly]) > section > table > tbody > tr > td:not([readonly]) { background-color: var(--p-cell-bg, transparent) !important; }
+
+/* W41 Blue badge - bs: .bg-primary background. Setting `badges` gives a weaker background, --p-badge-k1 times the opacity,
+   and a ring in roles.css. Without --p-badge-k1 the same as W10 */
+.tp-badge.bg-primary { background-color: color-mix(in srgb, var(--p-badge-c) calc(var(--p-badge-a) * var(--p-badge-k1, 1) + var(--p-badge-k, 0%)), transparent) !important; }
+
+/* W42 Filter splitter in the direct layout - fw: .tl-split-splitter { height: calc(100% - 12px) !important }.
+   Setting `filters` set to `docked` gives it the full pane height. The rest: roles.css */
+@media (min-width: 768px) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-tabs > section > .tl-split) > .tl-split-panel:has(> .tl-stack) + .tl-split-splitter:has(+ .tl-split-panel > .td-datagrid) {
+    height: var(--p-split-h, calc(100% - 12px)) !important; }
+}
+
+/* W43 Sort arrow in the column header bar - fw: .td-datagrid table thead th i { margin-top: 4px !important }.
+   Setting `column-header-bar` removes the margin, so a sorted column keeps the 36px bar height. Default like the framework */
+@media (min-width: 768px) {
+  .td-datagrid > section > table > thead > tr > th > i.float-end { margin-top: var(--p-sort-mt, 4px) !important; }
+}
+
+/* W44 Group card header bar - fw: .tc-group > header { margin: 0 16px !important },
+   margin-top: 4px !important in a grid column. Setting `group-bars` gives 8px above the bar and 4px below it.
+   The default margin comes from the framework, so there is no fallback value.
+   The rule applies only with --p-gbox-belka: 1 through a style container query */
+@container style(--p-gbox-belka: 1) {
+  .tc-group:not(.tc-group .tc-group) > header { margin-block: 8px 4px !important; }
+}
+
+/* W12 Sidebar - fw: aside and `aside *` background */
+.tw-window > aside { background: var(--p-side-bg) !important;
+  .tc-widget { margin-top: 8px !important; border: 1px solid var(--p-widget-bd) !important; background-color: var(--p-acc-bg, var(--p-field-bg)) !important;
+    &:hover { background-color: var(--p-acc-bg-h, var(--p-acc-bg, var(--p-field-bg))) !important; } }
+  .tc-widget :is(table, tr, td) { background-color: transparent !important; }             /* fw: table in the company and user widget */
+  .te-search { background-color: var(--p-ms-bg, var(--p-field-bg)) !important; } }
+.tn-navbar > li > ul > li { background-color: var(--p-item-bg) !important; }
+
+/* W20-W23 Phone */
+@media (max-width: 767.98px) {
+  :is(.tw-window.v-card, .tw-modal):has(> aside > ul.tn-navbar > li) > aside {            /* W20 Card menu - bs: .d-none, fw: drawer */
+    display: block !important; background: var(--p-surface) !important; }
+  .tc-tabs > section:not(:has(> .tc-tabs)):has(.td-datagrid-details) { background: var(--p-m-list-bg) !important;   /* W22 Detail cards - fw: margin -4px. The pane background beats the card panel pane */
+    .td-datagrid { margin-inline: 0 !important; } }
+  .td-datagrid:has(> section > table > tbody > tr > td.td-datagrid-details) { margin-inline: 4px !important; }
+  .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr > td.td-datagrid-details) {
+    box-shadow: var(--p-card-ring), var(--p-card-shadow) !important;
+    > tr > td { background-color: transparent !important; }
+    &.tf-active .tp.tp-checkbox { border-color: var(--bs-primary) !important; } }
+  /* W22a Empty or loading list: a single row with a [colspan] cell and no detail cards.
+     fw: margin -4px gives a horizontal scrollbar and a clipped search field, and a card border and shadow frame the ∅ sign.
+     Shallow :has(), once per list */
+  .td-datagrid:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
+    margin-inline: 0 !important;
+    > section > table > tbody, > section > table > tbody > tr { border: 0 !important; box-shadow: none !important; } }
+  .td-datagrid > section > table > tbody > tr:has(> td.td-datagrid-details) > td:not(.td-datagrid-details) { width: 32px !important; border: 0 !important; }   /* W22 Detail card checkbox - fw: width, bottom border */
+  .td-datagrid > section > table > tbody > tr > td.td-datagrid-details { border-bottom: 0 !important; }   /* W22b Detail card content with a checkbox inside - fw: td:has(.tp-checkbox) bottom line */
+  .td-datagrid-details > table > tbody > tr {
+    > td { padding: 8px 0 !important;
+      &:not([style*=background]) { background-color: transparent !important; } }
+    > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
+    > td + td a { color: inherit !important; }
+    > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; }
+    &:first-child > td { padding: 0 !important; text-align: left !important; }
+    &:first-child > td:first-child { font-size: 12px !important; } }
+}
+@media (max-width: 599.98px) {                                                             /* W23 Phone layout - fw: floating window, paddings */
+  :is(.tw-window, .tw-modal) > .page > section:has(> .tc-workspace) { padding: 0 !important; }
+  .tw-window.v-card { inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; }   /* inline: floating window */
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
+    > section { padding-inline: 4px !important; }
+    /* Detail cards in a card window get the 16px of the main list. The padding goes on the pane, not on the card,
+       otherwise the search field stays at 4px. Measured at 375px: search field and detail card span 16..359 */
+    > section:has(.td-datagrid-details) { padding-inline: 16px !important; }
+    > header { margin-left: var(--p-form-x) !important; margin-right: calc(var(--p-form-x) + 10px) !important;
+      max-width: calc(100% - 2 * var(--p-form-x) - 10px) !important; } }
+}
+
+/* W30-W39 Modules */
+app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !important;      /* W30 Page window - inline: about 70% height */
+  > .page { height: auto !important; flex: 1 1 auto !important; }
+  > .page > header > span.flex-fill { margin: 0 !important; } }
+.tw-modal > .page:not(:has(.tc-tabs, .tc-workspace)):has(.td-datagrid.tf-fill) { height: var(--p-pick-h, auto) !important; }   /* W31 Picker window - fw */
+@media (min-width: 768px) {                                                                /* W31 Any modal with a list - fw: heights, wrapping */
+  .tw-modal .page > section:has(.td-datagrid.tf-fill) { overflow: hidden !important;
+    > .tl-grid > .row:has(.td-datagrid.tf-fill) { flex-wrap: nowrap !important; height: auto !important; }
+    > .tl-grid > .row > .col-lg-12:has(.td-datagrid.tf-fill) { height: auto !important; } }
+  .tw-modal .tl-split:has(> .tl-split-panel > .td-datagrid.tf-fill) { height: auto !important; }
+  .tw-modal .tl-split-panel:has(> .td-datagrid.tf-fill) { min-height: 0 !important; } }
+.tl-wrapgrid:has(> .tp-button.vstack) { padding: 0 12px !important; }                     /* W32 Tiles - fw: 16px, tile corners and shadow */
+:is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack { border-radius: var(--p-r-card) !important; box-shadow: var(--p-shadow-sm) !important;
+  &:hover { border-color: var(--p-border-hover) !important; box-shadow: var(--p-shadow-md) !important; background-color: var(--p-surface) !important; } }
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(.td-chart) .tc-group:not(.tc-group .tc-group) {   /* W33 Dashboard - fw, inline: chart 240px */
+  margin: 12px !important; border: 1px solid var(--p-border) !important;
+  > section > .tl-grid > .row, > section > .tl-grid > .row > [class*=col] { height: 100% !important; }   /* Lets the chart fill the card height */
+  .td-chart.tf-fill { height: 100% !important; max-height: none !important; min-height: 240px !important; width: auto !important; margin: 0 16px !important; } }
+.tc-tabs > section:has(> .v-scheduler-container):not(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section) { padding-block: 0 !important; }   /* W34 Calendar - fw */
+/* W34a Task panel next to the calendar - inline: `style="font-size: 80%"` on the date, `style="font-weight: bold"` on the name.
+   Panel layout: modules.css */
+.v-scheduler-datails li > span { font-size: 12px !important; }
+.v-scheduler-datails > b { font-weight: 600 !important; }
+.v-scheduler-container .tbs-scheduler { height: 100% !important; margin: 0 !important; }
+.tbs-scheduler-header td, .tbs-scheduler-allday td { border-width: 0 1px 0 0 !important; border-style: solid !important; border-color: var(--p-border-strong) !important; }
+.tbs-scheduler-task-container div { background-color: color-mix(in srgb, var(--p-cal) var(--p-cal-tint), var(--p-surface)) !important;   /* inline: background while dragging */
+  &:hover { z-index: 50 !important; } }
+/* W34b Calendar panel in the `Panel` view - bs: .float-end and .mt-1 on the date. inline: width on the subject.
+   The summary row padding is also !important. Panel look: modules.css */
+.v-scheduler-container .td-webview {
+  ul > li > span { float: none !important; margin: 0 !important; }
+  ul > li > a:first-child { width: auto !important; }
+  .container > .row { padding: 0 !important; } }
+/* W24 Mail list hover background - fw: list cells have their own !important background, which hides the hover.
+   Rounded corners: modules.css. --p-cell-bg keeps it in line with W11 */
+.td-datagrid.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) { border: 0 !important; }   /* The square record border hides the rounded corners */
+.td-datagrid.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs, .tf-active):hover > tr > td {
+  --p-cell-bg: var(--p-hover); background-color: var(--p-hover) !important; }
+
+/* W35 App colors to palette - inline: document kind icon letters in SVG, <i> icons in default Bootstrap colors.
+   One rule per color with the value written directly, without an intermediate variable */
+circle[r="70"][style*="--bs-primary-rgb"] + text { fill: var(--p-ink-primary) !important; }
+circle[r="70"][style*="--bs-secondary-rgb"] + text { fill: var(--p-ink-secondary) !important; }
+circle[r="70"][style*="--bs-success-rgb"] + text { fill: var(--p-ink-success) !important; }
+circle[r="70"][style*="--bs-info-rgb"] + text { fill: var(--p-ink-info) !important; }
+circle[r="70"][style*="--bs-warning-rgb"] + text { fill: var(--p-ink-warning) !important; }
+circle[r="70"][style*="--bs-danger-rgb"] + text { fill: var(--p-ink-danger) !important; }
+i[style*="color: #0d6efd" i] { color: rgb(var(--bs-primary-rgb)) !important; }
+i[style*="color: #6c757d" i] { color: rgb(var(--bs-secondary-rgb)) !important; }
+i[style*="color: #198754" i] { color: rgb(var(--bs-success-rgb)) !important; }
+i[style*="color: #0dcaf0" i] { color: rgb(var(--bs-info-rgb)) !important; }
+i[style*="color: #ffc107" i] { color: rgb(var(--bs-warning-rgb)) !important; }
+i[style*="color: #dc3545" i] { color: rgb(var(--bs-danger-rgb)) !important; }
+i[style*="color: #fd7e14" i] { color: var(--bs-orange) !important; }
+i[style*="color: #6f42c1" i] { color: var(--bs-purple) !important; }
+i[style*="color: #d63384" i] { color: var(--bs-pink) !important; }
+i[style*="color: #20c997" i] { color: var(--bs-teal) !important; }
+i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
+.tl-grid:has(> .row > .col > textarea.v-task-timeline-newmessage) {                       /* W36 Timeline new entry bar - fw */
+  > .row { margin: 0 !important; }
+  textarea.v-task-timeline-newmessage { box-sizing: border-box !important; height: 40px !important; }
+  > .row > .col-auto .tn-toolbox > button { background: var(--p-send-bg) !important; border: 0 !important; color: var(--p-ink-primary) !important; } }
+.tc-tabs > section:has(> iframe.v-map) { padding: 4px 12px 12px !important; overflow: hidden !important;   /* W37 Map - fw: vendo-theme .v-map 100vh */
+  > iframe.v-map { width: 100% !important; height: auto !important; border: 0 !important; } }
+.td-filedropzone { border-color: var(--p-drop-bd) !important; }                             /* W38 File drop zone - fw: .visually-hidden removes the border */
+.tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
+.tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;   /* W39 Pagination - fw: vendo-theme active page */
+  @media (max-width: 599.98px) { border: 1px solid var(--p-page-bd) !important; } }
+
+}
+}

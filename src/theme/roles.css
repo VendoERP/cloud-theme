@@ -1,0 +1,709 @@
+/* Roles: the look of each application element, found in the framework DOM by structure and :has(), without script markers.
+   Plain CSS with native nesting, all under html:not(#cloud-theme-off), specificity 1,0,1. Rules read values from variables.css.
+   A state such as hover changes a variable, not a property. !important lives only in exceptions.css, `+ W…` names its entry.
+   Each role index selector is the exact text used in the code. build/check-sources.mjs fails when one is missing.
+
+   Role index
+   main window ....... .tw-window:not(.v-card)
+   card window ....... .tw-window.v-card
+   modal ............. .tw-modal > .page
+   page window ....... app > div > .tw-window:not(.v-card, .position-absolute)
+   window bar ........ :is(.tw-window, .tw-modal) > .page > header
+   ribbon bar ........ .tn-ribbon > header
+   bottom bar ........ .tn-ribbon > footer
+   ribbon group ...... .tn-ribbon > section > ul > li
+   workspace ......... :is(.tw-window, .tw-modal) > .page > section > .tc-workspace
+   window tabs ....... .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs
+   card panel ........ :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs
+   stack pane ........ :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)
+   simple modal ...... .tw-modal > .page:not(:has(.tc-tabs, .tc-workspace))
+   pill track ........ .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header))
+   document kinds .... .tc-tabs.tf-noborder
+   filters ........... .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid)
+   group box ......... .tc-group > header
+   subgroup .......... .tc-group .tc-group
+   field group ....... .tl-formgroup .tc-input-group:not(:has(> span))
+   button ............ .tp.tp-button
+   segmented switch .. .tl-buttons
+   list .............. .td-datagrid > section > table
+   record separator .. tbody.td-datagrid-rs
+   detail card ....... td.td-datagrid-details
+   sidebar ........... .tw-window > aside
+   menu item ......... .tn-navbar > li > ul > li
+   Tabs: track .tc-tabs > header, pill > header > ul > li, pane > section.
+   List: pane > section, header bar thead > tr > th, cell tbody > tr > td. */
+
+@keyframes p-in  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes p-out { from { opacity: 1 } to { opacity: 0 } }
+/* Horizontal fade mask of lists and the bottom bar, its offset runs 0 to 48 px with horizontal scrolling.
+   inherits: false keeps the animation from recalculating descendants.
+   Without horizontal scrolling the timeline is inactive and there is no mask. */
+@property --p-ml { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --p-mr { syntax: '<length>'; inherits: false; initial-value: 48px; }
+@keyframes p-ml { from { --p-ml: 0px } to { --p-ml: 48px } }
+@keyframes p-mr { from { --p-mr: 0px } to { --p-mr: 48px } }
+/* Vertical fade mask of the eye preview pane: top 0 to --p-fade-top once scrolled, bottom 48 px to 0 at the end */
+@property --p-maska-g { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --p-maska-d { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes p-maska-g { from { --p-maska-g: 0px; } to { --p-maska-g: var(--p-fade-top, 40px); } }
+@keyframes p-maska-d { from { --p-maska-d: 48px; } to { --p-maska-d: 0px; } }
+/* Slide-in of the filters from the left and the eye preview from the right.
+   Show only, because the framework removes a hidden panel from the DOM. */
+@keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes p-oko-wjazd { from { opacity: 0; transform: translateX(16px); } }
+
+/* Global scrollbars: thin with a transparent track. The thumb color comes from a variable, see W2.
+   No html:not(#cloud-theme-off) ancestor on purpose. A scrollbar pseudo-element rule matches every element,
+   and an ancestor would walk up the tree for each of them, measured about 30 ms on 25,000 elements.
+   Specificity 0,0,1 as in the framework, the rule wins by order because the theme comes after the framework. */
+::-webkit-scrollbar { width: 10px; height: 10px; background-color: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border: 2.5px solid transparent; border-radius: 10px; min-height: 32px; }
+::-webkit-scrollbar-thumb:hover { --p-thumb-c: rgb(from var(--p-thumb) r g b / calc(alpha * 1.9)); }
+
+html:not(#cloud-theme-off) {
+
+/* Window and surfaces */
+body { font-family: var(--p-font); }                                       /* vendo-theme sets the font on body itself */
+.tw-window:not(.v-card), :is(.tw-window, .tw-modal) > .page > section:has(> .tc-workspace),
+.tw-window.v-card, .tw-modal > .page { background-color: var(--p-wall); }
+/* Setting `shadows`: the card window gets the floating layer shadow instead of the 20 px glow from vendo-theme.
+   The default shadow comes from vendo-theme, so the style query applies this rule only with --p-shadow-sm: none.
+   Phone below 600 px: phone.css, without a shadow. */
+@container style(--p-shadow-sm: none) { .tw-window.v-card { box-shadow: var(--p-win-sh, var(--p-shadow-menu)); } }
+.tc-workspace, .tc-workspace-gr, .tc-workspace-it, .tc-workspace-sp { --tv-workspace-sp: 8px; }   /* framework variable: workspace gap */
+.tc-workspace-sp-h { min-width: 16px; }  .tc-workspace-sp-v { min-height: 16px; }      /* panel splitters + W1 */
+
+/* Form surfaces carry the form background and the fade color, their panes stay transparent.
+   The surfaces are the card panel, the stack pane, tabs placed directly in a window and the simple modal. */
+:is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {   /* card panel, phone: phone.css */
+  --p-fade-bg: var(--p-form-fade); --p-tor-top: var(--p-tk-top, 12px); --p-tor-x: var(--p-tk-x, var(--p-form-x));   /* --p-tk-*: setting `tab-strips` */
+  background: var(--p-form-bg); background-attachment: var(--p-form-attach);
+  height: 100%; overflow: hidden; border: 1px solid var(--p-border); border-radius: var(--p-r-card);
+  box-shadow: var(--p-shadow-sm); transition: box-shadow .15s;
+  &:hover { box-shadow: var(--p-shadow-md); }
+  > section { --p-fade-pad: var(--p-pad); --p-fade-bottom: 48px; background: var(--p-form-pane); border-radius: 0; margin-top: 0;
+    border: 0;   /* the panel draws the edge, the framework pane sides would double it below the header */
+    flex: 1 1 auto; min-height: 0; max-height: none; }                                     /* the pane fills the card, framework: 100% - 44 px */
+  &::after { display: none; }                                                              /* framework overlay below the pane */
+}
+:is(.tw-window, .tw-modal) > .page > section {
+  &:has(> .tl-stack) { --p-fade-bg: var(--p-form-fade); --p-fade-pad: var(--p-pad); --p-fade-bottom: 48px;   /* stack pane */
+    background: var(--p-form-bg); background-attachment: var(--p-form-attach); }
+  > .tc-tabs { --p-fade-bg: var(--p-form-fade); background: var(--p-form-bg); background-attachment: var(--p-form-attach);
+    > section { --p-fade-pad: var(--p-pad); --p-fade-bottom: 48px; background: var(--p-form-pane); border-radius: 0; margin-top: 0; border-top: 0; } }
+}
+.tw-modal > .page:not(:has(.tc-tabs, .tc-workspace)) > section, .tw-modal > .page:not(:has(.tc-tabs, .tc-workspace)) > footer {   /* simple modal */
+  --p-fade-bg: var(--p-form-fade); background: var(--p-form-bg); background-attachment: var(--p-form-attach); }
+/* Framed tabs: each tab pane stands alone, 8 px below the track. Document kinds have no frame. */
+.tc-tabs > section { border-radius: var(--p-r-card); margin-top: 8px; }
+.tc-tabs.tf-noborder > section { border-radius: 0; margin-top: 0; border-top: 0; background: var(--p-form-pane); }   /* the framework white would hide the `form-background` setting, e.g. mesh */
+/* Eye preview: a list with the document card next to it, .tl-grid.v-list > .row > div > .tc-tabs.v-card.
+   The card pane has no border and no background, so the form background shows through.
+   The fade is a mask that clears the content, an overlay in the surface color would paint a white box on mesh. */
+.tl-grid.v-list > .row > div > .tc-tabs > section {
+  border: 0; border-radius: 0; background: transparent; scrollbar-width: thin; scrollbar-color: transparent transparent;
+  mask-image: linear-gradient(transparent, #000 var(--p-maska-g), #000 calc(100% - var(--p-maska-d)), transparent);
+  animation: p-maska-g linear both, p-maska-d linear both; animation-timeline: scroll(self), scroll(self);
+  animation-range: 0 min(var(--p-fade-len), 100%), max(0px, calc(100% - var(--p-fade-len))) 100%;
+}
+.tl-grid.v-list > .row > div > .tc-tabs > section:hover { scrollbar-color: var(--p-thumb) transparent; }
+/* The preview card tab track lines up with the list search field next to it.
+   The framework places the card 4 px below the column top like the search field, so --p-tor-top would be extra. */
+.tl-grid.v-list > .row > div > .tc-tabs > header { margin-top: 0; }
+/* Decelerate curve as in Fluent. Only transform and opacity animate, so the list layout is not recalculated. */
+.tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:has(> .tl-stack) {
+  animation: p-filtry-wjazd .2s cubic-bezier(.1, .9, .2, 1);
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+.tl-grid.v-list > .row > div > .tc-tabs.v-card {
+  animation: p-oko-wjazd .2s cubic-bezier(.1, .9, .2, 1);
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+/* Filters next to a list: a rounded card. The main window and the docked layout follow at the end of the file. */
+.tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
+  --p-fade-top: 56px; --p-fade-bottom: 56px; --p-fade-solid: 30%;
+  --p-fade-bg: var(--p-filters-fade, var(--p-filters-bg));
+  border: var(--p-filters-bw, 1px) solid var(--p-filters-line, var(--p-border)); border-radius: var(--p-r-card);
+  background-color: var(--p-filters-bg); box-shadow: none;
+  > .tl-stack { padding-bottom: 4px; }
+}
+
+/* Scrollbars and fade */
+
+/* Vertical panes: sidebar, context menu, calendar panel, form panes, stack pane, filters, panel of a non-filling list.
+   Performance: states are written per selector, never as &:hover under the selector list.
+   Chrome puts &:pseudo under a selector list into the universal bucket, measured about 1.7 ms per rule on 25,000 elements.
+   build/check-sources.mjs checks that the four selector lists stay identical. */
+.tw-window > aside,
+.tw-menu > .page > nav,
+.v-scheduler-container .td-webview,
+:is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)),
+:is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack),
+.tl-split-panel:has(> .tl-stack),
+.tl-split-panel:has(> .td-datagrid:not(.tf-fill)) {
+  scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.tw-window > aside:hover,
+.tw-menu > .page > nav:hover,
+.v-scheduler-container .td-webview:hover,
+:is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)):hover,
+:is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack):hover,
+.tl-split-panel:has(> .tl-stack):hover,
+.tl-split-panel:has(> .td-datagrid:not(.tf-fill)):hover { scrollbar-color: var(--p-thumb) transparent; }
+.tw-window > aside::before,
+.tw-menu > .page > nav::before,
+.v-scheduler-container .td-webview::before,
+:is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before,
+:is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::before,
+.tl-split-panel:has(> .tl-stack)::before,
+.tl-split-panel:has(> .td-datagrid:not(.tf-fill))::before {
+  content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch; pointer-events: none; opacity: 0;
+  top: calc(-1 * var(--p-fade-pad, 0px)); height: 0;
+  /* The fade takes no space. border-image-outset paints the gradient outside the box like a shadow, so it adds no scroll height.
+     A real 40 px box with a -40 px margin sticks out of a short pane and adds a scrollbar. */
+  border-image: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent) 0 fill / 0 / 0 0 var(--p-fade-top) 0;
+  animation: p-in linear both; animation-timeline: scroll(nearest block); animation-range: 0 min(var(--p-fade-len), 100%); }
+.tw-window > aside::after,
+.tw-menu > .page > nav::after,
+.v-scheduler-container .td-webview::after,
+:is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after,
+:is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::after,
+.tl-split-panel:has(> .tl-stack)::after,
+.tl-split-panel:has(> .td-datagrid:not(.tf-fill))::after {
+  content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch; pointer-events: none; opacity: 0;
+  bottom: calc(-1 * var(--p-fade-pad, 0px)); height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
+  background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)) calc(100% - var(--p-fade-solid, 0%)));
+  animation: p-out linear both; animation-timeline: scroll(nearest block); animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.tl-split-panel:has(> .td-datagrid:not(.tf-fill)) { --p-fade-bottom: 40px; }   /* non-filling list: the panel scrolls */
+/* The iframe scrolls itself. This rule alone loses to the :is() of the fade rule above in the card panel,
+   so that rule excludes iframe panes too, or the Chat tab of an event card keeps a full fade over the message field. */
+.tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::before, .tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::after { display: none; }
+/* Card panel fade over the full width. A fade inside the pane covers neither its padding nor the scrollbar column,
+   which leaves unfaded stripes with the `form-background` setting.
+   On desktop the panel draws the fade with its own pseudo-elements,
+   placed by an anchor on the pane and driven by its named scroll timeline.
+   anchor-scope and timeline-scope keep panels apart. The overlay lies over the scrollbar, so the thumb end fades too. */
+@media (min-width: 768px) {
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
+    anchor-scope: --p-pole-k; timeline-scope: --p-pole-k;
+    > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)) { anchor-name: --p-pole-k; scroll-timeline: --p-pole-k block;
+      &::before, &::after { display: none; } }
+    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before, &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after {
+      content: ""; display: block; position: absolute; z-index: 3; inset: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
+      pointer-events: none; opacity: 0; position-anchor: --p-pole-k; left: anchor(left); right: anchor(right);
+      animation: linear both; animation-timeline: --p-pole-k; }
+    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before { top: anchor(top); height: var(--p-fade-top);
+      background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent);
+      animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after { bottom: anchor(bottom); height: 48px;
+      background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)));
+      animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+  }
+}
+
+/* Horizontal bars: tab bar and ribbon */
+.tc-tabs > header > ul, .tn-ribbon > section { --p-thumb-c: transparent; scrollbar-color: auto; }
+/* States per selector, &:hover under a list lands in the universal bucket. Chrome may repaint the thumb only on scroll. */
+.tc-tabs > header > ul:hover, .tn-ribbon > section:hover { --p-thumb-c: var(--p-thumb); }
+.tc-tabs > header > ul::before, .tc-tabs > header > ul::after, .tn-ribbon > section::before, .tn-ribbon > section::after {
+  content: ""; position: sticky; z-index: 2; flex: none; align-self: stretch; width: var(--p-fade-side, 40px);
+  pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest inline); }
+.tc-tabs > header > ul::before, .tn-ribbon > section::before { left: 0; margin-right: calc(-1 * var(--p-fade-side, 40px));
+  background: linear-gradient(to right, var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+.tc-tabs > header > ul::after, .tn-ribbon > section::after { right: 0; margin-left: calc(-1 * var(--p-fade-side, 40px));
+  background: linear-gradient(to left, var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.tc-tabs > header > ul::-webkit-scrollbar { height: 3px; }
+.tn-ribbon > section::-webkit-scrollbar { height: 7px; }
+
+/* Window bar and ribbon */
+.tn-ribbon { background: var(--p-surface); border-bottom: 1px solid var(--p-border); font-size: 12px; }
+.tn-ribbon > header, :is(.tw-window, .tw-modal) > .page > header {   /* --p-bar-h: setting `top-bar` */
+  min-height: var(--p-bar-h, 44px); max-height: var(--p-bar-h, 44px); padding: 0 8px; gap: 2px;
+  border-bottom: 1px solid var(--p-line); background: var(--p-surface);
+  > button, .tn-toolbox button { --p-bar-bg: transparent;                                  /* + W3 */
+    display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 32px; padding: 0 7px;
+    border-radius: var(--p-r-btn, var(--p-r)); background: transparent; color: var(--p-bar-fg, var(--p-muted));
+    > i.fal-2x { font-size: 18px; }
+  }
+  > button:hover, .tn-toolbox button:hover { --p-bar-bg: var(--p-hover); }
+}
+.tn-ribbon > header, .tn-ribbon > header > div, :is(.tw-window, .tw-modal) > .page > header,
+:is(.tw-window, .tw-modal) > .page > header > div { color: var(--p-text); }                 /* set on the bars, every child inherits it */
+/* Tabs of the ribbon and the phone bottom bar: look and states only. No layout here, because :is() takes the specificity
+   of its highest argument and would override the bottom bar in phone.css. */
+:is(.tn-ribbon > header, .tn-ribbon > footer, :is(.tw-window, .tw-modal) > .page > header) > a {   /* + W3 */
+  --p-tab-bg: transparent; --p-tab-fg: var(--p-tab-inactive);
+  border: none; border-radius: var(--p-r); font-weight: var(--p-pill-weight, 500); transition: background-color .15s, color .15s;
+  &:hover { --p-tab-bg: var(--p-hover); --p-tab-fg: var(--p-text); }
+  &.tf-active { --p-tab-bg: var(--p-active-bg); --p-tab-fg: var(--p-active-text); font-weight: 600; }
+}
+/* Top bar layout, vertically centered. Phone bottom bar: phone.css */
+.tn-ribbon > header > a, :is(.tw-window, .tw-modal) > .page > header > a {
+  display: inline-flex; align-items: center; align-self: var(--p-btab-self, center); height: var(--p-btab-h, 30px); padding: 0 var(--p-btab-px, 14px); }
+/* Top bar tabs take shape and states from the optional parameters --p-btab-*, a pill by default.
+   Setting `window-tabs` = `underline` gives text with a 2 px line under the active tab.
+   Same specificity as the rule above, so it wins by order. The phone bottom bar is left out. */
+:is(.tn-ribbon > header, :is(.tw-window, .tw-modal) > .page > header) > a {                  /* + W3 */
+  border-radius: var(--p-btab-r, var(--p-r));
+  &:hover { --p-tab-bg: var(--p-btab-hover-bg, var(--p-hover)); box-shadow: var(--p-btab-hover-line, none); }
+  &.tf-active { --p-tab-bg: var(--p-btab-on-bg, var(--p-active-bg)); --p-tab-fg: var(--p-btab-on-fg, var(--p-active-text));
+    font-weight: var(--p-btab-on-w, 600); box-shadow: var(--p-btab-line, none); }
+  &.tf-active:only-of-type { font-weight: 600; box-shadow: none; }   /* main window: the only tab is the page title, a line would double the window tab */
+}
+/* Main window ribbon bar: 39 px with 28 px pills, cards and modals keep their height */
+app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribbon > header {
+  min-height: var(--p-bar-h, 39px); max-height: var(--p-bar-h, 39px);
+  > a { height: var(--p-btab-h, 28px); }
+}
+.tw-window.v-card .tn-ribbon > header { min-height: var(--p-bar-h, 38px); max-height: var(--p-bar-h, 38px); }
+/* Title of a card window, modal and page window: a centered badge, setting `window-title` picks its colors.
+   Setting `top-bar` turns it into plain left-aligned text as in the framework, --p-wt-flex is in W3. */
+:is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
+:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {                  /* + W3 */
+  align-self: center; margin: var(--p-wt-m, 0 auto); padding: var(--p-wt-pad, 3px 14px); max-width: var(--p-wt-maxw, 60%);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border: var(--p-wt-bw, 1px) solid var(--p-wt-bd, var(--p-border)); border-radius: var(--p-wt-r, var(--p-r-pop)); background: var(--p-wt-bg, var(--p-surface-2));
+  line-height: var(--p-wt-lh, 20px); letter-spacing: -.005em;
+}
+/* Window buttons: minimize and close */
+:is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child,
+:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child {          /* card on desktop: the buttons sit in the ribbon header */
+  display: flex; gap: 0;
+  > button { width: 32px; min-width: 32px; padding: 0; }                                   /* + W3 */
+  > button:first-child:nth-last-child(3) i { transform: translateY(-4px); }               /* minimize icon */
+}
+/* Ribbon. Density --p-rb-k: 0 is the default 64 px, 1 is setting `ribbon` = `compact` with 54 px.
+   Every size is computed from it as the default minus k times the difference. */
+.tn-ribbon > section {
+  --p-fade-side: 48px;
+  display: flex; align-items: flex-start; height: calc(64px - var(--p-rb-k) * 10px); min-height: calc(64px - var(--p-rb-k) * 10px);
+  overflow-x: auto; overflow-y: hidden; background: var(--p-surface);
+  > ul { display: flex; flex: none; align-items: stretch; width: max-content; padding: calc(4px - var(--p-rb-k) * 2px) calc(8px - var(--p-rb-k) * 2px); }
+  > ul > li { display: flex; height: auto; padding: 0 calc(6px - var(--p-rb-k) * 2px); border: 0; border-radius: 0;   /* framework: border on the right, the line below is the separator */
+    & + li { background: linear-gradient(var(--p-border), var(--p-border)) left center / 1px calc(40px - var(--p-rb-k) * 8px) no-repeat; }   /* line between groups */
+    > footer { display: none; }
+    > ul { height: auto; max-height: none; gap: 2px; margin: 0; }
+  }
+  > ul > li > ul > li { --p-rb-bg: transparent;                                            /* ribbon button, + W4 */
+    height: calc(56px - var(--p-rb-k) * 6px); min-width: calc(52px - var(--p-rb-k) * 8px); max-width: calc(96px - var(--p-rb-k) * 12px);
+    padding: calc(5px - var(--p-rb-k) * 1px) calc(6px - var(--p-rb-k) * 2px) 0; justify-content: flex-start;
+    border-radius: var(--p-r-btn, var(--p-r)); color: var(--p-text-2); cursor: pointer; transition: background-color .1s;
+    i { margin: 0 0 calc(3px - var(--p-rb-k) * 2px); padding: 0; font-size: calc(18px - var(--p-rb-k) * 2px); line-height: 1; }
+    i:not([class*="text-"]) { color: var(--p-rb-icon-fg); }
+    > i + span { height: auto; max-height: calc(30px - var(--p-rb-k) * 1px); max-width: calc(88px - var(--p-rb-k) * 12px); margin: 0 auto;
+      padding-bottom: calc(var(--p-rb-k) * 1px); color: var(--p-text-2);   /* compact: 1 px for the descenders of the second line */
+      font-size: 12px; font-weight: 400; line-height: calc(15px - var(--p-rb-k) * 1px); letter-spacing: 0; word-break: normal; overflow-wrap: normal; }
+    &:hover:not(.text-muted) { --p-rb-bg: var(--p-hover); > i + span { color: var(--p-text); } }
+    &:active:not(.text-muted) { --p-rb-bg: rgb(from var(--p-text) r g b / 9%); }
+    &.tf-checked { --p-rb-bg: var(--p-active-bg); color: var(--p-active-text); }
+    &.text-muted { cursor: default; }
+  }
+}
+
+/* Tabs */
+/* Main window tabs: the framework shape with an underline, own bar */
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
+  --p-fade-bg: var(--p-form-fade); background: var(--p-form-bg); background-attachment: var(--p-form-attach);
+  /* --p-wtabs-r and --p-wtabs-glow: setting `workspace-spacing`.
+     The fallbacks are the framework values: square top, 12 px and a 10 px glow on hover. The dark glow follows below. */
+  border-top-left-radius: var(--p-wtabs-r, 0px); border-top-right-radius: var(--p-wtabs-r, 0px);
+  border-bottom-left-radius: var(--p-wtabs-r, var(--p-r-pop)); border-bottom-right-radius: var(--p-wtabs-r, var(--p-r-pop));
+  &:hover { border-top-left-radius: var(--p-wtabs-r, 12px); border-top-right-radius: var(--p-wtabs-r, 12px);
+    box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(232, 232, 232)); }
+  > section { background: var(--p-form-pane); border-radius: 0; margin-top: 0; border-top: 0;
+    border-bottom: var(--bs-border-width) solid var(--p-wtabs-bd, var(--bs-border-color)); }   /* bottom edge like the framework sides, so an empty list keeps its bottom border */
+  > header { background: var(--p-surface-2); border-bottom: 1px solid var(--p-border); }
+  > header > ul { --p-fade-bg: var(--p-surface-2); --p-fade-side: 48px; height: var(--p-wtab-h, 40px); padding-block: 0; }
+  > header > ul > li { height: auto; margin-block: 0; padding-block: 0;
+    > a { font-weight: 500; }
+    &.tf-active { border-bottom-width: var(--p-wtab-bw, 2px);                             /* framework 2 px line, setting `window-tabs` = `underline` draws it as a shadow + W40 */
+      color: var(--p-wtab-on-fg, var(--bs-primary)); }                                     /* active label: framework primary, `underline`: text color */
+    &.tf-active > a { font-weight: var(--p-wtab-on-w, 600); }
+    &:not(.tf-active, :hover) > a { color: var(--p-tab-inactive); }
+    > button { transition: opacity .12s; }
+  }
+  @media (hover: hover) { > header > ul > li:not(:hover, :focus-within) > button { opacity: 0; pointer-events: none; }   /* × on hover */
+    > header > ul > li.tf-active:not(:hover, :focus-within) > button { opacity: var(--p-wtab-x-on, 0); pointer-events: var(--p-wtab-x-pe, none); } }   /* `window-tabs` = `underline`: the × of the active tab stays visible */
+  @media (hover: none) { > header > ul > li:not(.tf-active) > button { opacity: 0; pointer-events: none; } }
+  @media (min-width: 768px) {
+    &::after { display: none; }
+    > section { flex: 1 1 auto; min-height: 0; max-height: none;                            /* + W5 */
+      border-bottom-left-radius: var(--p-wtabs-r, var(--p-r-pop)); border-bottom-right-radius: var(--p-wtabs-r, var(--p-r-pop)); }
+  }
+}
+&[data-bs-theme=dark] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs:hover {   /* framework glow in dark mode */
+  box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(53, 53, 53)); }
+/* Main window tab with setting `window-tabs` = `underline`. The fallbacks are the framework values of mini mode from 767 px. */
+@media only screen and (min-width: 767px) {
+  &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
+    padding-left: var(--p-wtab-pl, 4px);
+    > button { display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
+      width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
+      /* no radius: the × radius comes from framework variables, a fallback here would change the default theme */
+  }
+}
+/* Pill track and pills: every tab bar except the main window */
+.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {   /* + W6, :where adds no specificity */
+  /* --p-tor-*, --p-pill-hover-bg: setting `tab-strips`, a full-width bar with a line below, W6 */
+  box-sizing: border-box; width: var(--p-tor-w, fit-content); max-width: calc(100% - 2 * var(--p-tor-x, 10px));
+  margin: var(--p-tor-top, 8px) var(--p-tor-x, 10px) var(--p-tor-mb, 4px); padding: var(--p-track-pad, 3px) var(--p-track-pad, 3px) 0;
+  border-radius: var(--p-tor-r, var(--p-r-pop)); background: var(--p-track-bg); box-shadow: var(--p-tabs-ring, var(--p-track-ring));   /* no ring with `form-tabs` = `underline` or `tab-strips` */
+  > ul { --p-fade-bg: var(--p-track-bg); align-items: var(--p-tor-ai, flex-start); height: var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)));
+    max-width: 100%; margin: 0; padding: 0; background: transparent; }
+  > ul > li { --p-pill-bg: transparent; --p-pill-fg: var(--p-tab-inactive); --p-pill-w: var(--p-pill-weight, 500);   /* pill, + W6 */
+    height: auto; margin: 0; padding: var(--p-tor-li-pad, 4px 12px); line-height: 20px; box-shadow: none;
+    border-radius: var(--p-pill-r, var(--p-r)); background-color: var(--p-pill-bg); color: var(--p-pill-fg);
+    transition: background-color .15s, color .15s;
+    & + li { margin-left: var(--p-tor-gap, 2px); }
+    &::before, &::after { display: none; }
+    > a { color: inherit; }
+    &:not(.tf-active, .tf-checked):hover { --p-pill-bg: var(--p-pill-hover-bg, var(--p-hover)); --p-pill-fg: var(--p-text); }
+    &.tf-active { --p-pill-bg: var(--p-pill-on-bg, var(--p-pill-on)); --p-pill-fg: var(--p-pill-on-fg, var(--p-text));
+      --p-pill-w: var(--p-pill-on-weight, 600); box-shadow: var(--p-pill-shadow, none); }
+    &.tf-active.tf-topactive { --p-pill-fg: var(--p-active-text); }                        /* active card panel */
+  }
+}
+/* Document kinds above a list, in line with the search field. The kind color comes from the kind icon in the list rows.
+   :has() looks only into list cells, because in eye preview the pane also holds a card with its own icons. */
+.tc-tabs.tf-noborder {
+  &:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: var(--p-tr-x, var(--p-list-x)); --p-tor-top: 4px; }   /* --p-tr-x: setting `tab-strips` */
+  /* --p-kind-*: setting `tab-strips`. The fallbacks are the track above and the framework font size. */
+  > header > ul { height: var(--p-kind-h, var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)))); }
+  > header > ul > li { font-size: var(--p-kind-fs, var(--tabs-font-size)); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"]) > header > ul > li { --p-pill-fg: var(--p-kind-off-fg, rgb(var(--p-kind-rgb))); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"]) > header > ul > li.tf-active { --p-pill-bg: var(--p-kind-on-bg, var(--p-kind));
+    --p-pill-fg: var(--p-kind-on-fg, var(--p-kind-ink)); }                                  /* no fill with `form-tabs` = `underline` */
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-primary-rgb"])   { --p-kind: var(--bs-primary);   --p-kind-rgb: var(--bs-primary-rgb);   --p-kind-ink: var(--p-ink-primary); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-secondary-rgb"]) { --p-kind: var(--bs-secondary); --p-kind-rgb: var(--bs-secondary-rgb); --p-kind-ink: var(--p-ink-secondary); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-success-rgb"])   { --p-kind: var(--bs-success);   --p-kind-rgb: var(--bs-success-rgb);   --p-kind-ink: var(--p-ink-success); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-info-rgb"])      { --p-kind: var(--bs-info);      --p-kind-rgb: var(--bs-info-rgb);      --p-kind-ink: var(--p-ink-info); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-warning-rgb"])   { --p-kind: var(--bs-warning);   --p-kind-rgb: var(--bs-warning-rgb);   --p-kind-ink: var(--p-ink-warning); }
+  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-danger-rgb"])    { --p-kind: var(--bs-danger);    --p-kind-rgb: var(--bs-danger-rgb);    --p-kind-ink: var(--p-ink-danger); }
+  @media (min-width: 768px) {
+    &:has(> section .tl-split-panel > .td-datagrid.tf-fill) > section { padding-block: var(--p-kind-pane-pb, 0); }   /* setting `tab-strips`: 10 px below the kind line */
+  }
+}
+
+/* Form */
+/* Group box at level 1 and subgroup at level 2: one look, two sets of the local variables --p-t-*.
+   --p-t-k: 0 = a title with a line, level with the fields, 1 = a bar. */
+.tc-group-header, .tc-group > header {                                                     /* + W7 */
+  --p-t-bg: var(--p-grp-bg); --p-t-line: var(--p-grp-line); --p-t-k: var(--p-grp-belka); --p-t-gap: var(--p-grp-gap); --p-t-mx: 12px;
+  --p-t-size: var(--p-grp-size); --p-t-case: var(--p-grp-case); --p-t-weight: var(--p-grp-weight); --p-t-mark: var(--p-grp-mark);
+  box-shadow: none; border-radius: calc(var(--p-t-k) * var(--p-r));
+  > span { letter-spacing: 0; }
+  > span::before { content: ""; display: var(--p-t-mark); width: 3px; height: 12px; margin-right: 8px;
+    border-radius: 2px; background: var(--bs-primary); vertical-align: -1px; }
+}
+.tc-group .tc-group > header {
+  --p-t-bg: var(--p-sub-bg, var(--p-surface-2)); --p-t-line: var(--p-sub-line, transparent); --p-t-k: var(--p-sub-belka, 1);
+  --p-t-gap: var(--p-sub-gap, 0px); --p-t-mx: 24px; --p-t-mark: var(--p-sub-mark, none);
+  --p-t-size: var(--p-sub-size, var(--p-grp-size)); --p-t-case: var(--p-sub-case, var(--p-grp-case)); --p-t-weight: var(--p-sub-weight, var(--p-grp-weight));
+}
+/* Setting `group-bars`: --p-gh-* style the level 1 title, --p-gbox-* turn the title of a top-level group card into a bar.
+   The fallbacks are the group box values. */
+.tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
+.tc-group:not(.tc-group .tc-group) > header {                                              /* + W7, W44 */
+  --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
+  --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size));
+  border-radius: var(--p-gbox-r, calc(var(--p-t-k) * var(--p-r)));
+}
+/* Title line height with setting `group-bars`. By default it is inherited from Bootstrap as 1.5 × font size,
+   so the style query applies this rule only with --p-gbox-belka: 1. The bar margin is in W44. */
+@container style(--p-gbox-belka: 1) {
+  .tc-group-header > span { line-height: 22px; }
+  .tc-group:not(.tc-group .tc-group) > header > span { line-height: 20px; }
+}
+/* The top-level group box drops the framework card, a subgroup keeps it with its background, radius and margin. */
+.tc-group .tc-group { background-color: var(--p-sub-card-bg, var(--bs-body-bg)); }   /* framework card background, transparent with the `form-background` setting */
+.tc-group:not(.tc-group .tc-group) { border-radius: var(--p-gbox-card-r, 0); background: transparent; box-shadow: none;   /* + W7, --p-gbox-card-r: setting `group-bars` */
+  > section { background: transparent; }
+}
+/* Labels and fields */
+.tp-label { color: var(--p-label, var(--p-muted)); font-weight: 500; letter-spacing: var(--p-label-ls, .005em);   /* --p-label: setting `text-colors`, --p-label-ls: setting `field-style` */
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--bs-primary); cursor: pointer; }
+}
+.tl-formgroup { margin-top: calc(var(--p-field-gap) - 26px); margin-bottom: 4px;           /* 26 = label 16 + 6 + 4 */
+  > .tp-label { position: relative; top: var(--p-label-top, 1px); height: 16px; line-height: var(--p-label-lh, 16px); margin: 2px 0 6px; }   /* setting `field-style`: 0 / 18 px */
+  input.te:not([type=checkbox], [type=radio]), .te-combo, .tc-input-group > span, .tc-input-group > button {
+    box-sizing: border-box; height: var(--p-field-h); min-height: var(--p-field-h); }
+  > div.te:not(.te-tags, .te-search), > span.te:not(.te-tags, .te-search) { display: flex; align-items: center; box-sizing: border-box; height: var(--p-field-h); min-height: var(--p-field-h); }
+}
+.te:not([type=checkbox], [type=radio]), .te-combo, .form-control {   /* --p-field-bd, --p-field-r, --p-field-ring: settings `fields` and `field-style` */
+  border: 1px solid var(--p-field-bd, var(--p-border-strong)); border-radius: var(--p-field-r, var(--p-r)); background-color: var(--p-field-bg); color: var(--p-text);
+  transition: border-color .15s, box-shadow .15s; }
+.te:not([type=checkbox], [type=radio]):hover, .te-combo:hover, .form-control:hover { border-color: var(--p-border-hover); }
+.te::placeholder, .form-control::placeholder { color: var(--p-ph, var(--p-muted)); }
+.te-search { padding-left: 34px; background: var(--p-search-icon) no-repeat 11px center / 15px 15px; }
+.te-tags { border-radius: var(--p-field-r, var(--p-r)); }
+/* Group inside a tag field: only .te-tags has a border. Specificity 1,3,1 beats 1,2,2 of the field group border below. */
+.te-tags > .tc-input-group, .tl-formgroup .te-tags > .tc-input-group { border: none; background: transparent; box-shadow: none; }
+/* Field group without a suffix, i.e. field + × / … / ▾: the group has the border, the field and buttons inside have none. */
+.tl-formgroup .tc-input-group:not(:has(> span)) {
+  flex-wrap: nowrap; border: 1px solid var(--p-field-bd, var(--p-border-strong)); border-radius: var(--p-field-r, var(--p-r)); background: var(--p-field-bg);
+  transition: border-color .15s, box-shadow .15s;
+  &:hover { border-color: var(--p-border-hover); }
+  > .te, > input { height: calc(var(--p-field-h) - 2px); min-height: calc(var(--p-field-h) - 2px);
+    border: none; border-radius: var(--p-field-r, var(--p-r)) 0 0 var(--p-field-r, var(--p-r)); background: transparent; box-shadow: none; }
+  > button { --p-btn-bg: transparent; --p-btn-bg-hover: var(--p-hover); --p-btn-shadow: none; --p-btn-pad: 0 6px;   /* × / … / ▾, + W8, W9 */
+    height: calc(var(--p-field-h) - 8px); min-height: calc(var(--p-field-h) - 8px); min-width: 26px;
+    margin: 3px 3px 3px -1px; padding: var(--p-btn-pad); line-height: 1; border-radius: var(--p-r-item); box-shadow: var(--p-btn-shadow);
+    &:hover { --p-btn-on-bg: var(--p-btn-bg-hover); }                                   /* × and … are not .tp-button */
+  }
+  > .tp-button { --p-btn-bg: var(--p-field-bg); --p-btn-shadow: var(--p-shadow-xs); }       /* ▾ with the button background and shadow */
+}
+.tl-formgroup .te-tags > .tc-input-group > .te, .tl-formgroup .te-tags > .tc-input-group > input { height: calc(var(--p-field-h) - 2px); min-height: calc(var(--p-field-h) - 2px);
+  border: none; background: transparent; box-shadow: none; }
+.te:not([type=checkbox], [type=radio]):focus, .te-combo:focus, .form-control:focus,
+.tl-formgroup .tc-input-group:not(:has(> span)):focus-within, .te-tags:focus-within {
+  border-color: var(--p-focus); box-shadow: var(--p-field-ring, none); outline: none; }
+.tc-input-group {
+  > input, > button, > span, > div { border-radius: 0; }
+  > input:first-child, > button:first-child, > span:first-child, > div:first-child { border-start-start-radius: var(--p-field-r, var(--p-r)); border-end-start-radius: var(--p-field-r, var(--p-r)); }
+  > input:last-child, > button:last-child, > span:last-child, > div:last-child { border-start-end-radius: var(--p-field-r, var(--p-r)); border-end-end-radius: var(--p-field-r, var(--p-r)); }
+  /* The field gets its radius on all sides from `.te:not([type=checkbox], [type=radio])`, which outweighs the rules above.
+     This rule needs at least that weight, hence `.te` and the same `:not()`, or the side next to a suffix is rounded too. */
+  > :is(.te, .te-combo, .form-control):not([type=checkbox], [type=radio]) { border-radius: 0;
+    &:first-child { border-start-start-radius: var(--p-field-r, var(--p-r)); border-end-start-radius: var(--p-field-r, var(--p-r)); }
+    &:last-child { border-start-end-radius: var(--p-field-r, var(--p-r)); border-end-end-radius: var(--p-field-r, var(--p-r)); } }
+}
+.tc-input-group > button, .tc-input-group > span { --p-in-fg: var(--p-muted); }          /* × and … icons and suffixes such as PLN, + W8 */
+.tc-input-group > button:hover { --p-in-fg: var(--p-text); }
+.tp.tp-checkbox { background-color: var(--p-field-bg); }                                   /* + W8 */
+/* In-list editing */
+.td-datagrid > section > table > tbody > tr > td.tf-editor {                               /* + W11 */
+  --p-focus: var(--p-border-strong); vertical-align: middle;
+  > :is(input.te:not([type=checkbox], [type=radio]), .te-combo, .tc-input-group) { box-sizing: border-box; height: calc(var(--p-row-h) - 4px); min-height: 0; }
+  > .tc-input-group { flex-wrap: nowrap; overflow: hidden; }
+}
+
+/* Buttons, footer and segmented switch */
+/* A button has two kinds of variables. Values --p-btn-bg, --p-btn-bd and their -hover come from the button and each context,
+   e.g. a segment, a field group or the primary button.
+   State --p-btn-on-bg and --p-btn-on-bd comes only from the state rule below, from the -hover values of the element itself.
+   W9 reads var(--p-btn-on-bg, var(--p-btn-bg)), so the order and specificity of a context never cancel the state. */
+.tp.tp-button {                                                                            /* + W9 */
+  --p-btn-bg: var(--p-field-bg); --p-btn-bd: var(--p-border-strong); --p-btn-bw: 1px; --p-btn-fg: var(--p-text); --p-btn-pad: var(--p-btn-px, 0 14px);
+  --p-btn-bg-hover: var(--p-hover); --p-btn-bd-hover: var(--p-border-hover);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px;
+  border-radius: var(--p-r-btn, var(--p-r)); color: var(--p-btn-fg); font-weight: 500; box-shadow: var(--p-shadow-xs);
+  transition: background-color .12s, border-color .12s, box-shadow .12s;
+  &:hover { --p-btn-on-bg: var(--p-btn-bg-hover); --p-btn-on-bd: var(--p-btn-bd-hover); }
+  &:focus-visible { --p-btn-on-bd: var(--p-focus); box-shadow: none; outline: none; }
+  i { color: inherit; }
+}
+/* Primary button: the only right-aligned button in a footer, and the action button in a form.
+   With several right-aligned buttons none is primary, because the framework order of Ok and Cancel varies. */
+footer .tn-navmenu > .tp.tp-button.float-end:nth-child(1 of .float-end):nth-last-child(1 of .float-end), .tl-stack > div > .tp-button:only-child {   /* specificity at least .tp.tp-button */
+  --p-btn-bg: var(--bs-primary); --p-btn-bd: var(--bs-primary); --p-btn-fg: var(--p-ink-primary);
+  --p-btn-bg-hover: var(--p-primary-hover); --p-btn-bd-hover: var(--p-primary-hover);
+}
+.tl-stack > div > .tp-button:only-child { margin-top: 16px; }
+footer .tn-navmenu {
+  > .tp.tp-button + .tp.tp-button { margin-inline: 4px; }
+  > .tp.tp-button.float-start { min-width: 32px; --p-btn-pad: 0 8px; }
+}
+/* Segmented switch: the segments are buttons, the context sets the button variables to pill values */
+/* --p-seg-*: setting `toggle-style` */
+.tl-buttons { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin: 0; border-radius: var(--p-r-pop);
+  background: var(--p-seg-track); box-shadow: var(--p-seg-ring, var(--p-track-ring));
+  &:hover { box-shadow: var(--p-seg-ring-h, var(--p-seg-ring, var(--p-track-ring))); }
+  > .tp.tp-button {                                                                        /* + W9 */
+    --p-btn-bg: transparent; --p-btn-bd: transparent; --p-btn-bw: 0px; --p-btn-fg: var(--p-text-2); --p-btn-pad: 0 12px;
+    --p-btn-bg-hover: var(--p-hover); --p-btn-bd-hover: transparent; min-height: var(--p-seg-h, 28px); margin: 0; box-shadow: none;
+    &:hover:not(.tf-checked) { --p-btn-fg: var(--p-text); }
+    &.tf-checked { --p-btn-bg: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-bg-hover: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-fg: var(--p-text); font-weight: 500;
+      box-shadow: var(--p-seg-on-shadow); }
+  }
+}
+.tl-formgroup > .tl-buttons > .tp.tp-button { height: calc(var(--p-field-h) - 6px); min-height: calc(var(--p-field-h) - 6px); }
+
+/* Lists */
+/* The header bar and the rows form one rounded object. Hover and selection never round past the header bar.
+   An empty list is the header bar alone, rounded. One base cell rule reads the variables set on <tr>. */
+.td-datagrid {
+  --p-cell-pad: calc((var(--p-row-h) - 22px) / 2);                                         /* 34 px row -> 6 px: text line 21 + line 1 */
+  > header > .te-search { margin: var(--p-search-m, 4px 0 0);                                /* + W10 */
+    /* --p-search-*: setting `list-search-size`, the height is in the mini mode rule below */
+    border-radius: var(--p-r-btn, var(--p-field-r, var(--p-r))); background-position: var(--p-search-bp, 11px center); background-size: var(--p-search-bs, 15px 15px); }
+  > footer { padding-top: 6px; }
+  > section > table > tbody.td-datagrid-rs > tr > td { padding: 0; border: 0; font-size: 0; line-height: 0; }   /* 1 px record separator + W10 */
+  > section > table i { color: var(--p-text-2); }
+}
+@media only screen and (min-width: 767px) {                                                 /* framework mini mode: 34 px field, setting `list-search-size`: 32 px */
+  &[data-ui-mode=mini] .td-datagrid > header > .te-search { height: var(--p-search-h, 34px); }
+}
+.tp-badge { padding: var(--p-badge-pad, .28em .7em); border-radius: 999px; font-size: var(--p-badge-fs, 11.5px); font-weight: var(--p-badge-w, 600);   /* badges in palette colors */
+  letter-spacing: var(--p-badge-ls, .01em);
+  line-height: var(--p-badge-lh, 1); vertical-align: var(--p-badge-va, baseline);           /* --p-badge-*: setting `badges`, the fallbacks are the framework values */
+  &[class*=bg-] { color: var(--p-badge-fg); }                                              /* + W10, background */
+  &.bg-primary   { --p-badge-c: var(--bs-primary);   --p-badge-fg: var(--bs-primary-text-emphasis); box-shadow: var(--p-badge-ring, none); }   /* + W41 */
+  &.bg-secondary { --p-badge-c: var(--bs-secondary); --p-badge-fg: var(--bs-secondary-text-emphasis); }
+  &.bg-success   { --p-badge-c: var(--bs-success);   --p-badge-fg: var(--bs-success-text-emphasis); }
+  &.bg-info      { --p-badge-c: var(--bs-info);      --p-badge-fg: var(--bs-info-text-emphasis); }
+  &.bg-warning   { --p-badge-c: var(--bs-warning);   --p-badge-fg: var(--bs-warning-text-emphasis); --p-badge-k: 6%; }   /* yellow needs a stronger tint */
+  &.bg-danger    { --p-badge-c: var(--bs-danger);    --p-badge-fg: var(--bs-danger-text-emphasis); }
+}
+@media (min-width: 768px) {
+  /* The list is a column: the search field and the footer stay, the list pane scrolls */
+  .tl-split-panel:has(> .td-datagrid.tf-fill), .tl-split-panel > .td-datagrid.tf-fill { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .tl-split-panel > .td-datagrid.tf-fill { flex: 1 1 auto; }
+  .td-datagrid > header, .td-datagrid > footer { flex: none; }
+  .tw-window:not(.v-card) .tc-tabs > section > .tl-split > .tl-split-panel > .td-datagrid.tf-fill { margin-block: 0; }
+
+  /* List pane: one object, overflow clips the content to the rounded edge.
+     Performance: Chrome scrolls a pane without repaint only with an opaque background and no image layers.
+     The scrollbar strip image --p-list-pas draws the header bar line in a 12 px strip, only with setting `list-style` = `card`. */
+  :is(.td-datagrid, .v-mail-client__list).tf-fill > section {
+    --p-thumb-c: transparent;
+    flex: var(--p-list-grow, 1) 1 auto; min-height: 0; overflow: auto; scrollbar-width: auto; scrollbar-color: auto;
+    border: var(--p-list-bw, 0px) solid var(--p-list-bc, var(--p-border)); border-radius: var(--p-list-r);
+    background-color: var(--p-list-bg); background-image: var(--p-list-pas, none); background-origin: border-box; background-repeat: no-repeat;
+    background-position: right 0 top var(--p-head-h), right 0 top 0; background-size: 12px 1px, 12px var(--p-head-h);   /* layers: line, header bar */
+    &:hover { --p-thumb-c: var(--p-thumb); }
+    &::-webkit-scrollbar-button { display: none; height: 0; }
+    &::-webkit-scrollbar-track { margin-top: calc(var(--p-head-h) + 4px); }                /* scrollbar below the header bar */
+    /* Fade: the bottom by ::after, the sides by a mask driven by horizontal scrolling.
+       The bottom fade carries the closing line of the list while rows remain below.
+       At the end the fade disappears and the last row draws the same line, so the line never doubles. */
+    &::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; pointer-events: none; opacity: 0;
+      height: 40px; margin-top: -40px;
+      background: linear-gradient(var(--p-row-line), var(--p-row-line)) bottom / 100% 1px no-repeat,   /* closing line of the list */
+        linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)));
+      animation: p-out linear both; animation-timeline: scroll(nearest block); animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+    mask-image: linear-gradient(to right, transparent, #000 48px), linear-gradient(to left, transparent, #000 48px);
+    mask-size: calc(100% + 48px) 100%, calc(100% + 48px) 100%; mask-repeat: no-repeat; mask-composite: intersect;
+    mask-position: calc(var(--p-ml) - 48px) 0, calc(100% + var(--p-mr)) 0;
+    animation: p-ml linear both, p-mr linear both; animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0 min(var(--p-fade-len), 100%), max(0px, calc(100% - var(--p-fade-len))) 100%;
+  }
+  /* Header bar end cap over the scrollbar. The 10 px pane scrollbar makes the header bar end before the right edge of the list.
+     The ::after of the list wrapper lies outside the scrolled pane and draws the rounded end over the top of the scrollbar column.
+     The last header cell drops its own radius and right edge. Without a scrollbar the cap covers the bar end in the same shape.
+     An anchor on the pane places the cap. A scrolled pane needs a plain background for speed, so a background image is no option.
+     Setting `list-style` = `card` has its own strip --p-list-pas and turns the cap off with --p-belt-cap: none. */
+  @media (min-width: 768px) {
+    .td-datagrid.tf-fill:has(> section > table > thead) { position: relative; anchor-scope: --p-pole;
+      > section { anchor-name: --p-pole; --p-belt-end-r: 0px; --p-belt-end-edge: transparent; }
+      &::after { content: ""; display: var(--p-belt-cap, block); position: absolute; z-index: 3; position-anchor: --p-pole;
+        top: calc(anchor(top) + var(--p-list-bw, 0px)); right: calc(anchor(right) + var(--p-list-bw, 0px)); width: 10px; height: calc(var(--p-head-h) + 4px);
+        box-sizing: border-box; pointer-events: none; border-top: 1px solid var(--p-belt-edge); border-bottom: 4px solid transparent;
+        border-radius: 0 var(--p-belt-r) var(--p-belt-r) 0; background: var(--p-belt-bg) padding-box;
+        box-shadow: inset -1px 0 0 var(--p-belt-edge), inset 0 -1px 0 var(--p-belt-line, var(--p-border)); } }
+  }
+  .td-datagrid > section:not(:has(> table > thead)) { --p-list-pas: none;   /* mail: no scrollbar strip */
+    &::-webkit-scrollbar-track { margin-top: 0; } }
+
+  .td-datagrid > section > table {
+    border-collapse: separate; border-spacing: 0;
+    > tbody { box-shadow: none; }
+    > thead { position: sticky; top: 0; z-index: 2; }
+    > thead::after { content: ""; position: absolute; inset: auto 0; top: calc(100% - var(--p-belt-gap, 4px)); height: calc(var(--p-belt-gap, 4px) + var(--p-fade-top));
+      pointer-events: none; opacity: 0;   /* --p-belt-gap: gap below the header bar, 0 with setting `column-header-bar` */
+      background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-belt-gap, 4px), transparent); animation:   /* gap below the header bar + fade */ p-in linear both; animation-timeline: scroll(nearest block); animation-range: 0 min(var(--p-fade-len), 100%); }
+    /* Header bar */
+    /* --p-belt-bt, -bb, -sh, -h: setting `column-header-bar`. Sort arrow: W43 */
+    > thead > tr > th {                                                                    /* + W11 */
+      border-top: var(--p-belt-bt, 1px solid var(--p-belt-edge)); border-bottom: var(--p-belt-bb, 4px solid transparent); background: var(--p-belt-bg) padding-box;
+      box-shadow: var(--p-belt-sh, inset 0 -1px 0 var(--p-belt-line, var(--p-border))); letter-spacing: 0; height: var(--p-belt-h, auto);
+      &:first-child { border-radius: var(--p-belt-r) 0 0 var(--p-belt-r); box-shadow: var(--p-belt-sh, inset 1px 0 0 var(--p-belt-edge), inset 0 -1px 0 var(--p-belt-line, var(--p-border))); }
+      &:last-child { border-radius: 0 var(--p-belt-end-r, var(--p-belt-r)) var(--p-belt-end-r, var(--p-belt-r)) 0;   /* header bar end, see the end cap above */
+        box-shadow: var(--p-belt-sh, inset -1px 0 0 var(--p-belt-end-edge, var(--p-belt-edge)), inset 0 -1px 0 var(--p-belt-line, var(--p-border))); }
+      &:only-child { border-radius: var(--p-belt-r) var(--p-belt-end-r, var(--p-belt-r)) var(--p-belt-end-r, var(--p-belt-r)) var(--p-belt-r);
+        box-shadow: var(--p-belt-sh, inset 1px 0 0 var(--p-belt-edge), inset -1px 0 0 var(--p-belt-end-edge, var(--p-belt-edge)), inset 0 -1px 0 var(--p-belt-line, var(--p-border))); }   /* single column */
+      > span, > div, > div > span { letter-spacing: inherit; }
+    }
+    /* Row: a row state sets variables on <tr> and the cell reads them, a rule on <tr> is cheaper than one on every cell.
+       Only rows in a state set variables, a plain row has none and the cell uses the var() fallback.
+       Variables on every <tr> double the cost of lists, measured. --p-cell-state is the state background, empty at rest. */
+    > tbody > tr { border-bottom: none;                                                                 /* + W11, the <tr> background is always transparent */
+      &:nth-child(even) { --p-cell-bg: var(--p-row-zebra, transparent); }                  /* stripes: setting `column-header` */
+      &:first-child, &.tf-active, &:hover, &.tf-active + tr, &:hover + tr { --p-cell-line: transparent; }
+      &:hover { --p-cell-state: var(--p-row-hover); }
+      &.tf-active { --p-cell-state: var(--p-row-active); }
+      &.tf-active:hover { --p-cell-state: var(--p-row-active-hover, var(--p-row-active)); }
+      &:is(.tf-active, :hover) { --p-cell-bg: var(--p-cell-state); --p-r-top: var(--p-row-r); --p-r-bot: var(--p-row-r); }
+    }
+    > tbody.tf-active > tr { --p-cell-state: var(--p-row-active); --p-cell-bg: var(--p-row-active); }
+    > tbody:last-of-type > tr:last-child:not(.tf-active, :hover) { --p-cell-bline: var(--p-row-line); }
+    /* Cell: one base rule, + W11 for padding and background. The first and last cell rules round the row bar. */
+    > tbody:not(.td-datagrid-rs) > tr > td { border-top: 1px solid var(--p-cell-line, var(--p-row-line)); border-bottom: 0;
+      box-shadow: inset 0 -1px 0 var(--p-cell-bline, transparent);
+      white-space: var(--p-cell-ws, nowrap); }
+    > tbody > tr > td:first-child { border-top-left-radius: var(--p-r-top, 0px); border-bottom-left-radius: var(--p-r-bot, 0px); }
+    > tbody > tr > td:last-child { border-top-right-radius: var(--p-r-top, 0px); border-bottom-right-radius: var(--p-r-bot, 0px); }
+    > tbody > tr > td[class*="table-"] { --p-cell-bg: var(--p-cell-state, var(--bs-table-bg)); }   /* app color such as .table-info, the state wins */
+    > tbody > tr > td.text-end { font-variant-numeric: var(--p-num, normal); }
+    > tbody > tr > td > img.rounded-circle { display: var(--p-ava-d, block); margin: var(--p-ava-m, -1.5px auto);   /* a 24 px avatar keeps the 21 px row height */
+      max-height: var(--p-ava-h, 24px); vertical-align: var(--p-ava-va, middle); }          /* --p-ava-*: setting `row-avatars`, the fallbacks are the framework values */
+    > tbody.td-datagrid-rs:first-of-type { --p-line: transparent; }                         /* no line above the first record */
+  }
+  /* Multi-row record in mail: one row bar over the whole record. tbody.td-datagrid-rs separates the records. */
+  /* States written out without &, rows are many and & skips the ancestor filter */
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:hover > tr { --p-cell-state: var(--p-row-hover); --p-cell-bg: var(--p-row-hover); }
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody.tf-active > tr { --p-cell-state: var(--p-row-active); --p-cell-bg: var(--p-row-active); }
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr {
+    --p-cell-line: transparent; --p-cell-bline: transparent; --p-r-top: 0px; --p-r-bot: 0px; }
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:first-child { --p-r-top: var(--p-row-r); }
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
+  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
+}
+/* List states: :has() on the list pane with a child-only path, which is cheap */
+.td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child) {                 /* one row or empty: no fade */
+  &::after, > table > thead::after { display: none; }
+}
+/* Empty or loading: the header bar alone. tbody:only-of-type matters, because mail record separators
+   also have one cell over the whole row, but they are never the only tbody. */
+.td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child > td[colspan]:only-child) {
+  --p-list-bc: transparent; --p-list-bg: transparent; --p-list-pas: none;   /* the border stays, transparent, so the header bar does not move */
+  --p-belt-edge: var(--p-border); --p-belt-r: max(var(--p-list-r), var(--p-r-bar)); overflow: hidden;   /* header bar alone: the list pane radius, at least the header bar radius */
+  --p-row-line: transparent; --p-row-hover: transparent; --p-row-active: transparent; --p-row-r: 0px;
+  --p-belt-end-r: var(--p-belt-r); --p-belt-end-edge: var(--p-belt-edge);   /* the header bar closes itself, without a scrollbar there is no end cap */
+}   /* rows inherit the state from the list pane. A :has() rule above every <tr> costs about 700 ms on 1000 rows. */
+.td-datagrid:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:only-child) { --p-belt-cap: none; }   /* no end cap needed */
+
+/* Sidebar */
+.tw-window > aside { --p-fade-bg: var(--p-sidebar);                                       /* + W12, background */
+  box-shadow: var(--p-side-line, none);                                                    /* right line: setting `menu-line` */
+  /* company and user widget, --p-acc-*: setting `account` */
+  .tc-widget { --p-widget-bd: var(--p-acc-bd, var(--p-border)); border-radius: var(--p-r-pop); box-shadow: var(--p-acc-shadow, var(--p-shadow-xs));
+    transition: border-color .12s, box-shadow .12s, background-color .12s;
+    &:hover { --p-widget-bd: var(--p-acc-bd-h, var(--p-border-strong)); box-shadow: var(--p-acc-shadow-h, var(--p-shadow-sm)); }
+    img { border-radius: var(--p-acc-img-r, var(--p-r-btn, var(--p-r))); }
+  }
+  /* menu search field, --p-ms-*: setting `menu-search`, --p-ms-bg in W12 */
+  .te-search { border-color: var(--p-ms-bd, var(--p-field-bd, var(--p-border-strong))); border-radius: var(--p-ms-r, var(--p-field-r, var(--p-r))); }
+}
+.tn-navbar > li > span { margin-inline: -6px; padding-inline: 9px 6px; border-radius: var(--p-r-btn, var(--p-r)); color: var(--p-text); font-weight: 600;
+  letter-spacing: 0; transition: background-color .12s, color .12s;
+  &:hover { background-color: var(--p-hover); }
+  > i { color: var(--p-muted); transition: color .12s; }
+  &:hover > i { color: var(--p-text); }
+}
+.tn-navbar > li > ul > li { --p-item-bg: transparent; border-radius: var(--p-r-btn, var(--p-r)); transition: background-color .12s;   /* + W12 */
+  a { color: var(--p-side-item-fg, var(--p-text-2)); transition: color .12s; }
+  &:hover { --p-item-bg: var(--p-hover); a { color: var(--p-text); } }
+  &.tf-active { --p-item-bg: var(--p-active-bg); a { color: var(--p-active-text); font-weight: var(--p-side-on-w, 600); } }
+}
+:is(.td-datagrid-toolbox, .tn-toolbox) button:hover { border-radius: var(--p-r-btn, var(--p-r-item)); }   /* icon button hover shape in row actions and toolbars, framework 6 px */
+.tn-navbar > li > span:focus-visible, .tn-navbar > li > ul > li > a:focus-visible {
+  outline: 2px solid var(--p-focus); outline-offset: -2px; border-radius: var(--p-r-btn, var(--p-r)); }
+/* Filters in the main window: 12 px from the list pane, 4 px from the tab bar.
+   Setting `filters` = `docked` sets the parameters, the fallbacks keep the rounded card and the framework splitter.
+   Nested layout, a list below document kinds: no margins, square left corners, border and strip to the pane edge as a shadow.
+   Direct layout, a list right in the tab pane: border-image fills to the pane edges without a layout change.
+   The splitter line spans the full pane height + W42. */
+@media (min-width: 768px) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
+    margin-left: var(--p-filters-ml, 12px); margin-top: var(--p-filters-mt, 4px); height: calc(100% - var(--p-filters-mt, 4px));
+    border-radius: var(--p-filters-r, var(--p-r-card)); box-shadow: var(--p-filters-dock, none); }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-tabs > section > .tl-split) > .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
+    border-radius: var(--p-filters-direct-r, var(--p-filters-r, var(--p-r-card))); background-color: var(--p-filters-direct-bg, var(--p-filters-bg));
+    box-shadow: var(--p-filters-direct-sh, var(--p-filters-dock, none)); border-image: var(--p-filters-fill, none); }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-tabs > section > .tl-split) > .tl-split-panel:has(> .tl-stack) + .tl-split-splitter:has(+ .tl-split-panel > .td-datagrid) {
+    background-color: var(--p-split-bg, transparent); box-shadow: var(--p-split-sh, none); }   /* + W42 */
+}
+
+}
