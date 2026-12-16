@@ -4,9 +4,15 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
 ### Added
 
 - Setting `lone-field` for the gap that a hidden field leaves in a card row: `close-up` removes the empty column and moves the fields after it to the left, `proportional` also spreads the row over the other fields in the proportions of their grid columns, from 992 px. `standard` keeps the gap.
+
+### Changed
+
+- The default theme uses `lone-field` = `proportional`, so the fields of a card row fill the place of a hidden field. The classic and taste themes keep the gap.
 
 ## [0.1.2] - 2026-12-16
 
