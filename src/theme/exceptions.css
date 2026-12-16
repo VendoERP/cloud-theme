@@ -28,8 +28,10 @@ html:not(#cloud-theme-off) {
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child > button,
 :is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child > button { justify-content: center !important; }
 
-/* W4 Ribbon button - fw: hover background. Icons of disabled and checked buttons - bs: .text-* color */
+/* W4 Ribbon button - fw: hover background. Icons of disabled and checked buttons - bs: .text-* color.
+   Setting `ribbon-icons` = `mono`: the icons with a .text-* color take the icon color, checked and disabled keep theirs below */
 .tn-ribbon > section > ul > li > ul > li { background-color: var(--p-rb-bg) !important; }
+@container style(--p-rb-mono: 1) { .tn-ribbon > section > ul > li > ul > li > i { color: var(--p-rb-icon-fg) !important; } }
 .tn-ribbon > section > ul > li > ul > li.text-muted > i, .tn-ribbon > section > ul > li > ul > li.text-muted > span {
   color: color-mix(in srgb, var(--p-muted) 55%, var(--p-surface)) !important; }
 .tn-ribbon > section > ul > li > ul > li.tf-checked > i, .tn-ribbon > section > ul > li > ul > li.tf-checked > span { color: var(--p-active-text) !important; }
@@ -52,10 +54,14 @@ html:not(#cloud-theme-off) {
     > a { font-weight: inherit !important; } } }
 
 /* W40 Main window tabs with setting `window-tabs` set to `underline`: line under the active and hovered tab as a shadow.
-   fw: li.tf-active, li:hover { box-shadow: none !important }. Without the setting the value is none, like the framework */
+   fw: li.tf-active, li:hover { box-shadow: none !important }. Without the setting the value is none, like the framework.
+   fw: li:not(.tf-active):hover { background-color !important }, a pill left from the framework, which `underline` drops */
 .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
   &.tf-active { box-shadow: var(--p-wtab-line, none) !important; }
   &:not(.tf-active):hover { box-shadow: var(--p-wtab-hover-line, none) !important; } }
+@container style(--p-wtab-plain: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li:not(.tf-active):hover {
+    background-color: transparent !important; border-radius: 0 !important; } }
 
 /* W7 Group box and subgroup - fw: .tc-group > header and .tc-group-header padding, borders, background, 12px uppercase text.
    Only the top-level group box loses the framework card. A subgroup keeps it */
@@ -136,8 +142,7 @@ html:not(#cloud-theme-off) {
 /* W12 Sidebar - fw: aside and `aside *` background */
 .tw-window > aside { background: var(--p-side-bg) !important;
   .tc-widget { margin-top: 8px !important; border: 1px solid var(--p-widget-bd) !important; background-color: var(--p-acc-bg, var(--p-field-bg)) !important;
-    &:hover { background-color: var(--p-acc-bg-h, var(--p-acc-bg, var(--p-field-bg))) !important; } }
-  .tc-widget :is(table, tr, td) { background-color: transparent !important; }             /* fw: table in the company and user widget */
+    &:hover { background-color: var(--p-acc-bg-h, var(--p-acc-bg, var(--p-field-bg))) !important; } }  .tc-widget :is(table, tr, td) { background-color: transparent !important; }             /* fw: table in the company and user widget */
   .te-search { background-color: var(--p-ms-bg, var(--p-field-bg)) !important; } }
 .tn-navbar > li > ul > li { background-color: var(--p-item-bg) !important; }
 

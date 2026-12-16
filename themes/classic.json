@@ -64,6 +64,13 @@
     "menu-line": "standard",
     "menu-search": "standard",
     "account": "standard",
-    "menu-item-color": "light"
+    "menu-item-color": "light",
+    "micro-interactions": "standard",
+    "focus-ring": "standard",
+    "panels": "standard",
+    "ribbon-icons": "standard",
+    "section-titles": "standard",
+    "toggle-text": "standard",
+    "tab-scrollbar": "standard"
   }
 }

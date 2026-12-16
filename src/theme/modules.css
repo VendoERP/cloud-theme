@@ -39,6 +39,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   > i { width: auto; height: auto; transition: transform .18s ease; }
   &:hover > i { transform: scale(1.15); }
 }
+/* Setting `micro-interactions`: the tile lifts 2 px and presses on click, it rests with reduced motion */
+@container style(--p-micro: 1) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack:hover { transform: translateY(-2px); }
+    :is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack:active { transform: translateY(-2px) scale(.97); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack:hover, :is(.tl-wrapgrid, .tl-wrap) > .tp-button.vstack:hover > i { transform: none; }
+  }
+}
 .tl-wrapgrid > .tp-button.vstack > i { font-size: 28px; }
 .tl-wrap > .tp-button.vstack { margin-top: 12px; > i { font-size: 40px; margin-bottom: 6px; } }
 

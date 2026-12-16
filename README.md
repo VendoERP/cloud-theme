@@ -23,7 +23,7 @@ The file has two switches on the `<html>` element. Every other setting is fixed 
 
 ## Themes
 
-A theme is a file in `themes/` with a value for every setting. `default.json` is the source of `dist`. `classic.json` is the classic theme, close to the earlier look of Vendo.
+A theme is a file in `themes/` with a value for every setting. `default.json` is the source of `dist`. `classic.json` is the classic theme, close to the earlier look of Vendo. `taste.json` is a flat theme: each window is one surface, lines separate its parts, and every tab strip has the same underline.
 
 ```json
 {

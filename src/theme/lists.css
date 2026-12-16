@@ -72,6 +72,17 @@ html:not(#cloud-theme-off) {
   background-image: linear-gradient(var(--p-card-now), var(--p-card-now)), linear-gradient(var(--p-card-bg), var(--p-card-bg));
   box-shadow: var(--p-shadow-card);
 }
+/* Setting `micro-interactions`: the card under the cursor lifts 2 px, nothing moves with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  @container style(--p-micro: 1) {
+    .td-datagrid.lista-kafelki > section > table > tbody > tr,
+    .td-datagrid.lista-sklep > section > table > tbody > tr,
+    .td-datagrid.lista-fiszki > section > table > tbody > tr { transition: transform .15s, box-shadow .15s; }
+    .td-datagrid.lista-kafelki > section > table > tbody > tr:hover,
+    .td-datagrid.lista-sklep > section > table > tbody > tr:hover,
+    .td-datagrid.lista-fiszki > section > table > tbody > tr:hover { transform: translateY(-2px); box-shadow: var(--p-shadow-lift); }
+  }
+}
 .td-datagrid.lista-kafelki > section > table > tbody > tr > td,
 .td-datagrid.lista-sklep > section > table > tbody > tr > td,
 .td-datagrid.lista-fiszki > section > table > tbody > tr > td {

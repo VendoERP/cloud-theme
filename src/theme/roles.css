@@ -214,6 +214,7 @@ body { font-family: var(--p-font); }                                       /* ve
 .tc-tabs > header > ul::after, .tn-ribbon > section::after { right: 0; margin-left: calc(-1 * var(--p-fade-side, 40px));
   background: linear-gradient(to left, var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
 .tc-tabs > header > ul::-webkit-scrollbar { height: 3px; }
+.tc-tabs > header > ul::-webkit-scrollbar-thumb { border-width: 0; }   /* the global 2.5 px transparent border would fill the whole 3 px bar */
 .tn-ribbon > section::-webkit-scrollbar { height: 7px; }
 
 /* Window bar and ribbon */
@@ -334,6 +335,38 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 &[data-bs-theme=dark] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs:hover {   /* framework glow in dark mode */
   box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(53, 53, 53)); }
+/* Setting `tab-scrollbar` = `line`: the scrollbar of the main window tabs lies right under the line.
+   The line is a local background, so it ends with the tabs, with or without a scrollbar, and the active tab line covers it.
+   The 8 px bar is the grab area, on hover the thumb shows 2 px of it under the line. */
+@container style(--p-tabs-line: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header { border-bottom-color: transparent;
+    > ul { background: linear-gradient(var(--p-border), var(--p-border)) bottom / 100% 1px no-repeat local; }
+    > ul:hover { --p-thumb-c: var(--p-border-strong); }
+    > ul::-webkit-scrollbar { height: 8px; }
+    > ul::-webkit-scrollbar-thumb { border: 0; border-bottom: 6px solid transparent; border-radius: 0; min-height: 0; }
+  }
+}
+/* Setting `panels` = `flat`: the main window and the card panels lose their frame, corners and glow.
+   The window is one surface, the line under the tabs and the ribbon separate its parts. The margin is 0 through --p-ws-t in W1. */
+@container style(--p-flat: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
+    border-radius: 0;
+    &:hover { border-radius: 0; box-shadow: none; }
+    > header { border-top-color: transparent; border-inline-color: transparent; border-radius: 0; background: var(--p-surface); }
+    > header > ul { --p-fade-bg: var(--p-surface); }
+    > section { border-color: transparent; border-radius: 0; }
+  }
+  &[data-bs-theme=dark] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs:hover { box-shadow: none; }
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
+    border-color: transparent; border-radius: 0; box-shadow: none;
+    &:hover { box-shadow: none; }
+  }
+  /* Panels side by side, e.g. a wide card: a 1 px line in the middle of the splitter separates them */
+  .tc-workspace-sp-h, .tc-workspace-sp-v {
+    background-image: linear-gradient(var(--p-border), var(--p-border)); background-position: center; background-repeat: no-repeat; }
+  .tc-workspace-sp-h { background-size: 1px 100%; }
+  .tc-workspace-sp-v { background-size: 100% 1px; }
+}
 /* Main window tab with setting `window-tabs` = `underline`. The fallbacks are the framework values of mini mode from 767 px. */
 @media only screen and (min-width: 767px) {
   &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
@@ -494,6 +527,18 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   &:focus-visible { --p-btn-on-bd: var(--p-focus); box-shadow: none; outline: none; }
   i { color: inherit; }
 }
+/* Setting `micro-interactions`: a button and a ribbon button press on click, nothing moves with reduced motion.
+   Tiles and list cards lift in modules.css and lists.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @container style(--p-micro: 1) {
+    .tp.tp-button { transition: background-color .12s, border-color .12s, box-shadow .12s, transform .1s;
+      &:active { transform: scale(.97); } }
+    .tn-ribbon > section > ul > li > ul > li { transition: background-color .1s, transform .1s;
+      &:active:not(.text-muted) { transform: scale(.95); } }
+  }
+}
+/* Setting `focus-ring`: a ring outside the button on keyboard focus, in addition to the focus border */
+@container style(--p-focus-ring: 1) { .tp.tp-button:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; } }
 /* Primary button: the only right-aligned button in a footer, and the action button in a form.
    With several right-aligned buttons none is primary, because the framework order of Ok and Cancel varies. */
 footer .tn-navmenu > .tp.tp-button.float-end:nth-child(1 of .float-end):nth-last-child(1 of .float-end), .tl-stack > div > .tp-button:only-child {   /* specificity at least .tp.tp-button */
@@ -513,8 +558,10 @@ footer .tn-navmenu {
   > .tp.tp-button {                                                                        /* + W9 */
     --p-btn-bg: transparent; --p-btn-bd: transparent; --p-btn-bw: 0px; --p-btn-fg: var(--p-text-2); --p-btn-pad: 0 12px;
     --p-btn-bg-hover: var(--p-hover); --p-btn-bd-hover: transparent; min-height: var(--p-seg-h, 28px); margin: 0; box-shadow: none;
+    font-weight: var(--p-seg-w, 500);                                                      /* --p-seg-w: setting `toggle-text`, the button weight by default */
     &:hover:not(.tf-checked) { --p-btn-fg: var(--p-text); }
-    &.tf-checked { --p-btn-bg: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-bg-hover: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-fg: var(--p-text); font-weight: 500;
+    &.tf-checked { --p-btn-bg: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-bg-hover: var(--p-seg-on-bg, var(--p-pill-on)); --p-btn-fg: var(--p-text);
+      font-weight: var(--p-seg-w, 500);
       box-shadow: var(--p-seg-on-shadow); }
   }
 }
@@ -550,6 +597,9 @@ footer .tn-navmenu {
   /* The list is a column: the search field and the footer stay, the list pane scrolls */
   .tl-split-panel:has(> .td-datagrid.tf-fill), .tl-split-panel > .td-datagrid.tf-fill { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .tl-split-panel > .td-datagrid.tf-fill { flex: 1 1 auto; }
+  /* The search field is as wide as the list, so the clip would cut the sides of its focus ring.
+     While it has focus the list clips 4 px further out, the :has() sits on the list only, never on a row. */
+  .tl-split-panel > .td-datagrid.tf-fill:has(> header .te-search:focus) { overflow: clip; overflow-clip-margin: 4px; }
   .td-datagrid > header, .td-datagrid > footer { flex: none; }
   .tw-window:not(.v-card) .tc-tabs > section > .tl-split > .tl-split-panel > .td-datagrid.tf-fill { margin-block: 0; }
 

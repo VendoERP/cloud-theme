@@ -64,7 +64,8 @@ export const BaseSettings = {
     'tile-gap': '16', 'card-gap': '16', 'app-colors': 'standard', 'text-colors': 'standard', 'radius-scale': 'standard', shadows: 'standard',
     'workspace-spacing': 'standard', 'menu-line': 'standard', 'top-bar': 'standard', 'tab-strips': 'standard', 'column-header-bar': 'standard',
     'list-search-size': 'standard', 'row-avatars': 'standard', badges: 'standard', 'field-style': 'standard', 'group-bars': 'standard',
-    'toggle-style': 'standard',
+    'toggle-style': 'standard', 'micro-interactions': 'standard', 'focus-ring': 'standard',
+    panels: 'standard', 'ribbon-icons': 'standard', 'section-titles': 'standard', 'toggle-text': 'standard', 'tab-scrollbar': 'standard',
 };
 
 // [light, dark] of the color presets; "default" leaves the variable of variables.css
@@ -185,7 +186,10 @@ const VariantSettings = {
     font: { inter: { light: { '--p-font': 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' } },
         segoe: { light: { '--p-font': '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif' } }, system: {} },
     'column-header': { standard: {},
-        'no-background': { light: { '--p-belt-bg': Surface, '--p-belt-r': '0px', '--p-belt-edge': 'transparent', '--p-belt-line': 'var(--p-border-strong)' } },
+        // Without a bar there is no end to cap, so the header line stops before the scrollbar like the row lines.
+        // The edge takes the header color, because a transparent top border shows the rows scrolled under the header
+        'no-background': { light: { '--p-belt-bg': Surface, '--p-belt-r': '0px', '--p-belt-edge': Surface, '--p-belt-line': 'var(--p-border-strong)',
+            '--p-belt-cap': 'none' } },
         zebra: { light: { '--p-row-zebra': 'var(--p-app-bg)', '--p-row-line': 'transparent', '--p-row-r': '0px' }, dark: { '--p-row-zebra': 'color-mix(in srgb, var(--p-surface), #fff 3%)' } },
         'lines-and-stripes': { light: { '--p-row-zebra': 'var(--p-app-bg)', '--p-row-r': '0px' }, dark: { '--p-row-zebra': 'color-mix(in srgb, var(--p-surface), #fff 3%)' } } },
     'app-background': { standard: {},
@@ -214,7 +218,7 @@ const VariantSettings = {
             '--p-wtab-h': '36px', '--p-wtab-bw': '0px', '--p-wtab-on-w': '500', '--p-wtab-line': 'inset 0 -2px 0 var(--bs-primary)',
             '--p-wtab-hover-line': 'inset 0 -2px 0 var(--p-border-strong)', '--p-wtab-x-on': '1', '--p-wtab-x-pe': 'auto',
             '--p-btab-px': '12px', '--p-wtab-on-fg': 'var(--p-text)', '--p-wtab-pl': '12px', '--p-wtab-x-d': 'inline-flex', '--p-wtab-x-c': 'center',
-            '--p-wtab-x-w': '24px', '--p-wtab-x-ml': '4px', '--p-wtab-x-pad': '0px' } } },
+            '--p-wtab-x-w': '24px', '--p-wtab-x-ml': '4px', '--p-wtab-x-pad': '0px', '--p-wtab-plain': '1' } } },
     'inactive-tabs': { muted: { light: { '--p-tab-inactive': 'var(--p-muted)' }, dark: { '--p-tab-inactive': 'var(--p-muted)' } }, lighter: {},
         'lighter-regular': { light: lightWeight },
         'light-regular': { light: { '--p-tab-inactive': '#6e7279', ...lightWeight }, dark: { '--p-tab-inactive': '#81848b' } },
@@ -230,7 +234,8 @@ const VariantSettings = {
             '--p-acc-bg-h': 'color-mix(in srgb, var(--p-text) 8%, transparent)', '--p-acc-shadow': 'none', '--p-acc-shadow-h': 'none' } },
         tinted: { light: { '--p-acc-bd': 'transparent', '--p-acc-bd-h': 'transparent', '--p-acc-bg': 'color-mix(in srgb, var(--bs-primary) 8%, transparent)',
             '--p-acc-bg-h': 'color-mix(in srgb, var(--bs-primary) 12%, transparent)', '--p-acc-shadow': 'none', '--p-acc-shadow-h': 'none', '--p-acc-img-r': '50%' } } },
-    filters: { plain: { light: { '--p-filters-bw': '0px', '--p-filters-bg': 'transparent' } },
+    // Without a card the first label starts level with the list search: -4 px takes back the 8 px top margin of the field group
+    filters: { plain: { light: { '--p-filters-bw': '0px', '--p-filters-bg': 'transparent', '--p-filters-mt': '-4px' } },
         gray: { light: { '--p-filters-bg': 'var(--p-surface-2)' } }, lighter: {},
         'very-light': { light: { '--p-filters-bg': 'color-mix(in srgb, var(--p-surface-2) 40%, var(--p-surface))' } },
         'very-light-line': { light: { '--p-filters-bg': 'color-mix(in srgb, var(--p-surface-2) 40%, var(--p-surface))', '--p-filters-line': 'var(--p-border-strong)' } },
@@ -252,6 +257,8 @@ const SwitchOptions = {
     'app-colors': 'vendo', 'text-colors': 'neutral', 'radius-scale': 'graded', shadows: 'floating-only', 'workspace-spacing': 'framework',
     'menu-line': 'right-line', 'top-bar': 'plain-title', 'tab-strips': 'underline', 'column-header-bar': 'tab-tone', 'row-avatars': 'inline',
     badges: 'compact', 'list-search-size': 'compact', 'field-style': 'gray-border', 'group-bars': 'gray-bars', 'toggle-style': 'field',
+    'micro-interactions': 'press-lift', 'focus-ring': 'ring', panels: 'flat', 'ribbon-icons': 'mono',
+    'section-titles': 'heading', 'toggle-text': 'regular', 'tab-scrollbar': 'line',
 };
 const SwitchSettings = {
     // Application palette instead of the theme palette, accent and status text darker than the fill, status icons in fill colors
@@ -303,6 +310,17 @@ const SwitchSettings = {
     'toggle-style': { light: { '--p-seg-track': 'var(--p-field-bg)', '--p-seg-ring': 'inset 0 0 0 1px var(--p-border-strong)',
         '--p-seg-ring-h': 'inset 0 0 0 1px var(--p-border-hover)', '--p-seg-h': '26px',
         '--p-seg-on-bg': 'color-mix(in srgb, var(--p-text) 10%, var(--p-field-bg))', '--p-seg-on-shadow': 'none' } },
+    // Only @container style() conditions read these flags, so the standard option leaves every rule as it was
+    'micro-interactions': { light: { '--p-micro': '1' } },
+    'focus-ring': { light: { '--p-focus-ring': '1' } },
+    // After 'workspace-spacing', so the window margin stays 0 with both on.
+    // Filters -6 px: the 10 px pane padding minus the 4 px tab margin, so the fields start under the tab text
+    panels: { light: { '--p-flat': '1', '--p-ws-t': '0px', '--p-wall': Surface, '--p-filters-ml': '-6px' } },
+    'ribbon-icons': { light: { '--p-rb-mono': '1' } },
+    // After 'group-bars': the section title gets its own size, space and line, the group box titles below keep theirs
+    'section-titles': { light: { '--p-gh-size': '16px', '--p-gh-gap': '12px', '--p-gh-line': 'var(--p-border-strong)' } },
+    'toggle-text': { light: { '--p-seg-w': '400' } },
+    'tab-scrollbar': { light: { '--p-tabs-line': '1' } },
 };
 
 // Settings in the order they are written; a later one wins over an earlier one for the same variable

@@ -246,6 +246,21 @@
               "hint": "Margines obszaru 10 px, dopełnienie pola okna głównego 10 px, panel okna głównego zaokrąglony 10 px bez poświaty po najechaniu."
             },
             {
+              "key": "panels",
+              "label": "Panele okien",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "flat",
+                  "Płaskie, bez ramek i marginesu"
+                ]
+              ],
+              "hint": "Okno główne i panel karty nie mają ramki, zaokrągleń, poświaty ani marginesu. Okno jest jedną białą powierzchnią, części oddziela linia pod wstążką i pod zakładkami. Filtry obok listy stoją przy krawędzi panelu."
+            },
+            {
               "key": "phone-list-background",
               "label": "Tło listy na telefonie",
               "options": [
@@ -406,6 +421,41 @@
                 ]
               ],
               "hint": "Pasek nad wstążką i pasek okna 40 px (standardowo 39 / 38 / 44), przyciski paska w kolorze tekstu drugorzędnego. Tytuł okna karty jako zwykły napis od lewej, bez plakietki."
+            }
+          ]
+        },
+        {
+          "name": "Interakcje",
+          "settings": [
+            {
+              "key": "micro-interactions",
+              "label": "Reakcja na kursor i kliknięcie",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "press-lift",
+                  "Przyciski wciskane, kafelki i fiszki unoszone"
+                ]
+              ],
+              "hint": "Przycisk i przycisk wstążki zmniejszają się o kilka procent przy kliknięciu. Kafelek i fiszka listy unoszą się o 2 px pod kursorem. Przy systemowym ograniczeniu ruchu nic się nie przesuwa."
+            },
+            {
+              "key": "focus-ring",
+              "label": "Fokus przycisku z klawiatury",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "ring",
+                  "Obwódka 2 px wokół przycisku"
+                ]
+              ],
+              "hint": "Przycisk wybrany klawiszem Tab dostaje obwódkę 2 px w kolorze fokusu, odsuniętą o 2 px. Kliknięcie myszą jej nie pokazuje."
             }
           ]
         }
@@ -581,6 +631,21 @@
                 ]
               ],
               "hint": "Tytuł sekcji (np. „Dane kontrahenta”) 16 px z linią w kolorze obwódek. Tytuł grupy na szarym pasku 13 px z zaokrągleniem 6 px, 8 px nad paskiem i 4 px pod nim. Grupa z dopełnieniem 10 px i rogami 6 px jak we frameworku."
+            },
+            {
+              "key": "section-titles",
+              "label": "Tytuły sekcji formularza",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe"
+                ],
+                [
+                  "heading",
+                  "Większe: 16 px, wyraźna linia, odstęp 12 px"
+                ]
+              ],
+              "hint": "Tytuł sekcji formularza, np. Schemat widoku, ma 16 px, wyraźniejszą linię i 12 px odstępu nad sobą. Groupboxy pod nim, np. Samochody, zostają przy swoim rozmiarze i stylu, więc widać, co jest zagnieżdżone."
             }
           ]
         },
@@ -854,6 +919,21 @@
                 ]
               ],
               "hint": "Jak pole formularza: tło i ramka pola, segment 26 px, wybrany — 10 % koloru tekstu, bez cienia."
+            },
+            {
+              "key": "toggle-text",
+              "label": "Napis przełącznika Nie / – / Tak",
+              "options": [
+                [
+                  "standard",
+                  "Jak przycisk (500)"
+                ],
+                [
+                  "regular",
+                  "Jak wartość w polu (400)"
+                ]
+              ],
+              "hint": "Nie, – i Tak to wartości, nie akcje, więc mają grubość tekstu pola. Wybrany segment wyróżnia tło, a napis nie zmienia grubości ani szerokości."
             }
           ]
         }
@@ -1339,6 +1419,21 @@
                   "Zwarta 54 px (ikony 16 px)"
                 ]
               ]
+            },
+            {
+              "key": "ribbon-icons",
+              "label": "Ikony wstążki",
+              "options": [
+                [
+                  "standard",
+                  "Kolorowe"
+                ],
+                [
+                  "mono",
+                  "Jednokolorowe"
+                ]
+              ],
+              "hint": "Wszystkie ikony wstążki w kolorze napisu, także zielone, czerwone i niebieskie. Zaznaczony przycisk zostaje w kolorze akcentu, wyłączony szary."
             }
           ]
         },
@@ -1358,6 +1453,21 @@
                   "Podkreślenie, bez pigułek"
                 ]
               ]
+            },
+            {
+              "key": "tab-scrollbar",
+              "label": "Przewijanie zakładek okna",
+              "options": [
+                [
+                  "standard",
+                  "Standardowe: pasek 3 px nad kreską"
+                ],
+                [
+                  "line",
+                  "Pod kreską, chwyt 8 px"
+                ]
+              ],
+              "hint": "Kreska pod zakładkami okna kończy się razem z nimi, a podkreślenie aktywnej zakładki ją przykrywa. Gdy zakładki się nie mieszczą, po najechaniu pod kreską pojawia się jasnoszary uchwyt 2 px. Uchwyt łapie się w pasie 8 px."
             },
             {
               "key": "inactive-tabs",

@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Setting `micro-interactions` presses buttons and ribbon buttons on click and lifts tiles and list cards by 2 px under the cursor, with no movement under reduced motion.
+- Setting `focus-ring` draws a 2 px ring around a button that has keyboard focus.
+- Setting `panels` = `flat` removes the frame, corners and margin of the main window and the card panels, and draws a 1 px line between panels side by side.
+- Setting `ribbon-icons` = `mono` draws every ribbon icon in the label color.
+- Setting `section-titles` = `heading` sets a form section title such as Schemat widoku in 16 px with a stronger line, so the group boxes below it read as nested.
+- Setting `toggle-text` = `regular` sets the Nie / – / Tak segments in the weight of a field value.
+- Setting `tab-scrollbar` = `line` shows the scroll position of the main window tabs as a 2 px thumb right under the line, with an 8 px grab area, and keeps the active tab line on the line.
+- Theme `themes/taste.json`: flat panels, underlined tabs everywhere, filters without a card, a column header without a bar, section titles above plain group titles, single-color ribbon icons, the Fluent palette, Segoe UI Variable and tabular digits.
+
+### Fixed
+
+- With `window-tabs` = `underline`, a hovered main window tab shows only the gray underline. It showed a blue pill before.
+- The scrollbar of a tab bar shows its thumb on hover. Before, the thumb had no visible height.
+
 ## [0.1.1] - 2026-12-15
 
 ### Performance

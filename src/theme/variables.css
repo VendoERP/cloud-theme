@@ -190,6 +190,9 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-wtabs-r / -glow / -bd: window panel - `workspace-spacing`, `text-colors`
    --p-wtab-h / -bw / -on-w / -line / -hover-line: main window tab bar and line, framework look by default, W40 - `window-tabs`
    --p-wtab-on-fg / -pl / -x-d / -x-c / -x-w / -x-ml / -x-pad: active tab text, tab padding, close button - `window-tabs`
+   --p-tabs-line: 1 turns the main window tab scrollbar into a part of the line under the tabs, an @container style()
+     condition in roles.css - `tab-scrollbar`
+   --p-wtab-plain: 1 drops the framework hover pill of the main window tabs, an @container style() condition in W40 - `window-tabs`
    --p-wtab-x-on / -x-pe: close button of the active tab without hover, opacity 0 or 1 and pointer events.
      Hidden by default - `window-tabs`
    --p-win-sh: card window shadow, read inside @container style(--p-shadow-sm: none) in roles.css - `shadows`
@@ -219,7 +222,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-sub-bg / -line / -belka / -gap / -mark / -size / -case / -weight: subgroup title, like the group box or a gray bar
      by default - `subgroup-title-style`, `-text`, `-size`, `-gap`, `-mark`
    --p-sub-card-bg: subgroup card background, the framework --bs-body-bg by default - `form-background`
-   --p-gh-gap / -size / -line: level 1 title .tc-group-header - `group-bars`
+   --p-gh-gap / -size / -line: level 1 title .tc-group-header - `group-bars`, `section-titles`
    --p-gbox-belka / -bg / -line / -gap / -size / -r: title of a top-level group box as a bar - `group-bars`
    --p-gbox-card-r / -mx / -pad: corners, margin and padding of a top-level group box, W7 - `group-bars`
    With --p-gbox-belka: 1, @container style() rules set the title line height 22 / 20px in roles.css and the bar margin in W44.
@@ -232,6 +235,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-r-btn: corners of buttons, menus and the list search - `radius-scale`
    --p-btn-px: button padding - `field-style`
    --p-seg-ring / -ring-h / -h / -on-bg: segmented switch - `toggle-style`
+   --p-seg-w: segment text weight, 500 like a button by default - `toggle-text`
 
    List
    --p-col-size / -case / -weight: column title text - `column-title-size`, `column-title-text`
@@ -260,11 +264,19 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-side-line / --p-side-on-w: line on the right, text weight of the open page - `menu-line`
    --p-ms-bd / -bg / -r: menu search field, -bg in W12 - `menu-search`
    --p-acc-bd / -bd-h / -bg / -bg-h / -shadow / -shadow-h / -img-r: account box, -bg and -bg-h in W12 - `account`
-
    Palette and paging
    --p-ico-fill: 1 colors the .text-* icons with --p-fill-*. Only an @container style() condition in modules.css reads it
      - `app-colors`
    --p-page-on-bg / -on-fg: active page of the paging, a primary fill by default - `app-colors`
+
+   Interactions
+   --p-micro: 1 presses buttons and lifts tiles and list cards, only @container style() conditions read it
+     - `micro-interactions`
+   --p-focus-ring: 1 draws a ring around a button with keyboard focus, only an @container style() condition reads it
+     - `focus-ring`
+   --p-flat: 1 removes the frame of the main window and the card panels, only an @container style() condition reads it
+     - `panels`, which also sets --p-ws-t, --p-wall and --p-filters-ml
+   --p-rb-mono: 1 draws the ribbon icons in --p-rb-icon-fg, an @container style() condition in W4 - `ribbon-icons`
 
    Picker window
    --p-pick-h: picker window height, W31 - `list-style`
