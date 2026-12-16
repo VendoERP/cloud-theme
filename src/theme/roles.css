@@ -570,6 +570,37 @@ footer .tn-navmenu {
 }
 .tl-formgroup > .tl-buttons > .tp.tp-button { height: calc(var(--p-field-h) - 6px); min-height: calc(var(--p-field-h) - 6px); }
 
+/* Field without a neighbour, setting `lone-field`. A card section is .tl-grid > .row > .col-lg-N. A field hidden by permissions
+   or by the document kind leaves its column in the DOM, empty, so the next field keeps its place and the row has a gap.
+   --p-solo: the empty column goes, the fields after it move left and keep their width.
+   --p-solo-grow: the other columns share the whole row in the proportions of their grid classes, col-lg-3 : col-lg-6 stays 1 : 2.
+   flex-basis 0 and flex-grow N split the width exactly, for any number of columns. Only from 992 px, where col-lg sets the width:
+   below it the columns are full width, one under the other, and a growing column would pull its neighbour onto its line.
+   [class~="col-lg-N"] and not [class$="-N"]: a column can have a second class such as `col-lg-6 tf-h-100`.
+   :empty allows the comments Blazor leaves in a column. The :has() sits on the row, never on a list row or cell. */
+@container style(--p-solo: 1) {
+  .tl-grid > .row > [class*="col-"]:empty { display: none; }
+}
+@media (min-width: 992px) {
+  @container style(--p-solo-grow: 1) {
+    .tl-grid > .row:has(> [class*="col-lg-"]:empty) {
+      > [class*="col-lg-"]:not(:empty) { flex-basis: 0; max-width: none; }
+      > [class~="col-lg-1"]:not(:empty) { flex-grow: 1; }
+      > [class~="col-lg-2"]:not(:empty) { flex-grow: 2; }
+      > [class~="col-lg-3"]:not(:empty) { flex-grow: 3; }
+      > [class~="col-lg-4"]:not(:empty) { flex-grow: 4; }
+      > [class~="col-lg-5"]:not(:empty) { flex-grow: 5; }
+      > [class~="col-lg-6"]:not(:empty) { flex-grow: 6; }
+      > [class~="col-lg-7"]:not(:empty) { flex-grow: 7; }
+      > [class~="col-lg-8"]:not(:empty) { flex-grow: 8; }
+      > [class~="col-lg-9"]:not(:empty) { flex-grow: 9; }
+      > [class~="col-lg-10"]:not(:empty) { flex-grow: 10; }
+      > [class~="col-lg-11"]:not(:empty) { flex-grow: 11; }
+      > [class~="col-lg-12"]:not(:empty) { flex-grow: 12; }
+    }
+  }
+}
+
 /* Lists */
 /* The header bar and the rows form one rounded object. Hover and selection never round past the header bar.
    An empty list is the header bar alone, rounded. One base cell rule reads the variables set on <tr>. */

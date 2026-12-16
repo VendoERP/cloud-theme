@@ -66,6 +66,7 @@ export const BaseSettings = {
     'list-search-size': 'standard', 'row-avatars': 'standard', badges: 'standard', 'field-style': 'standard', 'group-bars': 'standard',
     'toggle-style': 'standard', 'micro-interactions': 'standard', 'focus-ring': 'standard',
     panels: 'standard', 'ribbon-icons': 'standard', 'section-titles': 'standard', 'toggle-text': 'standard', 'tab-scrollbar': 'standard',
+    'lone-field': 'standard',
 };
 
 // [light, dark] of the color presets; "default" leaves the variable of variables.css
@@ -176,6 +177,9 @@ const VariantSettings = {
             '--p-tabs-ring': 'none' } },
         'gray-pills': { light: { '--p-track-bg': 'transparent', '--p-pill-on-bg': 'color-mix(in srgb, var(--p-text) 8%, transparent)' } } },
     'row-height': { 37: pixels('--p-row-h')(37), 34: {}, 36: pixels('--p-row-h')(36), 32: pixels('--p-row-h')(32), 40: pixels('--p-row-h')(40) },
+    // Field without a neighbour: flags read by @container style() in roles.css, so "standard" leaves the framework grid as it is.
+    // --p-solo hides the empty column of a hidden field, --p-solo-grow spreads its space over the other columns of the row.
+    'lone-field': { standard: {}, 'close-up': { light: { '--p-solo': '1' } }, proportional: { light: { '--p-solo': '1', '--p-solo-grow': '1' } } },
     selection: { standard: {},
         blue: { light: { '--p-active-bg': '#e4ebf8', '--p-row-active-hover': '#dae3f5' }, dark: { '--p-active-bg': '#23314a', '--p-row-active-hover': '#2a3a56' } },
         neutral: { light: { '--p-active-bg': '#e6e7e9', '--p-row-active-hover': '#dddfe2' }, dark: { '--p-active-bg': '#2c2f35', '--p-row-active-hover': '#33363d' } } },

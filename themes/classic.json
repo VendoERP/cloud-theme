@@ -71,6 +71,7 @@
     "ribbon-icons": "standard",
     "section-titles": "standard",
     "toggle-text": "standard",
-    "tab-scrollbar": "standard"
+    "tab-scrollbar": "standard",
+    "lone-field": "standard"
   }
 }

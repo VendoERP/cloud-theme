@@ -899,6 +899,25 @@
                   "40 px"
                 ]
               ]
+            },
+            {
+              "key": "lone-field",
+              "label": "Pole bez sąsiada",
+              "options": [
+                [
+                  "standard",
+                  "Zostaw puste miejsce"
+                ],
+                [
+                  "close-up",
+                  "Dosuń pola do lewej"
+                ],
+                [
+                  "proportional",
+                  "Rozsuń proporcjonalnie"
+                ]
+              ],
+              "hint": "Gdy w wierszu karty któreś pole jest ukryte (brak uprawnień, nie dotyczy dokumentu), zostaje po nim puste miejsce. „Dosuń” tylko je usuwa. „Rozsuń proporcjonalnie” rozdziela je między pozostałe pola wiersza w ich pierwotnych proporcjach (np. 1:2 zostaje 1:2), aż wiersz jest pełny. Na wąskim ekranie pola i tak stoją jedno pod drugim."
             }
           ]
         },
