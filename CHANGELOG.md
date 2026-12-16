@@ -4,8 +4,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-16
+
 ### Added
 
+- The filters next to the calendar are a card like the filters next to a list, and the calendar stands 12 px from them like a list.
 - Setting `micro-interactions` presses buttons and ribbon buttons on click and lifts tiles and list cards by 2 px under the cursor, with no movement under reduced motion.
 - Setting `focus-ring` draws a 2 px ring around a button that has keyboard focus.
 - Setting `panels` = `flat` removes the frame, corners and margin of the main window and the card panels, and draws a 1 px line between panels side by side.
@@ -19,6 +22,9 @@ All notable changes to this project are documented in this file. The format foll
 
 - With `window-tabs` = `underline`, a hovered main window tab shows only the gray underline. It showed a blue pill before.
 - The scrollbar of a tab bar shows its thumb on hover. Before, the thumb had no visible height.
+- The rounded end of the list header bar above the scrollbar fades with the right edge of a list scrolled sideways. Before, it stayed solid next to the faded header bar.
+- The grouping bar of a list has space around and between its column chips. Before, the chips had no margin and 2 px padding.
+- An avatar followed by a name in a list cell, such as Właściciel, stays on one line with the name, so the row keeps 34 px. Before, the name went below the avatar and the row grew to 55 px.
 
 ## [0.1.1] - 2026-12-15
 

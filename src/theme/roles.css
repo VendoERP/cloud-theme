@@ -19,7 +19,7 @@
    simple modal ...... .tw-modal > .page:not(:has(.tc-tabs, .tc-workspace))
    pill track ........ .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header))
    document kinds .... .tc-tabs.tf-noborder
-   filters ........... .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid)
+   filters ........... .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler))
    group box ......... .tc-group > header
    subgroup .......... .tc-group .tc-group
    field group ....... .tl-formgroup .tc-input-group:not(:has(> span))
@@ -121,14 +121,17 @@ body { font-family: var(--p-font); }                                       /* ve
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
-/* Filters next to a list: a rounded card. The main window and the docked layout follow at the end of the file. */
-.tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
+/* Filters next to a list or the calendar: a rounded card. The main window and the docked layout follow at the end of the file. */
+.tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) {
   --p-fade-top: 56px; --p-fade-bottom: 56px; --p-fade-solid: 30%;
   --p-fade-bg: var(--p-filters-fade, var(--p-filters-bg));
   border: var(--p-filters-bw, 1px) solid var(--p-filters-line, var(--p-border)); border-radius: var(--p-r-card);
   background-color: var(--p-filters-bg); box-shadow: none;
   > .tl-stack { padding-bottom: 4px; }
 }
+/* The calendar stands 12 px from open filters, like a list, whose framework margin is 0 12px.
+   W34 zeroes the calendar margin, so the pane gets the space as padding. */
+.tl-split-panel:has(> .tl-stack) + .tl-split-splitter + .tl-split-panel:has(> .td-scheduler) { padding-left: 12px; }
 
 /* Scrollbars and fade */
 
@@ -575,6 +578,11 @@ footer .tn-navmenu {
   > header > .te-search { margin: var(--p-search-m, 4px 0 0);                                /* + W10 */
     /* --p-search-*: setting `list-search-size`, the height is in the mini mode rule below */
     border-radius: var(--p-r-btn, var(--p-field-r, var(--p-r))); background-position: var(--p-search-bp, 11px center); background-size: var(--p-search-bs, 15px 15px); }
+  /* Grouping bar: the columns dragged for grouping, under the search field. fw: no margin, 2 px 8 px chips with a gray fill */
+  > header ul.td-datagrid-gbp { margin: 8px 0 2px; gap: 6px 8px; }
+  > header ul.td-datagrid-gbp > li { min-height: 28px; padding: 3px 10px; gap: 6px; border: 1px solid var(--p-border);
+    border-radius: var(--p-r-btn, var(--p-r)); background: var(--p-surface-2); line-height: 20px;
+    > i { margin-left: 0; color: var(--p-text-2); } }
   > footer { padding-top: 6px; }
   > section > table > tbody.td-datagrid-rs > tr > td { padding: 0; border: 0; font-size: 0; line-height: 0; }   /* 1 px record separator + W10 */
   > section > table i { color: var(--p-text-2); }
@@ -635,13 +643,16 @@ footer .tn-navmenu {
      An anchor on the pane places the cap. A scrolled pane needs a plain background for speed, so a background image is no option.
      Setting `list-style` = `card` has its own strip --p-list-pas and turns the cap off with --p-belt-cap: none. */
   @media (min-width: 768px) {
-    .td-datagrid.tf-fill:has(> section > table > thead) { position: relative; anchor-scope: --p-pole;
-      > section { anchor-name: --p-pole; --p-belt-end-r: 0px; --p-belt-end-edge: transparent; }
+    .td-datagrid.tf-fill:has(> section > table > thead) { position: relative; anchor-scope: --p-pole; timeline-scope: --p-pole-x;
+      > section { anchor-name: --p-pole; scroll-timeline: --p-pole-x inline; --p-belt-end-r: 0px; --p-belt-end-edge: transparent; }
       &::after { content: ""; display: var(--p-belt-cap, block); position: absolute; z-index: 3; position-anchor: --p-pole;
         top: calc(anchor(top) + var(--p-list-bw, 0px)); right: calc(anchor(right) + var(--p-list-bw, 0px)); width: 10px; height: calc(var(--p-head-h) + 4px);
         box-sizing: border-box; pointer-events: none; border-top: 1px solid var(--p-belt-edge); border-bottom: 4px solid transparent;
         border-radius: 0 var(--p-belt-r) var(--p-belt-r) 0; background: var(--p-belt-bg) padding-box;
-        box-shadow: inset -1px 0 0 var(--p-belt-edge), inset 0 -1px 0 var(--p-belt-line, var(--p-border)); } }
+        box-shadow: inset -1px 0 0 var(--p-belt-edge), inset 0 -1px 0 var(--p-belt-line, var(--p-border));
+        /* The right fade of the pane is a mask and the cap lies outside it. The cap follows the same horizontal scroll range:
+           hidden while the right fade is on, shown at the right end. Without horizontal overflow the timeline is inactive and the cap stays. */
+        animation: p-in linear both; animation-timeline: --p-pole-x; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; } }
   }
   .td-datagrid > section:not(:has(> table > thead)) { --p-list-pas: none;   /* mail: no scrollbar strip */
     &::-webkit-scrollbar-track { margin-top: 0; } }
@@ -686,8 +697,11 @@ footer .tn-navmenu {
     > tbody > tr > td:last-child { border-top-right-radius: var(--p-r-top, 0px); border-bottom-right-radius: var(--p-r-bot, 0px); }
     > tbody > tr > td[class*="table-"] { --p-cell-bg: var(--p-cell-state, var(--bs-table-bg)); }   /* app color such as .table-info, the state wins */
     > tbody > tr > td.text-end { font-variant-numeric: var(--p-num, normal); }
-    > tbody > tr > td > img.rounded-circle { display: var(--p-ava-d, block); margin: var(--p-ava-m, -1.5px auto);   /* a 24 px avatar keeps the 21 px row height */
-      max-height: var(--p-ava-h, 24px); vertical-align: var(--p-ava-va, middle); }          /* --p-ava-*: setting `row-avatars`, the fallbacks are the framework values */
+    /* Avatar in a row. Inline, so a name after it stays on the same line: a block avatar pushed the name below it
+       and a row grew to 55 px. The -1.5 px margins keep a 24 px avatar in the 21 px line, text-center centers a lone avatar. */
+    > tbody > tr > td > img.rounded-circle { display: var(--p-ava-d, inline-block); margin: var(--p-ava-m, -1.5px 0);   /* a 24 px avatar keeps the 21 px row height */
+      max-height: var(--p-ava-h, 24px); vertical-align: var(--p-ava-va, top); }             /* --p-ava-*: setting `row-avatars`. middle grows an inline line to 23 px */
+    > tbody > tr > td:not(.text-center) > img.rounded-circle { margin-inline-end: 6px; }   /* space before the name */
     > tbody.td-datagrid-rs:first-of-type { --p-line: transparent; }                         /* no line above the first record */
   }
   /* Multi-row record in mail: one row bar over the whole record. tbody.td-datagrid-rs separates the records. */
@@ -746,7 +760,7 @@ footer .tn-navmenu {
    Direct layout, a list right in the tab pane: border-image fills to the pane edges without a layout change.
    The splitter line spans the full pane height + W42. */
 @media (min-width: 768px) {
-  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) {
     margin-left: var(--p-filters-ml, 12px); margin-top: var(--p-filters-mt, 4px); height: calc(100% - var(--p-filters-mt, 4px));
     border-radius: var(--p-filters-r, var(--p-r-card)); box-shadow: var(--p-filters-dock, none); }
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-tabs > section > .tl-split) > .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-datagrid) {
