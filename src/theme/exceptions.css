@@ -211,8 +211,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !importa
 .v-scheduler-datails > b { font-weight: 600 !important; }
 .v-scheduler-container .tbs-scheduler { height: 100% !important; margin: 0 !important; }
 .tbs-scheduler-header td, .tbs-scheduler-allday td { border-width: 0 1px 0 0 !important; border-style: solid !important; border-color: var(--p-border-strong) !important; }
-.tbs-scheduler-task-container div { background-color: color-mix(in srgb, var(--p-cal) var(--p-cal-tint), var(--p-surface)) !important;   /* inline: background while dragging */
+.tbs-scheduler-task-container div:not(.tbs-scheduler-interval) { background-color: color-mix(in srgb, var(--p-cal) var(--p-cal-tint), var(--p-surface)) !important;   /* inline: background while dragging */
   &:hover { z-index: 50 !important; } }
+/* The range picked for a new event - fw: .dragging gives it #5999ff and a dark shadow, both !important.
+   A light tint of the primary color instead, visible on the pane in light and dark mode */
+.tbs-scheduler-interval.dragging { border: 1px solid rgba(var(--bs-primary-rgb), .55) !important; border-radius: var(--p-r-bar, 6px) !important;
+  background-color: rgba(var(--bs-primary-rgb), .14) !important; box-shadow: none !important; color: var(--bs-primary-text-emphasis) !important; }
 /* W34b Calendar panel in the `Panel` view - bs: .float-end and .mt-1 on the date. inline: width on the subject.
    The summary row padding is also !important. Panel look: modules.css */
 .v-scheduler-container .td-webview {

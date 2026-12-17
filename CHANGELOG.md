@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-17
+
+### Fixed
+
+- Calendar: the range picked by dragging for a new event was transparent. It now has a light tint of the primary color with a primary border, in light and dark mode, and its time label uses the primary emphasis color.
+
 ## [0.1.3] - 2026-12-17
 
 ### Added
