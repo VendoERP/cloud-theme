@@ -25,6 +25,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   .tw-modal .page > section:has(.td-datagrid.tf-fill) {                                    /* + W31 */
     display: flex; flex-direction: column;
     > .tl-grid { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+    > .tc-tabs { flex: 1 1 auto; min-height: 0; }   /* Tabs above the list, e.g. the Konfiguracja window in design mode: without this they grow to their content and nothing scrolls */
     > .tl-grid > .row:has(.td-datagrid.tf-fill) { flex: 1 1 auto; min-height: 0; }
     > .tl-grid > .row > .col-lg-12:has(.td-datagrid.tf-fill) { display: flex; flex-direction: column; align-self: stretch; min-height: 0; max-height: 100%; overflow: hidden; }
   }

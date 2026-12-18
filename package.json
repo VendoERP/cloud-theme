@@ -1,6 +1,6 @@
 {
   "name": "cloud-theme",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Complete Vendo.Cloud stylesheet: Bootstrap with the TagBites layout, the original vendo-theme rules and the theme from themes/default.json.",
   "private": true,
   "type": "module",

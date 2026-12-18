@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-18
+
+### Fixed
+
+- Modal with tabs above a filling list, such as the Konfiguracja window in design mode: the tabs grew to their content and the list did not scroll. They now fill the window and the list scrolls (W31).
+
 ## [0.1.4] - 2026-12-17
 
 ### Fixed

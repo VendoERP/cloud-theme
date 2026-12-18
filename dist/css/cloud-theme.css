@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/*! cloud-theme v0.1.4 | theme: Domyślny | includes TagBites.UI.Blazor.Bootstrap 0.1.97 (MIT) and Bootstrap (MIT) */
+/*! cloud-theme v0.1.5 | theme: Domyślny | includes TagBites.UI.Blazor.Bootstrap 0.1.97 (MIT) and Bootstrap (MIT) */
 /*!
  * Bootstrap  v5.3.0-alpha2 (https://getbootstrap.com/)
  * Copyright 2011-2023 The Bootstrap Authors
@@ -19383,6 +19383,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   .tw-modal .page > section:has(.td-datagrid.tf-fill) {
     display: flex; flex-direction: column;
     > .tl-grid { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+    > .tc-tabs { flex: 1 1 auto; min-height: 0; }
     > .tl-grid > .row:has(.td-datagrid.tf-fill) { flex: 1 1 auto; min-height: 0; }
     > .tl-grid > .row > .col-lg-12:has(.td-datagrid.tf-fill) { display: flex; flex-direction: column; align-self: stretch; min-height: 0; max-height: 100%; overflow: hidden; }
   }
