@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - The classic theme `themes/classic.json` is removed.
 
+### Fixed
+
+- The names in the group bars of the calendar, e.g. one bar per user with Grupowanie, are black or white by the contrast with the bar color. Before, they were dark on every color.
+
 ## [0.1.5] - 2026-12-18
 
 ### Fixed

@@ -19439,6 +19439,20 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
 .tbs-scheduler-header-days-timeline td > span:last-child::before { display: none; }
 .tbs-scheduler-header-days-timeline td.tf-current > span:first-child { color: rgb(var(--bs-primary-rgb)); }
 .tbs-scheduler-header-days-timeline td.tf-current > span:last-child { margin-left: 3px; background: var(--bs-primary); color: var(--p-ink-primary); }
+
+.tbs-scheduler-header td {
+  &[style*="--bs-blue)"] { --p-cal-group: var(--bs-blue); }        &[style*="--bs-indigo)"] { --p-cal-group: var(--bs-indigo); }
+  &[style*="--bs-purple)"] { --p-cal-group: var(--bs-purple); }    &[style*="--bs-pink)"] { --p-cal-group: var(--bs-pink); }
+  &[style*="--bs-red)"] { --p-cal-group: var(--bs-red); }          &[style*="--bs-orange)"] { --p-cal-group: var(--bs-orange); }
+  &[style*="--bs-yellow)"] { --p-cal-group: var(--bs-yellow); }    &[style*="--bs-green)"] { --p-cal-group: var(--bs-green); }
+  &[style*="--bs-teal)"] { --p-cal-group: var(--bs-teal); }        &[style*="--bs-cyan)"] { --p-cal-group: var(--bs-cyan); }
+  &[style*="--bs-gray)"] { --p-cal-group: var(--bs-gray); }        &[style*="--bs-gray-dark)"] { --p-cal-group: var(--bs-gray-dark); }
+  &[style*="--bs-primary)"] { --p-cal-group: var(--bs-primary); }  &[style*="--bs-secondary)"] { --p-cal-group: var(--bs-secondary); }
+  &[style*="--bs-success)"] { --p-cal-group: var(--bs-success); }  &[style*="--bs-info)"] { --p-cal-group: var(--bs-info); }
+  &[style*="--bs-warning)"] { --p-cal-group: var(--bs-warning); }  &[style*="--bs-danger)"] { --p-cal-group: var(--bs-danger); }
+  &[style*="--bs-dark)"] { --p-cal-group: var(--bs-dark); }        &[style*="--bs-black)"] { --p-cal-group: var(--bs-black); }
+  &[style*="background-color: var(--bs-"] { color: contrast-color(var(--p-cal-group)); }
+}
 .tbs-scheduler-allday { min-height: 30px; border-bottom: 0; scrollbar-width: none; }
 .tbs-scheduler-task-container div {
   --p-cal: var(--p-cal-c, var(--tv-background-color));
