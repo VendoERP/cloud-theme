@@ -274,9 +274,12 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
      - `micro-interactions`
    --p-focus-ring: 1 draws a ring around a button with keyboard focus, only an @container style() condition reads it
      - `focus-ring`
+   --p-filters-anim: animation of the filters next to a list, a slide from the left by default - `filters-animation`
    --p-flat: 1 removes the frame of the main window and the card panels, only an @container style() condition reads it
      - `panels`, which also sets --p-ws-t, --p-wall and --p-filters-ml
+   --p-sp-v: height of the splitter between stacked panels, 16px by default, W1 - `panels`
    --p-rb-mono: 1 draws the ribbon icons in --p-rb-icon-fg, an @container style() condition in W4 - `ribbon-icons`
+   --p-rb-desc: room for the descenders of the second ribbon label line, 0px by default - `font`
 
    Picker window
    --p-pick-h: picker window height, W31 - `list-style`

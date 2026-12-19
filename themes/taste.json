@@ -68,10 +68,11 @@
     "micro-interactions": "press-lift",
     "focus-ring": "ring",
     "panels": "flat",
-    "ribbon-icons": "mono",
+    "ribbon-icons": "standard",
     "section-titles": "heading",
     "toggle-text": "regular",
     "tab-scrollbar": "line",
-    "lone-field": "standard"
+    "lone-field": "standard",
+    "filters-animation": "none"
   }
 }

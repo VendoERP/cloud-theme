@@ -66,7 +66,7 @@ export const BaseSettings = {
     'list-search-size': 'standard', 'row-avatars': 'standard', badges: 'standard', 'field-style': 'standard', 'group-bars': 'standard',
     'toggle-style': 'standard', 'micro-interactions': 'standard', 'focus-ring': 'standard',
     panels: 'standard', 'ribbon-icons': 'standard', 'section-titles': 'standard', 'toggle-text': 'standard', 'tab-scrollbar': 'standard',
-    'lone-field': 'standard',
+    'lone-field': 'standard', 'filters-animation': 'standard',
 };
 
 // [light, dark] of the color presets; "default" leaves the variable of variables.css
@@ -188,7 +188,7 @@ const VariantSettings = {
         'dark-border': { light: { '--p-field-bd': '#7e838b', '--p-field-ring': 'inset 0 0 0 1px var(--p-focus)' }, dark: { '--p-field-bd': '#80858e' } } },
     digits: { proportional: {}, tabular: { light: { '--p-num': 'tabular-nums' } } },
     font: { inter: { light: { '--p-font': 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' } },
-        segoe: { light: { '--p-font': '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif' } }, system: {} },
+        segoe: { light: { '--p-font': '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif', '--p-rb-desc': '2px' } }, system: {} },
     'column-header': { standard: {},
         // Without a bar there is no end to cap, so the header line stops before the scrollbar like the row lines.
         // The edge takes the header color, because a transparent top border shows the rows scrolled under the header
@@ -239,7 +239,7 @@ const VariantSettings = {
         tinted: { light: { '--p-acc-bd': 'transparent', '--p-acc-bd-h': 'transparent', '--p-acc-bg': 'color-mix(in srgb, var(--bs-primary) 8%, transparent)',
             '--p-acc-bg-h': 'color-mix(in srgb, var(--bs-primary) 12%, transparent)', '--p-acc-shadow': 'none', '--p-acc-shadow-h': 'none', '--p-acc-img-r': '50%' } } },
     // Without a card the first label starts level with the list search: -4 px takes back the 8 px top margin of the field group
-    filters: { plain: { light: { '--p-filters-bw': '0px', '--p-filters-bg': 'transparent', '--p-filters-mt': '-4px' } },
+    filters: { plain: { light: { '--p-filters-bw': '0px', '--p-filters-bg': 'transparent', '--p-filters-fade': 'var(--p-form-fade)', '--p-filters-mt': '-4px' } },
         gray: { light: { '--p-filters-bg': 'var(--p-surface-2)' } }, lighter: {},
         'very-light': { light: { '--p-filters-bg': 'color-mix(in srgb, var(--p-surface-2) 40%, var(--p-surface))' } },
         'very-light-line': { light: { '--p-filters-bg': 'color-mix(in srgb, var(--p-surface-2) 40%, var(--p-surface))', '--p-filters-line': 'var(--p-border-strong)' } },
@@ -262,7 +262,7 @@ const SwitchOptions = {
     'menu-line': 'right-line', 'top-bar': 'plain-title', 'tab-strips': 'underline', 'column-header-bar': 'tab-tone', 'row-avatars': 'inline',
     badges: 'compact', 'list-search-size': 'compact', 'field-style': 'gray-border', 'group-bars': 'gray-bars', 'toggle-style': 'field',
     'micro-interactions': 'press-lift', 'focus-ring': 'ring', panels: 'flat', 'ribbon-icons': 'mono',
-    'section-titles': 'heading', 'toggle-text': 'regular', 'tab-scrollbar': 'line',
+    'section-titles': 'heading', 'toggle-text': 'regular', 'tab-scrollbar': 'line', 'filters-animation': 'none',
 };
 const SwitchSettings = {
     // Application palette instead of the theme palette, accent and status text darker than the fill, status icons in fill colors
@@ -325,6 +325,7 @@ const SwitchSettings = {
     'section-titles': { light: { '--p-gh-size': '16px', '--p-gh-gap': '12px', '--p-gh-line': 'var(--p-border-strong)' } },
     'toggle-text': { light: { '--p-seg-w': '400' } },
     'tab-scrollbar': { light: { '--p-tabs-line': '1' } },
+    'filters-animation': { light: { '--p-filters-anim': 'none' } },
 };
 
 // Settings in the order they are written; a later one wins over an earlier one for the same variable

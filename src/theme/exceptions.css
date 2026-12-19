@@ -12,8 +12,10 @@ html:not(#cloud-theme-off) {
 /* W1 Workspace margin and height - fw: .tc-workspace. Panel splitters - inline: width set while dragging */
 :is(.tw-window, .tw-modal) > .page > section > .tc-workspace { margin: var(--p-ws-gap) !important;   /* Setting `workspace-spacing` sets --p-ws-t to the framework margin of 10px */
   @media (min-width: 600px) { margin: var(--p-ws-t, var(--p-ws-gap)) !important; height: calc(100% - 2 * var(--p-ws-t, var(--p-ws-gap))) !important; } }
+@container style(--p-flat: 1) {   /* Setting `panels` = `flat`: panels in the main window keep -1px and full height, fw: 10px and 100% - 20px in mini mode 767-1360px */
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section .tc-workspace { margin: -1px !important; height: 100% !important; } }
 .tc-workspace-sp-h { width: 16px !important; }
-.tc-workspace-sp-v { height: 16px !important; }
+.tc-workspace-sp-v { height: var(--p-sp-v, 16px) !important; }   /* --p-sp-v: setting `panels` */
 
 
 /* W3 Window bar. Ribbon tabs - fw: color #757575, hover background. Bar buttons - fw: background.

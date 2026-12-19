@@ -72,6 +72,7 @@
     "section-titles": "standard",
     "toggle-text": "standard",
     "tab-scrollbar": "standard",
-    "lone-field": "proportional"
+    "lone-field": "proportional",
+    "filters-animation": "standard"
   }
 }

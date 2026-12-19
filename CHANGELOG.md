@@ -4,13 +4,25 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Setting `filters-animation` = `none` shows the filters next to a list at once, without the slide from the left that also plays on every return to the tab of the list. The taste theme uses `none`.
+
 ### Changed
 
+- The taste theme shows the ribbon icons in their own colors, with `ribbon-icons` = `standard`.
 - The classic theme `themes/classic.json` is removed.
 
 ### Fixed
 
 - The names in the group bars of the calendar, e.g. one bar per user with Grupowanie, are black or white by the contrast with the bar color. Before, they were dark on every color.
+
+- With `panels` = `flat`, the labels of the filters next to the calendar line up with the text of the window tabs, like next to a list. Before, they stood 10 px to the left.
+- With `filters` = `plain`, the filters fade out at the top and bottom edge while they scroll, like a list.
+- With `panels` = `flat`, the tabs of a panel in the main window, such as in Panel programisty, line up with the main window tabs and stand 10 px below the line above them, like the main window tabs below the ribbon. The lists and fields of a panel line up with the tabs, and a list alone in a panel stands 10 px below their line. Before, the list touched the panel edge and its search field was cut on the left.
+- With `panels` = `flat`, panels that the framework folds into one tab bar in a window from 767 px to 1360 px wide look like one panel without a frame, corners, shadow or a gap at the bottom.
+- With `font` = `segoe`, the second line of a ribbon button label shows its descenders, such as in Tryb podglądu pozycji. Before, letters such as j and y lost their bottom.
+- With `tab-scrollbar` = `line`, every tab bar, also in a card and in a panel, keeps its height when its tabs do not fit, and the active tab line stays on the line. Before, only the main window tabs had the scrollbar under the line, and it took 8 px from them.
 
 ## [0.1.5] - 2026-12-18
 

@@ -456,6 +456,21 @@
                 ]
               ],
               "hint": "Przycisk wybrany klawiszem Tab dostaje obwódkę 2 px w kolorze fokusu, odsuniętą o 2 px. Kliknięcie myszą jej nie pokazuje."
+            },
+            {
+              "key": "filters-animation",
+              "label": "Pojawianie się filtrów listy",
+              "options": [
+                [
+                  "standard",
+                  "Wsuwają się z lewej"
+                ],
+                [
+                  "none",
+                  "Bez animacji"
+                ]
+              ],
+              "hint": "Standardowo filtry obok listy wsuwają się z lewej przez 0,2 s. Animacja gra też przy każdym powrocie do zakładki z listą, bo przeglądarka nie odróżnia otwarcia filtrów od ponownego pokazania zakładki. „Bez animacji” pokazuje filtry od razu."
             }
           ]
         }
@@ -1486,7 +1501,7 @@
                   "Pod kreską, chwyt 8 px"
                 ]
               ],
-              "hint": "Kreska pod zakładkami okna kończy się razem z nimi, a podkreślenie aktywnej zakładki ją przykrywa. Gdy zakładki się nie mieszczą, po najechaniu pod kreską pojawia się jasnoszary uchwyt 2 px. Uchwyt łapie się w pasie 8 px."
+              "hint": "Kreska pod każdym paskiem zakładek kończy się razem z nimi, a podkreślenie aktywnej zakładki ją przykrywa. Gdy zakładki się nie mieszczą, po najechaniu pod kreską pojawia się jasnoszary uchwyt 2 px. Uchwyt łapie się w pasie 8 px."
             },
             {
               "key": "inactive-tabs",
