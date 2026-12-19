@@ -216,6 +216,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-kind-h: track height, --p-tor-h by default
    --p-kind-pane-pb: space under the document kinds, 0 by default - `tab-strips`
    --p-pane-pt-kind: top padding of a pane with document kinds, --p-pane-pt by default, W5 - `tab-strips`
+   --p-pane-pt-form: top padding of a main window pane with a form or lists side by side, --p-pane-pt by default, W5 - `panels`
 
    Group box and subgroup
    --p-grp-color: title text color, --p-text by default

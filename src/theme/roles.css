@@ -397,6 +397,17 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .tl-stack) { padding-inline: var(--p-tor-x, 10px);
       > .tl-stack > div > :is(.td, .te, .tl-formgroup) { margin-inline: 0; } }
   }
+  /* Main window form or lists side by side, e.g. O aplikacji, Klient poczty: the content lines up with the tab text,
+     a label or a list search stands 14 px below the tab line like next to the filters. The field group and the list
+     bring their own 12 px side and 8 px or 4 + 4 px top margin + W5. */
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) {
+    --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); padding-inline: 4px; }
+  /* A group title first in a pane or in the filters has nothing above it to keep apart from, so it drops the group gap */
+  :is(.tl-split-panel, .tc-tabs > section) > .tl-stack > :first-child > .tc-group-header:first-child { --p-t-gap: 0px; }
+  /* Card window: the tabs stand 10 px below the ribbon like the main window tabs,
+     and a form starts 14 px below their line like the list search: 6 px pane + the 8 px top margin of the field group. */
+  .tw-window.v-card > .page > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-top: 0px;
+    > section:has(> .tl-stack) { padding-top: 6px; } }
   /* Panels side by side, e.g. a wide card: a 1 px line in the middle of the splitter separates them */
   .tc-workspace-sp-h, .tc-workspace-sp-v {
     background-image: linear-gradient(var(--p-border), var(--p-border)); background-position: center; background-repeat: no-repeat; }
