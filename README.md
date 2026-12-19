@@ -23,7 +23,7 @@ The file has two switches on the `<html>` element. Every other setting is fixed 
 
 ## Themes
 
-A theme is a file in `themes/` with a value for every setting. `default.json` is the source of `dist`. `classic.json` is the classic theme, close to the earlier look of Vendo. `taste.json` is a flat theme: each window is one surface, lines separate its parts, and every tab strip has the same underline.
+A theme is a file in `themes/` with a value for every setting. `default.json` is the source of `dist`. `taste.json` is a flat theme: each window is one surface, lines separate its parts, and every tab strip has the same underline.
 
 ```json
 {
@@ -130,9 +130,9 @@ The header of `lists.css` maps list classes to the list styles: rows, multiline,
 npm test
 ```
 
-The tests check the settings and themes, then open a mock of Vendo pages in Chrome and compare the computed style of every element and pseudo-element with a reference in `test/fixtures/reference`. Each reference is TagBites 0.1.97 from the CDN with the rest of an approved build: `default.json` with mesh on and off, and `classic.json`. The tests cover the list, the event card, the invoice card and the phone list, in light and dark mode. Google Chrome must be installed.
+The tests check the settings and themes, then open a mock of Vendo pages in Chrome and compare the computed style of every element and pseudo-element with a reference in `test/fixtures/reference`. Each reference is TagBites 0.1.97 from the CDN with the rest of an approved build: `default.json` with mesh on and off. The tests cover the list, the event card, the invoice card and the phone list, in light and dark mode. Google Chrome must be installed.
 
-A deliberate change of the look needs a new reference, e.g. `classic.css` after a change of `themes/classic.json`.
+A deliberate change of the look needs a new reference, e.g. `default.css` after a change of `themes/default.json`.
 
 ## Release
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The classic theme `themes/classic.json` is removed.
+
 ## [0.1.5] - 2026-12-18
 
 ### Fixed
