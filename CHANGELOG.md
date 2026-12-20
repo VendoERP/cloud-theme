@@ -25,7 +25,7 @@ All notable changes to this project are documented in this file. The format foll
 - With `panels` = `flat`, every tab bar stands 10 px below the line above it and the content starts 14 px below the tab line, in the main window and in a card window. A form or lists side by side in the main window, such as O aplikacji or Klient poczty, line up with the tab text. A list alone or a document list without filters, such as Plany emisyjne or Akceptacja, starts at the tab bar edge like a list in a panel. A group title first in a pane or in the filters drops the gap above it. Before, a card had the tabs 4 px and a form 4 px lower, a main window form stood 6 px to the right, and a list stood up to 18 px off the tab bar edge.
 - With `panels` = `flat`, panels that the framework folds into one tab bar in a window from 767 px to 1360 px wide look like one panel without a frame, corners, shadow or a gap at the bottom.
 - With `font` = `segoe`, the second line of a ribbon button label shows its descenders, such as in Tryb podglądu pozycji. Before, letters such as j and y lost their bottom.
-- With `tab-scrollbar` = `line`, every tab bar, also in a card and in a panel, keeps its height when its tabs do not fit, and the active tab line stays on the line. Before, only the main window tabs had the scrollbar under the line, and it took 8 px from them.
+- With `tab-scrollbar` = `line`, every tab bar, also in a card and in a panel, keeps its height when its tabs do not fit, and the active tab line stays on the line. On hover a quarter of the line darkens and moves with the scroll in place of the scrollbar thumb. Before, only the main window tabs had the scrollbar under the line, and it took 8 px from them.
 
 ## [0.1.5] - 2026-12-18
 

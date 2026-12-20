@@ -47,6 +47,10 @@
 @property --p-maska-d { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @keyframes p-maska-g { from { --p-maska-g: 0px; } to { --p-maska-g: var(--p-fade-top, 40px); } }
 @keyframes p-maska-d { from { --p-maska-d: 48px; } to { --p-maska-d: 0px; } }
+/* Drawn thumb of the tab bars with setting `tab-scrollbar` = `line`: its place on the line and its width */
+@property --p-tl-x { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --p-tl-w { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@keyframes p-tl-thumb { from { --p-tl-x: 0%; --p-tl-w: 25%; } to { --p-tl-x: 100%; --p-tl-w: 25%; } }
 /* Slide-in of the filters from the left and the eye preview from the right.
    Show only, because the framework removes a hidden panel from the DOM. */
 @keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
@@ -363,9 +367,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(53, 53, 53)); }
 /* Setting `tab-scrollbar` = `line`: the scrollbar of every tab bar lies right under its line.
    The line is a local background, so it ends with the tabs, with or without a scrollbar, and the active tab line covers it.
-   The 8 px bar is the grab area, on hover the thumb shows 2 px of it under the line.
    The bar hangs below the tab bar into the gap above the pane, so the tabs keep their height whether they fit or not.
-   z-index keeps the hanging bar above the pane, which comes later and would take its clicks. */
+   z-index keeps the hanging bar above the pane, which comes later and would take its clicks.
+   The 8 px bar is only the grab area with a transparent thumb: Chrome lost the thumb of a hanging bar over some hovered tabs.
+   On hover a quarter of the line darkens instead, a fixed background the scroll timeline moves from start to end.
+   Its width is 0 until the timeline runs, so nothing shows while the tabs fit. */
 @container style(--p-tabs-line: 1) {
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header { --p-tl-h: var(--p-wtab-h, 40px); }
   .tc.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
@@ -376,10 +382,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header,
   .tc.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
     position: relative; z-index: 1; border-bottom-width: 0;
-    > ul { height: calc(var(--p-tl-h) + 8px); margin-bottom: -8px; align-items: flex-start;
-      background: linear-gradient(var(--p-border), var(--p-border)) 0 calc(var(--p-tl-h) - 1px) / 100% 1px no-repeat local; }
+    > ul { --p-thumb-c: transparent; --p-tl-thumb: transparent;
+      height: calc(var(--p-tl-h) + 8px); margin-bottom: -8px; align-items: flex-start;
+      background: linear-gradient(var(--p-tl-thumb), var(--p-tl-thumb)) var(--p-tl-x) calc(var(--p-tl-h) - 2px) / var(--p-tl-w) 2px no-repeat scroll,
+        linear-gradient(var(--p-border), var(--p-border)) 0 calc(var(--p-tl-h) - 1px) / 100% 1px no-repeat local;
+      animation: p-tl-thumb linear both; animation-timeline: scroll(self inline); }
     > ul > li { height: var(--p-tl-h); }
-    > ul:hover { --p-thumb-c: var(--p-border-strong); }
+    > ul:hover { --p-thumb-c: transparent; --p-tl-thumb: var(--p-border-strong); }
     > ul::-webkit-scrollbar { height: 8px; }
     > ul::-webkit-scrollbar-thumb { border: 0; border-bottom: 6px solid transparent; border-radius: 0; min-height: 0; }
   }

@@ -1498,10 +1498,10 @@
                 ],
                 [
                   "line",
-                  "Pod kreską, chwyt 8 px"
+                  "Uchwyt na kresce, chwyt 8 px"
                 ]
               ],
-              "hint": "Kreska pod każdym paskiem zakładek kończy się razem z nimi, a podkreślenie aktywnej zakładki ją przykrywa. Gdy zakładki się nie mieszczą, po najechaniu pod kreską pojawia się jasnoszary uchwyt 2 px. Uchwyt łapie się w pasie 8 px."
+              "hint": "Kreska pod każdym paskiem zakładek kończy się razem z nimi, a podkreślenie aktywnej zakładki ją przykrywa. Gdy zakładki się nie mieszczą, po najechaniu ćwierć kreski ciemnieje i przesuwa się razem z przewijaniem. Pasek przewijania łapie się w pasie 8 px pod kreską, a zakładki zachowują wysokość."
             },
             {
               "key": "inactive-tabs",

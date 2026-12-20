@@ -18627,6 +18627,10 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
 @keyframes p-maska-g { from { --p-maska-g: 0px; } to { --p-maska-g: var(--p-fade-top, 40px); } }
 @keyframes p-maska-d { from { --p-maska-d: 48px; } to { --p-maska-d: 0px; } }
 
+@property --p-tl-x { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --p-tl-w { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@keyframes p-tl-thumb { from { --p-tl-x: 0%; --p-tl-w: 25%; } to { --p-tl-x: 100%; --p-tl-w: 25%; } }
+
 @keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
 @keyframes p-oko-wjazd { from { opacity: 0; transform: translateX(16px); } }
 
@@ -18911,10 +18915,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header,
   .tc.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
     position: relative; z-index: 1; border-bottom-width: 0;
-    > ul { height: calc(var(--p-tl-h) + 8px); margin-bottom: -8px; align-items: flex-start;
-      background: linear-gradient(var(--p-border), var(--p-border)) 0 calc(var(--p-tl-h) - 1px) / 100% 1px no-repeat local; }
+    > ul { --p-thumb-c: transparent; --p-tl-thumb: transparent;
+      height: calc(var(--p-tl-h) + 8px); margin-bottom: -8px; align-items: flex-start;
+      background: linear-gradient(var(--p-tl-thumb), var(--p-tl-thumb)) var(--p-tl-x) calc(var(--p-tl-h) - 2px) / var(--p-tl-w) 2px no-repeat scroll,
+        linear-gradient(var(--p-border), var(--p-border)) 0 calc(var(--p-tl-h) - 1px) / 100% 1px no-repeat local;
+      animation: p-tl-thumb linear both; animation-timeline: scroll(self inline); }
     > ul > li { height: var(--p-tl-h); }
-    > ul:hover { --p-thumb-c: var(--p-border-strong); }
+    > ul:hover { --p-thumb-c: transparent; --p-tl-thumb: var(--p-border-strong); }
     > ul::-webkit-scrollbar { height: 8px; }
     > ul::-webkit-scrollbar-thumb { border: 0; border-bottom: 6px solid transparent; border-radius: 0; min-height: 0; }
   }
