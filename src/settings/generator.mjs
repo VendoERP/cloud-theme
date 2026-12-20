@@ -278,7 +278,7 @@ const SwitchSettings = {
         '--p-wtabs-bd': 'var(--t-border-color)' },
     dark: { '--p-text': '#e4e5e8', '--p-text-2': '#b6b9bf', '--p-muted': '#959aa1', '--p-label': '#9da1a8', '--p-tab-inactive': '#868a91',
         '--p-hover': 'rgba(255, 255, 255, .05)', '--p-search-icon': SearchIcon('%238a8e95'), '--p-track': '#2a2d33', '--p-surface': '#1b1d21' } },
-    'radius-scale': { light: { '--p-r-pop': '8px', '--p-r-card': '10px', '--p-r-btn': '6px', '--p-check-r': '4px' } },
+    'radius-scale': { light: { '--p-r-pop': '8px', '--p-r-card': '10px', '--p-r-btn': '6px', '--p-check-r': '4px', '--p-search-r': 'var(--p-field-r, var(--p-r))' } },
     shadows: { light: { '--p-shadow-xs': 'none', '--p-shadow-sm': 'none', '--p-shadow-md': 'none',
         '--p-win-sh': '0 0 0 1px rgba(0, 0, 0, .06), 0 24px 48px -12px rgba(0, 0, 0, .28)' },
     dark: { '--p-win-sh': '0 0 0 1px #33363c, 0 24px 48px -12px rgba(0, 0, 0, .7)' } },

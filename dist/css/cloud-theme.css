@@ -19129,7 +19129,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   }
 }
 
-@container style(--p-focus-ring: 1) { .tp.tp-button:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; } }
+@container style(--p-focus-ring: 1) {
+  .tp.tp-button:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
+  :is(.tn-ribbon > header, :is(.tw-window, .tw-modal) > .page > header, .tc-tabs > header > ul > li) button:focus-visible {
+    outline: 2px solid var(--p-focus); outline-offset: -2px; }
+}
 
 footer .tn-navmenu > .tp.tp-button.float-end:nth-child(1 of .float-end):nth-last-child(1 of .float-end), .tl-stack > div > .tp-button:only-child {
   --p-btn-bg: var(--bs-primary); --p-btn-bd: var(--bs-primary); --p-btn-fg: var(--p-ink-primary);
@@ -19183,7 +19187,7 @@ footer .tn-navmenu {
   --p-cell-pad: calc((var(--p-row-h) - 22px) / 2);
   > header > .te-search { margin: var(--p-search-m, 4px 0 0);
 
-    border-radius: var(--p-r-btn, var(--p-field-r, var(--p-r))); background-position: var(--p-search-bp, 11px center); background-size: var(--p-search-bs, 15px 15px); }
+    border-radius: var(--p-search-r, var(--p-r-btn, var(--p-field-r, var(--p-r)))); background-position: var(--p-search-bp, 11px center); background-size: var(--p-search-bs, 15px 15px); }
 
   > header ul.td-datagrid-gbp { margin: 8px 0 2px; gap: 6px 8px; }
   > header ul.td-datagrid-gbp > li { min-height: 28px; padding: 3px 10px; gap: 6px; border: 1px solid var(--p-border);

@@ -455,7 +455,7 @@
                   "Obwódka 2 px wokół przycisku"
                 ]
               ],
-              "hint": "Przycisk wybrany klawiszem Tab dostaje obwódkę 2 px w kolorze fokusu, odsuniętą o 2 px. Kliknięcie myszą jej nie pokazuje."
+              "hint": "Przycisk wybrany klawiszem Tab dostaje obwódkę 2 px w kolorze fokusu, odsuniętą o 2 px. Przyciski paska okna i krzyżyk zakładki mają obwódkę w środku, bo leżą przy krawędzi. Kliknięcie myszą jej nie pokazuje."
             },
             {
               "key": "filters-animation",

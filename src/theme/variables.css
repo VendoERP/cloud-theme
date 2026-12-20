@@ -234,6 +234,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-field-bd / -r / -ring: field border, corners and focus ring - `fields`, `field-style`
    --p-check-r / --p-check-bd: checkbox, W8 - `radius-scale`, `field-style`
    --p-r-btn: corners of buttons, menus and the list search - `radius-scale`
+   --p-search-r: corners of the list search, --p-r-btn by default - `radius-scale`
    --p-btn-px: button padding - `field-style`
    --p-seg-ring / -ring-h / -h / -on-bg: segmented switch - `toggle-style`
    --p-seg-w: segment text weight, 500 like a button by default - `toggle-text`
