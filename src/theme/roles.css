@@ -148,6 +148,7 @@ body { font-family: var(--p-font); }                                       /* ve
 .v-scheduler-container .td-webview,
 :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)),
 :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack),
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup),
 .tl-split-panel:has(> .tl-stack),
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill)) {
   scrollbar-width: thin; scrollbar-color: transparent transparent; container-type: scroll-state; }
@@ -156,6 +157,7 @@ body { font-family: var(--p-font); }                                       /* ve
 .v-scheduler-container .td-webview:hover,
 :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)):hover,
 :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack):hover,
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup):hover,
 .tl-split-panel:has(> .tl-stack):hover,
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill)):hover { scrollbar-color: var(--p-thumb) transparent; }
 .tw-window > aside::before,
@@ -163,6 +165,7 @@ body { font-family: var(--p-font); }                                       /* ve
 .v-scheduler-container .td-webview::before,
 :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before,
 :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::before,
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::before,
 .tl-split-panel:has(> .tl-stack)::before,
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::before {
   content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch; pointer-events: none; opacity: 0;
@@ -176,6 +179,7 @@ body { font-family: var(--p-font); }                                       /* ve
 .v-scheduler-container .td-webview::after,
 :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after,
 :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::after,
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::after,
 .tl-split-panel:has(> .tl-stack)::after,
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::after {
   content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch; pointer-events: none; opacity: 0;
@@ -190,6 +194,7 @@ body { font-family: var(--p-font); }                                       /* ve
   .v-scheduler-container .td-webview::before,
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before,
   :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::before,
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::before,
   .tl-split-panel:has(> .tl-stack)::before,
   .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::before,
   .tw-window > aside::after,
@@ -197,10 +202,15 @@ body { font-family: var(--p-font); }                                       /* ve
   .v-scheduler-container .td-webview::after,
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after,
   :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::after,
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::after,
   .tl-split-panel:has(> .tl-stack)::after,
   .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::after { animation-name: none; }
 }
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill)) { --p-fade-bottom: 40px; }   /* non-filling list: the panel scrolls */
+/* Main window form pane: --p-fade-pad is its top padding, so the fade starts at the tab line. W5 sets it from 768 px, the framework 12 px below */
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section { --p-fade-pad: 12px;
+  @media (min-width: 768px) { --p-fade-pad: var(--p-pane-pt, 4px);
+    &:has(> .tl-grid > .row > * > .tl-formgroup, > .tl-stack > * > .tl-formgroup) { --p-fade-pad: var(--p-pane-pt-form, var(--p-pane-pt, 4px)); } } }
 /* The iframe scrolls itself. This rule alone loses to the :is() of the fade rule above in the card panel,
    so that rule excludes iframe panes too, or the Chat tab of an event card keeps a full fade over the message field. */
 .tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::before, .tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::after { display: none; }
@@ -447,7 +457,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
       > header > ul { padding-left: 4px; }                         /* 4 + the 6 px tab margin + 6 px tab padding */
       /* A list: 8 px pane + the 6 px top margin of the search field. A form: 6 px pane + the 8 px top margin of the field group */
-      > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0;   /* the calendar keeps the full width */
+      > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;   /* the calendar keeps the full width */
         /* The framework phone list stands 4 px out and its rows 4 px in, so the search field takes the 4 px back.
            W22 sets no margin on the lists of a pane with detail cards and the framework none on the mail list,
            so there the rows lose the 4 px instead. */
@@ -457,7 +467,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
           > section { padding-inline: 0; }
           > header > .te-search { margin-inline: 0; } }
         :is(.tl-formgroup, .tl-stack > * > .tp-button) { margin-inline: 0; } }   /* the framework 12 px form indent */
-      > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; }
+      > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; --p-fade-pad: 6px; }
       /* Panels: the tabs like the main window tabs, their lists and fields on the 16 px line. The workspace sits 1 px out. */
       > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 11px; --p-tor-top: 10px; --p-tor-li-pad: 0 8px 0 6px;
         > section:has(> .td:only-child) { padding: 8px 17px 0; }
