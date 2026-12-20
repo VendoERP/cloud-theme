@@ -16,6 +16,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - The names in the group bars of the calendar, e.g. one bar per user with Grupowanie, are black or white by the contrast with the bar color. Before, they were dark on every color.
+- The edge fades of a tab bar, the ribbon, the side menu, a form pane and the filters go away when there is nothing left to scroll, e.g. after tabs fit again or a menu group folds. Before, a fade could stay after scrolling.
 - With `panels` = `flat`, the labels of the filters next to the calendar line up with the text of the window tabs, like next to a list. Before, they stood 10 px to the left.
 - With `filters` = `plain`, the filters fade out at the top and bottom edge while they scroll, like a list.
 - With `panels` = `flat`, the tabs of a panel in the main window, such as in Panel programisty, line up with the main window tabs and stand 10 px below the line above them, like the main window tabs below the ribbon. The lists and fields of a panel line up with the tabs, and a list alone in a panel stands 10 px below their line. Before, the list touched the panel edge and its search field was cut on the left.

@@ -18704,7 +18704,7 @@ body { font-family: var(--p-font); }
 :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack),
 .tl-split-panel:has(> .tl-stack),
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill)) {
-  scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  scrollbar-width: thin; scrollbar-color: transparent transparent; container-type: scroll-state; }
 .tw-window > aside:hover,
 .tw-menu > .page > nav:hover,
 .v-scheduler-container .td-webview:hover,
@@ -18735,6 +18735,23 @@ body { font-family: var(--p-font); }
   bottom: calc(-1 * var(--p-fade-pad, 0px)); height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
   background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)) calc(100% - var(--p-fade-solid, 0%)));
   animation: p-out linear both; animation-timeline: scroll(nearest block); animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+
+@container not scroll-state(scrollable: block) {
+  .tw-window > aside::before,
+  .tw-menu > .page > nav::before,
+  .v-scheduler-container .td-webview::before,
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before,
+  :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::before,
+  .tl-split-panel:has(> .tl-stack)::before,
+  .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::before,
+  .tw-window > aside::after,
+  .tw-menu > .page > nav::after,
+  .v-scheduler-container .td-webview::after,
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, :is(.tw-window, .tw-modal) > .page > section) > .tc-tabs > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after,
+  :is(.tw-window, .tw-modal) > .page > section:has(> .tl-stack)::after,
+  .tl-split-panel:has(> .tl-stack)::after,
+  .tl-split-panel:has(> .td-datagrid:not(.tf-fill))::after { animation-name: none; }
+}
 .tl-split-panel:has(> .td-datagrid:not(.tf-fill)) { --p-fade-bottom: 40px; }
 
 .tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::before, .tc-tabs > section:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)::after { display: none; }
@@ -18757,7 +18774,7 @@ body { font-family: var(--p-font); }
   }
 }
 
-.tc-tabs > header > ul, .tn-ribbon > section { --p-thumb-c: transparent; scrollbar-color: auto; }
+.tc-tabs > header > ul, .tn-ribbon > section { --p-thumb-c: transparent; scrollbar-color: auto; container-type: scroll-state; }
 
 .tc-tabs > header > ul:hover, .tn-ribbon > section:hover { --p-thumb-c: var(--p-thumb); }
 .tc-tabs > header > ul::before, .tc-tabs > header > ul::after, .tn-ribbon > section::before, .tn-ribbon > section::after {
@@ -18767,6 +18784,8 @@ body { font-family: var(--p-font); }
   background: linear-gradient(to right, var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
 .tc-tabs > header > ul::after, .tn-ribbon > section::after { right: 0; margin-left: calc(-1 * var(--p-fade-side, 40px));
   background: linear-gradient(to left, var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+@container not scroll-state(scrollable: inline) {
+  .tc-tabs > header > ul::before, .tc-tabs > header > ul::after, .tn-ribbon > section::before, .tn-ribbon > section::after { animation-name: none; } }
 .tc-tabs > header > ul::-webkit-scrollbar { height: 3px; }
 .tc-tabs > header > ul::-webkit-scrollbar-thumb { border-width: 0; }
 .tn-ribbon > section::-webkit-scrollbar { height: 7px; }
