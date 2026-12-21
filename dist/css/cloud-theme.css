@@ -20005,16 +20005,19 @@ html:not(#cloud-theme-off) {
   .td-datagrid > section > table {
     > thead > tr > th { padding: calc((var(--p-head-h) - 22px) / 2) .24rem !important; }
     > tbody:not(.td-datagrid-rs) { box-shadow: none !important; }
-    > tbody:not(.td-datagrid-rs) > tr > td { padding-block: var(--p-cell-pad) !important; background-color: var(--p-cell-bg, transparent) !important;
+    > tbody:not(.td-datagrid-rs) > tr > td { padding-block: var(--p-cell-pad) !important;
+      &:not([style*=background]) { background-color: var(--p-cell-bg, transparent) !important; }
       &.tf-editor { padding-block: 1px 2px !important; } }
   }
   @media (max-width: 767.98px) {
     .td-datagrid:not(.v-mail-client__list) > section > table > tbody:not(.td-datagrid-rs) > tr > td { padding-inline: .24rem !important; } }
 }
 
+&[data-bs-theme=dark] .td-datagrid td[style*=background]:is(:not([style*=" color:"], [style*=";color:"], [style^="color:"]), [style*=" color: var("], [style^="color: var("]) {
+  background-image: linear-gradient(color-mix(in srgb, var(--p-surface) 72%, transparent) 0 0) !important; }
 .td-datagrid > section > table > tbody > tr { background-color: transparent !important; }
 
-.td-datagrid:has(td[readonly]) > section > table > tbody > tr > td:not([readonly]) { background-color: var(--p-cell-bg, transparent) !important; }
+.td-datagrid:has(td[readonly]) > section > table > tbody > tr > td:not([readonly], [style*=background]) { background-color: var(--p-cell-bg, transparent) !important; }
 
 .tp-badge.bg-primary { background-color: color-mix(in srgb, var(--p-badge-c) calc(var(--p-badge-a) * var(--p-badge-k1, 1) + var(--p-badge-k, 0%)), transparent) !important; }
 

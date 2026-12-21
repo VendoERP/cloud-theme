@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- A list cell that the app colors, such as Moja Flaga in Zadania or Kategoria Błędu in Błędy DRP, keeps its color in a table and in the selected row. Before, the color showed only on the detail cards of the phone, and white text on a red cell was not readable. In dark mode the color is darker, so the light text on it is readable.
 - The names in the group bars of the calendar, e.g. one bar per user with Grupowanie, are black or white by the contrast with the bar color. Before, they were dark on every color.
 - The edge fades of a tab bar, the ribbon, the side menu, a form pane and the filters go away when there is nothing left to scroll, e.g. after tabs fit again or a menu group folds. Before, a fade could stay after scrolling.
 - With `column-header` = `no-background`, the header of an empty list keeps only its bottom line, like the header of a list with rows. Before, it became a box with a border and rounded corners.

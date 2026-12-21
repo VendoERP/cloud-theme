@@ -110,17 +110,22 @@ html:not(#cloud-theme-off) {
   .td-datagrid > section > table {
     > thead > tr > th { padding: calc((var(--p-head-h) - 22px) / 2) .24rem !important; }
     > tbody:not(.td-datagrid-rs) { box-shadow: none !important; }
-    > tbody:not(.td-datagrid-rs) > tr > td { padding-block: var(--p-cell-pad) !important; background-color: var(--p-cell-bg, transparent) !important;
+    > tbody:not(.td-datagrid-rs) > tr > td { padding-block: var(--p-cell-pad) !important;
+      &:not([style*=background]) { background-color: var(--p-cell-bg, transparent) !important; }   /* A cell color of the app is an inline style and stays */
       &.tf-editor { padding-block: 1px 2px !important; } }
   }
   @media (max-width: 767.98px) {                                                           /* the side padding of mini mode from 767 px */
     .td-datagrid:not(.v-mail-client__list) > section > table > tbody:not(.td-datagrid-rs) > tr > td { padding-inline: .24rem !important; } }
 }
 
+/* W11b Cell color of the app in dark mode - inline: a light background without a text color, e.g. #FFF7DD, under light text.
+   A tint of the surface over it keeps the hue. A cell with its own fixed text color stays as it is. */
+&[data-bs-theme=dark] .td-datagrid td[style*=background]:is(:not([style*=" color:"], [style*=";color:"], [style^="color:"]), [style*=" color: var("], [style^="color: var("]) {
+  background-image: linear-gradient(color-mix(in srgb, var(--p-surface) 72%, transparent) 0 0) !important; }
 .td-datagrid > section > table > tbody > tr { background-color: transparent !important; }   /* W11 Row background - fw: hover #ebf1fa. The cell paints it */
 /* W11a Editable list - fw: editable cells get a light blue background, which draws stripes through the whole list.
    The cell takes its background from the same state variables as in W11. :has() only on the list container */
-.td-datagrid:has(td[readonly]) > section > table > tbody > tr > td:not([readonly]) { background-color: var(--p-cell-bg, transparent) !important; }
+.td-datagrid:has(td[readonly]) > section > table > tbody > tr > td:not([readonly], [style*=background]) { background-color: var(--p-cell-bg, transparent) !important; }
 
 /* W41 Blue badge - bs: .bg-primary background. Setting `badges` gives a weaker background, --p-badge-k1 times the opacity,
    and a ring in roles.css. Without --p-badge-k1 the same as W10 */
