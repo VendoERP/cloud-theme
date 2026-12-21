@@ -279,10 +279,10 @@ body { font-family: var(--p-font); }                                       /* ve
 /* Top bar layout, vertically centered. Phone bottom bar: phone.css */
 .tn-ribbon > header > a, :is(.tw-window, .tw-modal) > .page > header > a {
   display: inline-flex; align-items: center; align-self: var(--p-btab-self, center); height: var(--p-btab-h, 30px); padding: 0 var(--p-btab-px, 14px); }
-/* Top bar tabs take shape and states from the optional parameters --p-btab-*, a pill by default.
+/* Top bar and phone bottom bar tabs take shape and states from the optional parameters --p-btab-*, a pill by default.
    Setting `window-tabs` = `underline` gives text with a 2 px line under the active tab.
-   Same specificity as the rule above, so it wins by order. The phone bottom bar is left out. */
-:is(.tn-ribbon > header, :is(.tw-window, .tw-modal) > .page > header) > a {                  /* + W3 */
+   Same specificity as the rule above, so it wins by order. */
+:is(.tn-ribbon > header, .tn-ribbon > footer, :is(.tw-window, .tw-modal) > .page > header) > a {                  /* + W3 */
   border-radius: var(--p-btab-r, var(--p-r));
   &:hover { --p-tab-bg: var(--p-btab-hover-bg, var(--p-hover)); box-shadow: var(--p-btab-hover-line, none); }
   &.tf-active { --p-tab-bg: var(--p-btab-on-bg, var(--p-active-bg)); --p-tab-fg: var(--p-btab-on-fg, var(--p-active-text));

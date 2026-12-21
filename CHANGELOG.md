@@ -13,6 +13,7 @@ All notable changes to this project are documented in this file. The format foll
 - A list on the phone has the column titles and the bold text of the desktop, e.g. `Temat` instead of `TEMAT`, and a wide list such as Zadania looks like on the desktop.
 - The taste theme shows the ribbon icons in their own colors, with `ribbon-icons` = `standard`.
 - The classic theme `themes/classic.json` is removed.
+- With `window-tabs` = `underline`, the ribbon tabs in the bottom bar on the phone have the 2 px line of the top bar instead of a pill.
 - With `focus-ring` = `ring`, the window bar buttons and the tab close buttons also show the focus ring, drawn inside them.
 - With `radius-scale` = `graded`, the list search has the corners of the fields instead of the corners of the buttons.
 
