@@ -241,11 +241,18 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {        
   .v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) > tr > td.text-center[rowspan]:nth-child(2) { padding-inline: .38rem !important; padding-bottom: .38rem !important; }
   .td-datagrid > header > .te-search { height: 35px !important; }
 }
-/* W26 Main window below 768 px with setting `panels` = `flat` - fw: 12 px pane padding. Below 600 px W23 drops it, a wider window got
+/* W26 Main and card window below 768 px with setting `panels` = `flat` - fw: 12 px pane padding. Below 600 px W23 drops it, a wider window got
    more margin than the desktop */
 @container style(--p-flat: 1) {
   @media (min-width: 600px) and (max-width: 767.98px) {
-    .tw-window:not(.v-card) > .page > section:has(> .tc-workspace) { padding: 0 !important; } }
+    .tw-window > .page > section:has(> .tc-workspace) { padding: 0 !important; } }
+  /* Card window: the tab text, the fields and the lists on the 16 px line of the main window, at every width below 768 px.
+     4 px + the 12 px tab padding or the framework 12 px form indent. No room kept for a scrollbar, which W23 leaves on the right. */
+  @media (max-width: 767.98px) {
+    .tw-window.v-card .tc-workspace > .tc-tabs {
+      > section { padding-inline: 4px !important; }
+      > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child, tr:first-child > .td-datagrid-details) { padding-inline: 16px !important; }
+      > header { margin-inline: 4px !important; max-width: calc(100% - 8px) !important; } } }
 }
 /* W28 Bold text below 767 px - bs: .fw-bold 700. The framework mini mode from 767 px sets 600, the same text keeps it on the phone */
 @media (max-width: 766.98px) {
