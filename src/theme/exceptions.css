@@ -41,7 +41,7 @@ html:not(#cloud-theme-off) {
 /* W5 Main window pane 4px / 8px - fw: pane padding. Document kinds above a list at full height - fw: .tf-h-100 minus 10px */
 @media (min-width: 768px) {
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {   /* Setting `workspace-spacing` sets --p-pane-pt / -pb to the framework 10px */
-    padding-top: var(--p-pane-pt, 4px) !important; padding-bottom: var(--p-pane-pb, 8px) !important;
+    padding-top: var(--p-pane-pt, 4px) !important; padding-bottom: calc(var(--p-pane-pb, 8px) - var(--p-pane-pb-cut, 0px)) !important;
     &:has(> .tc-tabs.tf-noborder) { padding-top: var(--p-pane-pt-kind, var(--p-pane-pt, 4px)) !important; }   /* Setting `tab-strips`: document kinds right under the window tabs */
     &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) {   /* Setting `panels`: a form or lists side by side */
       padding-top: var(--p-pane-pt-form, var(--p-pane-pt, 4px)) !important; }

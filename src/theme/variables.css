@@ -187,6 +187,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    Workspace and main window
    --p-ws-t: workspace margin, W1 - `workspace-spacing`
    --p-pane-pt / -pb: main window pane padding, W5 - `workspace-spacing`
+   --p-pane-pb-cut: part of --p-pane-pb left out, none by default, W5 - `panels`
    --p-wtabs-r / -glow / -bd: window panel - `workspace-spacing`, `text-colors`
    --p-wtab-h / -bw / -on-w / -line / -hover-line: main window tab bar and line, framework look by default, W40 - `window-tabs`
    --p-wtab-on-fg / -pl / -x-d / -x-c / -x-w / -x-ml / -x-pad: active tab text, tab padding, close button - `window-tabs`

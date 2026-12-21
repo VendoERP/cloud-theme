@@ -442,6 +442,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
        a label or a list search stands 14 px below the tab line like next to the filters. The field group and the list
        bring their own 12 px side and 8 px or 4 + 4 px top margin + W5. */
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {
+      /* The content ends 14 px above the line below the window, as far as a list search stands below the tab line: 4 px here + 10 px of
+         the window. The page numbers of a list bring no padding of their own and start in line with its search field. */
+      --p-pane-pb-cut: 6px; border-bottom-width: 0;
+      .td-datagrid.tf-fill > footer { padding-inline: 0; padding-bottom: 0; }
+      &:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::after { bottom: calc(-1 * max(0px, var(--p-pane-pb, 8px) - var(--p-pane-pb-cut))); }   /* the fade ends at the pane edge */
+      &:has(> .tl-grid > .row > * > .td-datagrid.tf-fill) { --p-pane-pb-cut: 10px; }   /* lists side by side keep 4 px below them, fw: height 100% - 8px */
       &:has(> .tl-stack, > .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid)) { padding-inline: 4px; }
       &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) { --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); }
       /* A list alone, e.g. Plany emisyjne: from the tab bar edge like a list alone in a panel. The framework pulls it 1 px onto the frame. */

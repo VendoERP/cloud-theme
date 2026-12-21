@@ -18970,6 +18970,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     }
 
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {
+
+      --p-pane-pb-cut: 6px; border-bottom-width: 0;
+      .td-datagrid.tf-fill > footer { padding-inline: 0; padding-bottom: 0; }
+      &:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup)::after { bottom: calc(-1 * max(0px, var(--p-pane-pb, 8px) - var(--p-pane-pb-cut))); }
+      &:has(> .tl-grid > .row > * > .td-datagrid.tf-fill) { --p-pane-pb-cut: 10px; }
       &:has(> .tl-stack, > .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid)) { padding-inline: 4px; }
       &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) { --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); }
 
@@ -19949,7 +19954,7 @@ html:not(#cloud-theme-off) {
 
 @media (min-width: 768px) {
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {
-    padding-top: var(--p-pane-pt, 4px) !important; padding-bottom: var(--p-pane-pb, 8px) !important;
+    padding-top: var(--p-pane-pt, 4px) !important; padding-bottom: calc(var(--p-pane-pb, 8px) - var(--p-pane-pb-cut, 0px)) !important;
     &:has(> .tc-tabs.tf-noborder) { padding-top: var(--p-pane-pt-kind, var(--p-pane-pt, 4px)) !important; }
     &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) {
       padding-top: var(--p-pane-pt-form, var(--p-pane-pt, 4px)) !important; }
