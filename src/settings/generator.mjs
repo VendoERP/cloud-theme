@@ -193,6 +193,7 @@ const VariantSettings = {
         // Without a bar there is no end to cap, so the header line stops before the scrollbar like the row lines.
         // The edge takes the header color, because a transparent top border shows the rows scrolled under the header
         'no-background': { light: { '--p-belt-bg': Surface, '--p-belt-r': '0px', '--p-belt-edge': Surface, '--p-belt-line': 'var(--p-border-strong)',
+            '--p-belt-alone-edge': Surface, '--p-belt-alone-r': '0px',
             '--p-belt-cap': 'none' } },
         zebra: { light: { '--p-row-zebra': 'var(--p-app-bg)', '--p-row-line': 'transparent', '--p-row-r': '0px' }, dark: { '--p-row-zebra': 'color-mix(in srgb, var(--p-surface), #fff 3%)' } },
         'lines-and-stripes': { light: { '--p-row-zebra': 'var(--p-app-bg)', '--p-row-r': '0px' }, dark: { '--p-row-zebra': 'color-mix(in srgb, var(--p-surface), #fff 3%)' } } },

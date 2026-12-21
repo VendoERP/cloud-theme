@@ -18975,7 +18975,9 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 
       &:has(> .td:only-child) { padding-inline: 4px; > .td:only-child { margin: 0; } }
 
-      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child > .td-datagrid { margin-left: -6px; }
+      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px;
+        > .td-datagrid { margin-left: 0; }
+        &:last-child { max-width: none; margin-right: -6px; > .td-datagrid { margin-right: 0; } } }
     }
   }
 
@@ -19359,7 +19361,7 @@ footer .tn-navmenu {
 
 .td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child > td[colspan]:only-child) {
   --p-list-bc: transparent; --p-list-bg: transparent; --p-list-pas: none;
-  --p-belt-edge: var(--p-border); --p-belt-r: max(var(--p-list-r), var(--p-r-bar)); overflow: hidden;
+  --p-belt-edge: var(--p-belt-alone-edge, var(--p-border)); --p-belt-r: var(--p-belt-alone-r, max(var(--p-list-r), var(--p-r-bar))); overflow: hidden;
   --p-row-line: transparent; --p-row-hover: transparent; --p-row-active: transparent; --p-row-r: 0px;
   --p-belt-end-r: var(--p-belt-r); --p-belt-end-edge: var(--p-belt-edge);
 }

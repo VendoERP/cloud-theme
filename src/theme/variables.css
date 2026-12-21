@@ -246,6 +246,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-belt-line: line under the header bar - `column-header`
    --p-belt-bt / -bb / -sh / -h / -gap: column header bar - `column-header-bar`
    --p-belt-cap: end of the header bar above the scrollbar, none hides it - `column-header-bar`, `list-style`
+   --p-belt-alone-edge / -r: edge and corners of the header bar of an empty list, the border and the list radius by default - `column-header`
    --p-sort-mt: sort arrow in the header bar, W43 - `column-header-bar`
    --p-row-zebra: stripe of even rows - `column-header`
    --p-row-active-hover: selected row under the cursor - `selection`

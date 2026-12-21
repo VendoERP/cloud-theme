@@ -446,9 +446,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) { --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); }
       /* A list alone, e.g. Plany emisyjne: from the tab bar edge like a list alone in a panel. The framework pulls it 1 px onto the frame. */
       &:has(> .td:only-child) { padding-inline: 4px; > .td:only-child { margin: 0; } }
-      /* A document list without filters, e.g. Akceptacja or Zdarzenia with the filters hidden, the same: -6 px against the 10 px pane
-         padding and the 12 px list margin of the framework */
-      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child > .td-datagrid { margin-left: -6px; }
+      /* A document list without filters, e.g. Akceptacja or Zdarzenia with the filters hidden, the same: the split panel moves 6 px
+         out of the 10 px pane padding and the list drops the 12 px framework margin. A negative list margin would be cut by the panel.
+         Alone in the split, without the preview card, it does the same on the right. */
+      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px;
+        > .td-datagrid { margin-left: 0; }
+        &:last-child { max-width: none; margin-right: -6px; > .td-datagrid { margin-right: 0; } } }
     }
   }
   /* Phone and narrow window below 768 px: one left line 16 px from the window edge for the tab text and the content.
@@ -880,7 +883,7 @@ footer .tn-navmenu {
    also have one cell over the whole row, but they are never the only tbody. */
 .td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child > td[colspan]:only-child) {
   --p-list-bc: transparent; --p-list-bg: transparent; --p-list-pas: none;   /* the border stays, transparent, so the header bar does not move */
-  --p-belt-edge: var(--p-border); --p-belt-r: max(var(--p-list-r), var(--p-r-bar)); overflow: hidden;   /* header bar alone: the list pane radius, at least the header bar radius */
+  --p-belt-edge: var(--p-belt-alone-edge, var(--p-border)); --p-belt-r: var(--p-belt-alone-r, max(var(--p-list-r), var(--p-r-bar))); overflow: hidden;   /* header bar alone: the list pane radius, at least the header bar radius. --p-belt-alone-*: setting `column-header` */
   --p-row-line: transparent; --p-row-hover: transparent; --p-row-active: transparent; --p-row-r: 0px;
   --p-belt-end-r: var(--p-belt-r); --p-belt-end-edge: var(--p-belt-edge);   /* the header bar closes itself, without a scrollbar there is no end cap */
 }   /* rows inherit the state from the list pane. A :has() rule above every <tr> costs about 700 ms on 1000 rows. */

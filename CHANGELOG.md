@@ -19,6 +19,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The names in the group bars of the calendar, e.g. one bar per user with Grupowanie, are black or white by the contrast with the bar color. Before, they were dark on every color.
 - The edge fades of a tab bar, the ribbon, the side menu, a form pane and the filters go away when there is nothing left to scroll, e.g. after tabs fit again or a menu group folds. Before, a fade could stay after scrolling.
+- With `column-header` = `no-background`, the header of an empty list keeps only its bottom line, like the header of a list with rows. Before, it became a box with a border and rounded corners.
+- With `panels` = `flat`, a document list without filters, such as Zdarzenia with the filters hidden, shows its search field and grouping bar whole and keeps the same small gap on both sides. Before, 6 px on the left were cut off and the gap on the right was 23 px.
 - A form in a tab of the main window, such as O aplikacji, fades out at the top and bottom edge while it scrolls, like a form in a card window. Before, it had no fades.
 - With `panels` = `flat`, the labels of the filters next to the calendar line up with the text of the window tabs, like next to a list. Before, they stood 10 px to the left.
 - With `filters` = `plain`, the filters fade out at the top and bottom edge while they scroll, like a list.
