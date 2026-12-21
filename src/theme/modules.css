@@ -126,6 +126,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   div[style*="--tv-background-color: #6610f2" i] { --p-cal-c: var(--bs-indigo); }
 }
 .tbs-scheduler-view { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: var(--p-thumb) transparent; } }
+/* The scrollbar hides, so a fade shows that the day goes on */
+.tbs-scheduler-view::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; height: 40px; margin-top: -40px; pointer-events: none; opacity: 0;
+  background: linear-gradient(transparent, var(--p-surface)); animation: p-out linear both; animation-timeline: scroll(nearest block);
+  animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
 .tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
 .tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
   background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }

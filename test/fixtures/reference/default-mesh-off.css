@@ -884,14 +884,14 @@ body { font-family: var(--p-font); }
     anchor-scope: --p-pole-k; timeline-scope: --p-pole-k;
     > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)) { anchor-name: --p-pole-k; scroll-timeline: --p-pole-k block;
       &::before, &::after { display: none; } }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before, &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after {
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before, &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after {
       content: ""; display: block; position: absolute; z-index: 3; inset: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
       pointer-events: none; opacity: 0; position-anchor: --p-pole-k; left: anchor(left); right: anchor(right);
       animation: linear both; animation-timeline: --p-pole-k; }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before { top: anchor(top); height: var(--p-fade-top);
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before { top: anchor(top); height: var(--p-fade-top);
       background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent);
       animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after { bottom: anchor(bottom); height: 48px;
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after { bottom: anchor(bottom); height: 48px;
       background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)));
       animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
   }
@@ -1162,7 +1162,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   box-sizing: border-box; width: var(--p-tor-w, fit-content); max-width: calc(100% - 2 * var(--p-tor-x, 10px));
   margin: var(--p-tor-top, 8px) var(--p-tor-x, 10px) var(--p-tor-mb, 4px); padding: var(--p-track-pad, 3px) var(--p-track-pad, 3px) 0;
   border-radius: var(--p-tor-r, var(--p-r-pop)); background: var(--p-track-bg); box-shadow: var(--p-tabs-ring, var(--p-track-ring));
-  > ul { --p-fade-bg: var(--p-track-bg); align-items: var(--p-tor-ai, flex-start); height: var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)));
+  > ul { --p-fade-bg: var(--p-track-fade, var(--p-track-bg)); align-items: var(--p-tor-ai, flex-start); height: var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)));
     max-width: 100%; margin: 0; padding: 0; background: transparent; }
   > ul > li { --p-pill-bg: transparent; --p-pill-fg: var(--p-tab-inactive); --p-pill-w: var(--p-pill-weight, 500);
     height: auto; margin: 0; padding: var(--p-tor-li-pad, 4px 12px); line-height: 20px; box-shadow: none;
@@ -1216,6 +1216,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
   --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size));
   border-radius: var(--p-gbox-r, calc(var(--p-t-k) * var(--p-r)));
+}
+
+@media (max-width: 767.98px) {
+  .tl-stack > * > .tl-stack > * > .tc-group-header { margin-top: 0;
+    --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
+    --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size)); }
+  .tl-stack > * > .tl-stack > * > .tl-stack > * > .tc-group-header {
+    --p-t-bg: var(--p-sub-bg, var(--p-surface-2)); --p-t-line: var(--p-sub-line, transparent); --p-t-k: var(--p-sub-belka, 1);
+    --p-t-gap: var(--p-sub-gap, 0px); --p-t-mark: var(--p-sub-mark, none);
+    --p-t-size: var(--p-sub-size, var(--p-grp-size)); --p-t-case: var(--p-sub-case, var(--p-grp-case)); --p-t-weight: var(--p-sub-weight, var(--p-grp-weight)); }
 }
 
 @container style(--p-gbox-belka: 1) {
@@ -1394,6 +1404,8 @@ footer .tn-navmenu {
 
   .tl-split-panel > .td-datagrid.tf-fill:has(> header .te-search:focus) { overflow: clip; overflow-clip-margin: 4px; }
   .td-datagrid > header, .td-datagrid > footer { flex: none; }
+
+  .tc-tabs > section > .td-datagrid.tf-fill { display: flex; flex-direction: column; overflow: hidden; }
   .tw-window:not(.v-card) .tc-tabs > section > .tl-split > .tl-split-panel > .td-datagrid.tf-fill { margin-block: 0; }
 
   :is(.td-datagrid, .v-mail-client__list).tf-fill > section {
@@ -1431,6 +1443,10 @@ footer .tn-navmenu {
   }
   .td-datagrid > section:not(:has(> table > thead)) { --p-list-pas: none;
     &::-webkit-scrollbar-track { margin-top: 0; } }
+
+  .td-datagrid.tf-fill > section:not(:has(> table > thead))::before { content: ""; position: sticky; top: 0; left: 0; z-index: 3; display: block; height: 0;
+    pointer-events: none; opacity: 0; border-image: linear-gradient(var(--p-fade-bg, var(--p-surface)), transparent) 0 fill / 0 / 0 0 var(--p-fade-top) 0;
+    animation: p-in linear both; animation-timeline: scroll(nearest block); animation-range: 0 min(var(--p-fade-len), 100%); }
   .v-mail-client__list > section { --p-dtab: 1; }
 }
 
@@ -1733,6 +1749,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   div[style*="--tv-background-color: #6610f2" i] { --p-cal-c: var(--bs-indigo); }
 }
 .tbs-scheduler-view { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: var(--p-thumb) transparent; } }
+
+.tbs-scheduler-view::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; height: 40px; margin-top: -40px; pointer-events: none; opacity: 0;
+  background: linear-gradient(transparent, var(--p-surface)); animation: p-out linear both; animation-timeline: scroll(nearest block);
+  animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
 .tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
 .tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
   background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
@@ -1898,6 +1918,16 @@ html:not(#cloud-theme-off) {
   }
 
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section tr:first-child > .td-datagrid-details) { --p-tor-x: 16px; }
+
+  .td-datagrid.tf-fill { container-type: scroll-state;
+    &::before, &::after { content: ""; position: sticky; left: 0; z-index: 3; display: block; pointer-events: none; opacity: 0;
+      animation: linear both; animation-timeline: scroll(nearest block); }
+    &::before { top: 0; height: 0; border-image: linear-gradient(var(--p-fade-bg, var(--p-surface)), transparent) 0 fill / 0 / 0 0 var(--p-fade-top) 0;
+      animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+    &::after { bottom: 0; height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
+      background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface))); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; } }
+  @container not scroll-state(scrollable: block) {
+    .td-datagrid.tf-fill::before, .td-datagrid.tf-fill::after { animation-name: none; } }
 
   .tl-split-panel:has(> .td-datagrid.tf-fill) { overflow-x: hidden; }
 

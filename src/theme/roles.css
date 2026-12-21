@@ -218,20 +218,21 @@ body { font-family: var(--p-font); }                                       /* ve
    which leaves unfaded stripes with the `form-background` setting.
    On desktop the panel draws the fade with its own pseudo-elements,
    placed by an anchor on the pane and driven by its named scroll timeline.
+   Only the open tab counts for the iframe condition: a visited tab such as Chat stays in the panel with .d-none.
    anchor-scope and timeline-scope keep panels apart. The overlay lies over the scrollbar, so the thumb end fades too. */
 @media (min-width: 768px) {
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
     anchor-scope: --p-pole-k; timeline-scope: --p-pole-k;
     > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)) { anchor-name: --p-pole-k; scroll-timeline: --p-pole-k block;
       &::before, &::after { display: none; } }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before, &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after {
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before, &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after {
       content: ""; display: block; position: absolute; z-index: 3; inset: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
       pointer-events: none; opacity: 0; position-anchor: --p-pole-k; left: anchor(left); right: anchor(right);
       animation: linear both; animation-timeline: --p-pole-k; }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::before { top: anchor(top); height: var(--p-fade-top);
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before { top: anchor(top); height: var(--p-fade-top);
       background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent);
       animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
-    &:has(> section):not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map))::after { bottom: anchor(bottom); height: 48px;
+    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after { bottom: anchor(bottom); height: 48px;
       background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)));
       animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
   }
@@ -535,7 +536,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   box-sizing: border-box; width: var(--p-tor-w, fit-content); max-width: calc(100% - 2 * var(--p-tor-x, 10px));
   margin: var(--p-tor-top, 8px) var(--p-tor-x, 10px) var(--p-tor-mb, 4px); padding: var(--p-track-pad, 3px) var(--p-track-pad, 3px) 0;
   border-radius: var(--p-tor-r, var(--p-r-pop)); background: var(--p-track-bg); box-shadow: var(--p-tabs-ring, var(--p-track-ring));   /* no ring with `form-tabs` = `underline` or `tab-strips` */
-  > ul { --p-fade-bg: var(--p-track-bg); align-items: var(--p-tor-ai, flex-start); height: var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)));
+  > ul { --p-fade-bg: var(--p-track-fade, var(--p-track-bg)); align-items: var(--p-tor-ai, flex-start); height: var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)));
     max-width: 100%; margin: 0; padding: 0; background: transparent; }
   > ul > li { --p-pill-bg: transparent; --p-pill-fg: var(--p-tab-inactive); --p-pill-w: var(--p-pill-weight, 500);   /* pill, + W6 */
     height: auto; margin: 0; padding: var(--p-tor-li-pad, 4px 12px); line-height: 20px; box-shadow: none;
@@ -594,6 +595,17 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
   --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size));
   border-radius: var(--p-gbox-r, calc(var(--p-t-k) * var(--p-r)));
+}
+/* On the phone the framework turns a group box into a stack in the stack of the form, with the title of level 1.
+   The depth of the stack tells the levels apart, so a group box and a subgroup keep their desktop look. */
+@media (max-width: 767.98px) {
+  .tl-stack > * > .tl-stack > * > .tc-group-header { margin-top: 0;                         /* fw: -13 px for a first title, onto the line above */
+    --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
+    --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size)); }
+  .tl-stack > * > .tl-stack > * > .tl-stack > * > .tc-group-header {
+    --p-t-bg: var(--p-sub-bg, var(--p-surface-2)); --p-t-line: var(--p-sub-line, transparent); --p-t-k: var(--p-sub-belka, 1);
+    --p-t-gap: var(--p-sub-gap, 0px); --p-t-mark: var(--p-sub-mark, none);
+    --p-t-size: var(--p-sub-size, var(--p-grp-size)); --p-t-case: var(--p-sub-case, var(--p-grp-case)); --p-t-weight: var(--p-sub-weight, var(--p-grp-weight)); }
 }
 /* Title line height with setting `group-bars`. By default it is inherited from Bootstrap as 1.5 × font size,
    so the style query applies this rule only with --p-gbox-belka: 1. The bar margin is in W44. */
@@ -795,6 +807,9 @@ footer .tn-navmenu {
      While it has focus the list clips 4 px further out, the :has() sits on the list only, never on a row. */
   .tl-split-panel > .td-datagrid.tf-fill:has(> header .te-search:focus) { overflow: clip; overflow-clip-margin: 4px; }
   .td-datagrid > header, .td-datagrid > footer { flex: none; }
+  /* A list right in a tab pane, e.g. in a panel of Panel programisty: its rows scroll under the search field as in a split panel.
+     The framework scrolls the whole list, which has neither a fixed header nor the fades of the list pane. */
+  .tc-tabs > section > .td-datagrid.tf-fill { display: flex; flex-direction: column; overflow: hidden; }
   .tw-window:not(.v-card) .tc-tabs > section > .tl-split > .tl-split-panel > .td-datagrid.tf-fill { margin-block: 0; }
 
   /* List pane: one object, overflow clips the content to the rounded edge.
@@ -842,6 +857,10 @@ footer .tn-navmenu {
   }
   .td-datagrid > section:not(:has(> table > thead)) { --p-list-pas: none;   /* mail: no scrollbar strip */
     &::-webkit-scrollbar-track { margin-top: 0; } }
+  /* A list without a header bar has its top fade here, the others under the header bar */
+  .td-datagrid.tf-fill > section:not(:has(> table > thead))::before { content: ""; position: sticky; top: 0; left: 0; z-index: 3; display: block; height: 0;
+    pointer-events: none; opacity: 0; border-image: linear-gradient(var(--p-fade-bg, var(--p-surface)), transparent) 0 fill / 0 / 0 0 var(--p-fade-top) 0;
+    animation: p-in linear both; animation-timeline: scroll(nearest block); animation-range: 0 min(var(--p-fade-len), 100%); }
   .v-mail-client__list > section { --p-dtab: 1; }
 }
 /* Header text, also of a phone list. fw: `thead tr *` .02em letter spacing */

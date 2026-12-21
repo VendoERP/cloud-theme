@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Changed
 
 - A list on the phone has the column titles and the bold text of the desktop, e.g. `Temat` instead of `TEMAT`, and a wide list such as Zadania looks like on the desktop.
+- The taste theme uses the Cosmo palette, `palette` = `cosmo`, instead of Fluent.
 - The taste theme shows the ribbon icons in their own colors, with `ribbon-icons` = `standard`.
 - The classic theme `themes/classic.json` is removed.
 - With `window-tabs` = `underline`, the ribbon tabs in the bottom bar on the phone have the 2 px line of the top bar instead of a pill.
@@ -31,6 +32,10 @@ All notable changes to this project are documented in this file. The format foll
 - With `panels` = `flat`, every tab bar stands 10 px below the line above it and the content starts 14 px below the tab line, in the main window and in a card window. A form or lists side by side in the main window, such as O aplikacji or Klient poczty, line up with the tab text. A list alone or a document list without filters, such as Plany emisyjne or Akceptacja, starts at the tab bar edge like a list in a panel. A group title first in a pane or in the filters drops the gap above it. Before, a card had the tabs 4 px and a form 4 px lower, a main window form stood 6 px to the right, and a list stood up to 18 px off the tab bar edge.
 - With `panels` = `flat`, the main window and panel tabs keep their size and gaps when the window gets narrower than 768 px. Before, they moved closer together.
 - With `panels` = `flat`, a main window from 600 px to 767 px wide has no margin around it, like a narrower one. Before, it had 12 px more on every side.
+- Every pane with a hidden scrollbar fades out at the edge where content goes on. New are the underlined tab bars of cards and panels, a list in a panel such as Zadania in Panel programisty, the bottom of the calendar, and Klient poczty at the top and on the phone.
+- A list in a panel, from 768 px, scrolls its rows under the search field and the column titles. Before, the search field and the titles scrolled away with the rows.
+- A form pane of a card window keeps its fades at the edges after a visit to the Chat, Mapa or Oś czasu tab. Before, every tab of the card lost them, and with a hidden scrollbar nothing showed that the form goes on.
+- Below 768 px, the title of a group box inside a form section, such as 05. Podstawowe under Parametry, looks like on the desktop. Before, it had the size and the line of the section title with `section-titles` = `heading`.
 - With `panels` = `flat`, a card window narrower than 768 px has its tab text, fields, lists and the × on one line 16 px from the edge. Before, the content stood from 0 px to 38 px from the edge, and room for a scrollbar stayed empty on the right.
 - Below 768 px, the search field above detail cards in a card window, such as Użytkownicy, is whole. Before, the list stood 36 px too high and the tab bar cut the search field.
 - Below 768 px, a list such as Zdarzenia has no horizontal scrollbar at its end.

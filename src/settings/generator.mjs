@@ -171,11 +171,11 @@ const VariantSettings = {
         white: { light: { '--p-side-bg': Surface } }, gray: { light: { '--p-side-bg': 'var(--p-surface-2)' } } },
     ribbon: { flat: {}, compact: { light: { '--p-rb-k': '1' } } },
     'form-tabs': { pills: {},
-        underline: { light: { '--p-track-bg': 'transparent', '--p-track-pad': '0px', '--p-pill-on-bg': 'transparent', '--p-pill-shadow': 'inset 0 -2px 0 var(--bs-primary)',
+        underline: { light: { '--p-track-bg': 'transparent', '--p-track-fade': 'var(--p-form-fade)', '--p-track-pad': '0px', '--p-pill-on-bg': 'transparent', '--p-pill-shadow': 'inset 0 -2px 0 var(--bs-primary)',
             '--p-pill-on-fg': 'var(--p-active-text)', '--p-pill-r': '0px',
             '--p-kind-off-fg': 'var(--p-tab-inactive)', '--p-kind-on-bg': 'transparent', '--p-kind-on-fg': 'var(--p-active-text)',
             '--p-tabs-ring': 'none' } },
-        'gray-pills': { light: { '--p-track-bg': 'transparent', '--p-pill-on-bg': 'color-mix(in srgb, var(--p-text) 8%, transparent)' } } },
+        'gray-pills': { light: { '--p-track-bg': 'transparent', '--p-track-fade': 'var(--p-form-fade)', '--p-pill-on-bg': 'color-mix(in srgb, var(--p-text) 8%, transparent)' } } },
     'row-height': { 37: pixels('--p-row-h')(37), 34: {}, 36: pixels('--p-row-h')(36), 32: pixels('--p-row-h')(32), 40: pixels('--p-row-h')(40) },
     // Field without a neighbour: flags read by @container style() in roles.css, so "standard" leaves the framework grid as it is.
     // --p-solo hides the empty column of a hidden field, --p-solo-grow spreads its space over the other columns of the row.
@@ -288,7 +288,7 @@ const SwitchSettings = {
     'top-bar': { light: { '--p-bar-h': '40px', '--p-bar-fg': 'var(--p-text-2)',
         '--p-wt-flex': '1 1 auto', '--p-wt-m': '0', '--p-wt-pad': '0', '--p-wt-maxw': 'none', '--p-wt-bw': '0px', '--p-wt-r': '0px',
         '--p-wt-bg': 'transparent', '--p-wt-lh': 'var(--bs-body-line-height)' } },
-    'tab-strips': { light: { '--p-track-bg': 'transparent', '--p-track-pad': '0px', '--p-tabs-ring': 'none', '--p-pill-r': '0px',
+    'tab-strips': { light: { '--p-track-bg': 'transparent', '--p-track-fade': 'var(--p-form-fade)', '--p-track-pad': '0px', '--p-tabs-ring': 'none', '--p-pill-r': '0px',
         '--p-pill-on-bg': 'transparent', '--p-pill-shadow': 'inset 0 -2px 0 var(--bs-primary)', '--p-pill-on-fg': 'var(--p-text)', '--p-pill-on-weight': '500',
         '--p-pill-hover-bg': 'transparent', '--p-pill-hover-line': 'inset 0 -2px 0 var(--p-border-strong)',
         '--p-kind-off-fg': 'var(--p-tab-inactive)', '--p-kind-on-bg': 'transparent', '--p-kind-on-fg': 'var(--p-text)',

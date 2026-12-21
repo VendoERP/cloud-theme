@@ -54,6 +54,17 @@ html:not(#cloud-theme-off) {
      Measured at 694px: track, search field and detail card span 44..650 */
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section tr:first-child > .td-datagrid-details) { --p-tor-x: 16px; }
 
+  /* A list that scrolls itself instead of its pane, e.g. Klient poczty: fades at its edges. The scroll-state query keeps them off
+     a list whose pane scrolls, which has its own. */
+  .td-datagrid.tf-fill { container-type: scroll-state;
+    &::before, &::after { content: ""; position: sticky; left: 0; z-index: 3; display: block; pointer-events: none; opacity: 0;
+      animation: linear both; animation-timeline: scroll(nearest block); }
+    &::before { top: 0; height: 0; border-image: linear-gradient(var(--p-fade-bg, var(--p-surface)), transparent) 0 fill / 0 / 0 0 var(--p-fade-top) 0;
+      animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+    &::after { bottom: 0; height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
+      background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface))); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; } }
+  @container not scroll-state(scrollable: block) {
+    .td-datagrid.tf-fill::before, .td-datagrid.tf-fill::after { animation-name: none; } }
   /* fw: the phone list stands 4 px out of its panel, which scrolls both ways and got a horizontal scrollbar at the list end */
   .tl-split-panel:has(> .td-datagrid.tf-fill) { overflow-x: hidden; }
   /* A list pane of the main window scrolls as a whole, the list grows with its rows. It fades like the detail card pane */
