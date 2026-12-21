@@ -504,6 +504,29 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     .tw-window.v-card > .page > header { padding-right: 4px; }
     .tw-window.v-card > .page > section .tc-workspace > .tc-tabs > section { scrollbar-gutter: auto; }
   }
+  /* The scrollbar of a pane lies in its right margin. The content takes its width from the tab panel instead of the pane, so the margins
+     stay even and nothing moves when the pane starts to scroll. The number is the side padding of the pane on both sides. */
+  :is(.tw-window.v-card, .tw-window:not(.v-card) > .page > section) :is(.tc-workspace, .tc-workspace-it) > .tc-tabs,
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { container-type: inline-size; }
+  @media (min-width: 768px) {
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup) > :is(.tl-stack, .tl-grid) { width: calc(100cqi - 10px); }   /* + the 1 px pane border */
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 8px); }
+    .tw-window.v-card :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 20px); }
+  }
+  @media (max-width: 767.98px) {
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:not(:has(> .v-scheduler-container)) > :is(.tl-stack, .tl-grid) { width: calc(100cqi - 32px); }
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section .tc-workspace > .tc-tabs > section > .tl-stack { width: calc(100cqi - 34px); }
+    .tw-window.v-card .tc-workspace > .tc-tabs > section > .tl-stack { width: calc(100cqi - 8px); }
+    .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child) > :is(.v-list, .tl-stack) { width: calc(100cqi - 32px); }
+  }
+  /* The filters scroll in a split panel: 10 px of its 12 px margin are the bar, only where it takes room */
+  @supports selector(::-webkit-scrollbar) {
+    @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+      .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter) { overflow: hidden auto; scrollbar-width: auto; scrollbar-color: auto; scrollbar-gutter: stable; --p-thumb-c: transparent;
+        &:hover { --p-thumb-c: var(--p-thumb); }
+        > .tl-stack { margin-right: -10px; } }
+    }
+  }
   /* A group title first in a pane or in the filters has nothing above it to keep apart from, so it drops the group gap */
   :is(.tl-split-panel, .tc-tabs > section) > .tl-stack > :first-child > .tc-group-header:first-child { --p-t-gap: 0px; }
   /* Desktop only: the card window on a phone is full screen with its own margins */
@@ -868,10 +891,10 @@ footer .tn-navmenu {
   > span, > div, > div > span { letter-spacing: inherit; } }
 /* --p-dtab: 1 gives a table of rows the desktop look at every width, a wide list on the phone too. The framework rebuilds
    a list for the phone about 0.3 s after the width crosses 768 px, so the look follows the rows, not the width.
-   A phone list has a <tbody> per record, detail cards or a main column of 100 %. The mail list has its own phone records. */
-.td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details,
-  > table > colgroup > col[style*="width: 100%"])) {
-  --p-dtab: 1; }
+   A phone list has a <tbody> per record or detail cards, and while it loads a main column of 100 % with an arrow in the header. The mail list has its own phone records. */
+.td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details)) {
+  --p-dtab: 1;
+  &:has(> table > colgroup > col[style*="width: 100%"]):has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
 @container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;

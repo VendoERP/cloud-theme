@@ -36,6 +36,7 @@ All notable changes to this project are documented in this file. The format foll
 - A list in a panel, from 768 px, scrolls its rows under the search field and the column titles. Before, the search field and the titles scrolled away with the rows.
 - A form pane of a card window keeps its fades at the edges after a visit to the Chat, Mapa or Oś czasu tab. Before, every tab of the card lost them, and with a hidden scrollbar nothing showed that the form goes on.
 - Below 768 px, the title of a group box inside a form section, such as 05. Podstawowe under Parametry, looks like on the desktop. Before, it had the size and the line of the section title with `section-titles` = `heading`.
+- With `panels` = `flat`, the scrollbar of a form, a phone list or the filters lies in the right margin, so both side margins are even and the fields keep their width when a form starts to scroll. Before, it took 10 px more on the right.
 - With `panels` = `flat`, a card window narrower than 768 px has its tab text, fields, lists and the × on one line 16 px from the edge. Before, the content stood from 0 px to 38 px from the edge, and room for a scrollbar stayed empty on the right.
 - Below 768 px, the search field above detail cards in a card window, such as Użytkownicy, is whole. Before, the list stood 36 px too high and the tab bar cut the search field.
 - Below 768 px, a list such as Zdarzenia has no horizontal scrollbar at its end.
