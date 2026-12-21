@@ -183,7 +183,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-bar-h / --p-bar-fg: top bar height and button color - `top-bar`
    --p-btab-r / -h / -self / -hover-bg / -hover-line / -on-bg / -on-fg / -on-w / -line / -px: top bar tabs and page title,
      without -h / -self / -px also the tabs of the phone bottom bar, pills by default - `window-tabs`
-   --p-btab-bar-py / -mb: phone bottom bar padding above and below the tabs and their bottom margin - `window-tabs`
+   --p-btab-bar-py: phone bottom bar padding above and below the tabs - `window-tabs`
 
    Workspace and main window
    --p-ws-t: workspace margin, W1 - `workspace-spacing`

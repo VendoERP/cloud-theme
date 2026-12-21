@@ -217,7 +217,7 @@ const VariantSettings = {
             '--p-belt-cap': 'none', '--p-pick-h': '100%' } } },
     // Window tabs and the top bar tabs: text over the whole bar height, the active one with a 2 px primary line
     'window-tabs': { pills: {},
-        underline: { light: { '--p-btab-r': '0px', '--p-btab-h': 'auto', '--p-btab-self': 'stretch', '--p-btab-bar-py': '0px', '--p-btab-bar-mb': '0px', '--p-btab-hover-bg': 'transparent',
+        underline: { light: { '--p-btab-r': '0px', '--p-btab-h': 'auto', '--p-btab-self': 'stretch', '--p-btab-bar-py': '0px', '--p-btab-hover-bg': 'transparent',
             '--p-btab-hover-line': 'inset 0 -2px 0 var(--p-border-strong)', '--p-btab-on-bg': 'transparent', '--p-btab-on-fg': 'var(--p-text)',
             '--p-btab-on-w': '500', '--p-btab-line': 'inset 0 -2px 0 var(--bs-primary)',
             '--p-wtab-h': '36px', '--p-wtab-bw': '0px', '--p-wtab-on-w': '500', '--p-wtab-line': 'inset 0 -2px 0 var(--bs-primary)',

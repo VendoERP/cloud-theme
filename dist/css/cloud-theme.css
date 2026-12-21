@@ -19758,15 +19758,17 @@ html:not(#cloud-theme-off) {
     > .page > section { margin-top: 46px; }
   }
 
+  .page:has(> footer) > nav > .tn-ribbon { border-bottom: 0; }
+
   .tn-ribbon > footer {
-    align-items: center; gap: 2px; padding: var(--p-btab-bar-py, 4px) 16px; border-top: 1px solid var(--p-line); background: var(--p-surface);
+    align-items: center; gap: 2px; padding: var(--p-btab-bar-py, 4px) 16px; border-top: 1px solid var(--p-line); border-bottom: 0; background: var(--p-surface);
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
     mask-image: linear-gradient(to left, transparent, #000 48px); mask-size: calc(100% + 48px) 100%; mask-repeat: no-repeat;
     mask-position: calc(100% + var(--p-mr)) 0; animation: p-mr linear both; animation-timeline: scroll(self inline);
     animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%;
     > a { display: block; flex: 0 0 auto; padding: 0 10px; max-width: calc(18ch + 20px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
       height: calc(40px - 2 * var(--p-btab-bar-py, 4px)); line-height: calc(40px - 2 * var(--p-btab-bar-py, 4px));
-      margin-bottom: var(--p-btab-bar-mb, calc(-1 * var(--bs-nav-tabs-border-width))); }
+      margin-bottom: 0; }
     > :is(a, button, div):first-child { position: sticky; left: 0; z-index: 2; flex: none; background: var(--p-surface); box-shadow: -16px 0 0 var(--p-surface);
       &::before { content: ""; position: absolute; inset: calc(-1 * var(--p-btab-bar-py, 4px)) 0; z-index: -1; background: var(--p-surface); }
       &::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 52px; pointer-events: none; opacity: 0;
