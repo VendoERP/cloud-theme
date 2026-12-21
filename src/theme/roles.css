@@ -822,7 +822,18 @@ footer .tn-navmenu {
   }
   .td-datagrid > section:not(:has(> table > thead)) { --p-list-pas: none;   /* mail: no scrollbar strip */
     &::-webkit-scrollbar-track { margin-top: 0; } }
-
+  .v-mail-client__list > section { --p-dtab: 1; }
+}
+/* Header text, also of a phone list. fw: `thead tr *` .02em letter spacing */
+.td-datagrid > section > table > thead > tr > th { letter-spacing: 0;                     /* + W11 */
+  > span, > div, > div > span { letter-spacing: inherit; } }
+/* --p-dtab: 1 gives a table of rows the desktop look at every width, a wide list on the phone too. The framework rebuilds
+   a list for the phone about 0.3 s after the width crosses 768 px, so the look follows the rows, not the width.
+   A phone list has a <tbody> per record, detail cards or a main column of 100 %. The mail list has its own phone records. */
+.td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details,
+  > table > colgroup > col[style*="width: 100%"])) {
+  --p-dtab: 1; }
+@container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;
     > tbody { box-shadow: none; }
@@ -869,6 +880,8 @@ footer .tn-navmenu {
       max-height: var(--p-ava-h, 24px); vertical-align: var(--p-ava-va, top); }             /* --p-ava-*: setting `row-avatars`. middle grows an inline line to 23 px */
     > tbody > tr > td:not(.text-center) > img.rounded-circle { margin-inline-end: 6px; }   /* space before the name */
     > tbody.td-datagrid-rs:first-of-type { --p-line: transparent; }                         /* no line above the first record */
+    > tbody, > tbody > tr { border-width: 0; }                                             /* fw: phone record frame up to 768 px */
+    > tbody > tr > .td-datagrid-expand { border-right-width: 0; }
   }
   /* Multi-row record in mail: one row bar over the whole record. tbody.td-datagrid-rs separates the records. */
   /* States written out without &, rows are many and & skips the ancestor filter */

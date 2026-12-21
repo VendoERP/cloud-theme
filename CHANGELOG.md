@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- A list on the phone has the column titles and the bold text of the desktop, e.g. `Temat` instead of `TEMAT`, and a wide list such as Zadania looks like on the desktop.
 - The taste theme shows the ribbon icons in their own colors, with `ribbon-icons` = `standard`.
 - The classic theme `themes/classic.json` is removed.
 - With `focus-ring` = `ring`, the window bar buttons and the tab close buttons also show the focus ring, drawn inside them.
@@ -29,6 +30,7 @@ All notable changes to this project are documented in this file. The format foll
 - With `panels` = `flat`, below 768 px the tab text and the content of the main window start on one line 16 px from the window edge, a panel tab bar stands 10 px and the first label or list search 14 px below the line above it, and the calendar keeps the full width. The list grouping bar stands on the same line, also in an empty or loading list, and a panel shows no frame below its tabs. Before, the panel tabs touched the main window tab line, the content started anywhere from 8 px to 28 px, and the grouping bar lost its left edge.
 - With `panels` = `flat`, panels that the framework folds into one tab bar in a window from 767 px to 1360 px wide look like one panel without a frame, corners, shadow or a gap at the bottom.
 - With `font` = `segoe`, the second line of a ribbon button label shows its descenders, such as in Tryb podglądu pozycji. Before, letters such as j and y lost their bottom.
+- A list keeps one look while the window crosses 768 px, until the framework rebuilds it for the new width about 0.3 s later. Before, the desktop table showed the phone header and tiles for a moment, and the phone list showed framed cells and gray bars.
 - A window from 767 px to 768 px wide, e.g. one step while resizing at 125 % scaling, shows the phone layout or the desktop layout alone. Before, the phone layout got the tab spacing, cell padding, lighter bold text and window frame of the desktop mini mode, and at 768 px the list records got a frame.
 - Below 768 px, a list with one record per row, such as Zdarzenia, shows its records and groups as rows with a line between them, and the details of a record open under its row. The header looks the same while the list loads. Before, the records were tiles with gray bars between them, and the details of one record turned the whole list into cards with empty group rows and records without their text.
 - Below 768 px, the group titles of a list of detail cards, such as Prace with grouping, stand above the cards. Before, they were empty lines.
