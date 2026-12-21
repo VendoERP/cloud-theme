@@ -468,9 +468,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         .td-datagrid.tf-fill { margin-top: 0;
           > header > .te-search { margin-inline: 4px; max-width: calc(100% - 8px); }     /* W10 sets the width */
           > header > .td-datagrid-gbp { margin-inline: 4px; } }
-        &:has(tr:first-child > .td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list {
+        /* W22a sets no margin on an empty or loading list, so its rows and search field lose the 4 px too */
+        &:has(tr:first-child > .td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list,
+        .td-datagrid.tf-fill:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
           > section { padding-inline: 0; }
-          > header > :is(.te-search, .td-datagrid-gbp) { margin-inline: 0; } }
+          > header > :is(.te-search, .td-datagrid-gbp) { margin-inline: 0; max-width: none; } }
         :is(.tl-formgroup, .tl-stack > * > .tp-button) { margin-inline: 0; } }   /* the framework 12 px form indent */
       > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; --p-fade-pad: 6px; }
       /* Panels: the tabs like the main window tabs, their lists and fields on the 16 px line. The workspace sits 1 px out. */

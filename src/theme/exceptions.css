@@ -166,7 +166,7 @@ html:not(#cloud-theme-off) {
     > tr > td { padding: 0 !important; background-color: transparent !important; } }
   /* W22c Plain list, e.g. Zdarzenia - fw: tile shadow, a frame around every header cell of a list with groups.
      With one record open the detail card mode sets padding 0 and no border on every cell and a line under the checkbox */
-  .td-datagrid:not(.v-mail-client__list) > section > table:has(> tbody:is(.td-datagrid-rs, [data-handle])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
+  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
     > tbody:not(.td-datagrid-rs) { box-shadow: none !important; }
     > thead > tr > th { border: 0 !important; }
     > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; } }   /* a row of --p-row-h */
@@ -198,6 +198,32 @@ html:not(#cloud-theme-off) {
     > section:has(tr:first-child > .td-datagrid-details) { padding-inline: 16px !important; }
     > header { margin-left: var(--p-form-x) !important; margin-right: calc(var(--p-form-x) + 10px) !important;
       max-width: calc(100% - 2 * var(--p-form-x) - 10px) !important; } }
+}
+
+/* W24 767 to 767.98 px - fw: mini mode starts at 767 px and the phone layout ends at 768 px. In this one device pixel at 125 %
+   scaling the phone layout got the tabs, cell padding, 600 bold, field height and window frame of mini mode */
+@media (min-width: 767px) and (max-width: 767.98px) {
+  &[data-ui-mode=mini] { --t-font-weight-bold: bold !important; --tv-default-margin: 6px 12px !important;
+    --tv-default-section-padding: 12px !important; --tv-default-full-margin: 12px !important;
+    :is(button, .btn) { --bs-btn-padding-x: .75rem !important; --bs-btn-padding-y: .375rem !important; }   /* fw: 0 px vertical padding */
+    .btn-sm { --bs-btn-padding-x: .5rem !important; --bs-btn-padding-y: .25rem !important; }
+    .btn-lg { --bs-btn-padding-x: 1rem !important; --bs-btn-padding-y: .5rem !important; } }
+  &[data-ui-mode=mini] .tc-workspace { margin: 0 !important; height: 100% !important;
+    > .tc-tabs > header { border-top-width: 0 !important; border-inline-width: 0 !important; }
+    > .tc-tabs > section { border-inline-width: 0 !important; } }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li { margin-inline: 6px !important; padding-inline: 6px 8px !important;
+    & + li { margin-left: -1px !important; } }
+  .td-datagrid:not(.v-mail-client__list) > section > table > thead > tr > th,
+  .td-datagrid:not(.v-mail-client__list) > section > table > tbody > tr[data-handle] > td,
+  .v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) > tr > td:not(.text-center:first-child, .text-center[rowspan]:nth-child(2)) { padding: .38rem !important; }
+  .v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) > tr > td.text-center[rowspan]:nth-child(2) { padding-inline: .38rem !important; padding-bottom: .38rem !important; }
+  .td-datagrid > header > .te-search { height: 35px !important; }
+}
+/* W25 768 px - fw: the phone list frames records up to 768 px, the desktop layout starts at 768 px */
+@media (min-width: 768px) and (max-width: 768px) {
+  .td-datagrid > section > table > tbody, .td-datagrid > section > table > tbody > tr { border-width: 0 !important; }
+  .td-datagrid > section > table > tbody > tr > .td-datagrid-expand { border-right-width: 0 !important; }
+  .td-datagrid > header ul.td-datagrid-gbp { margin-bottom: 2px !important; }                 /* the theme value, see roles.css */
 }
 
 /* W30-W39 Modules */

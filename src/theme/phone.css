@@ -124,9 +124,10 @@ html:not(#cloud-theme-off) {
 
   /* Plain list, e.g. Zdarzenia: a line per record and per group, records apart by the 1 px separator like on the desktop.
      fw: one record with open details turns the whole table into detail cards, so the lines are flex rows in both states
-     and the details open under the line, in line with the text. A record or a group is a <tbody> of its own,
-     a wide list such as Zadania keeps its table of rows. The mail list has its own records of three rows. */
-  .td-datagrid:not(.v-mail-client__list) > section > table:has(> tbody:is(.td-datagrid-rs, [data-handle])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {   /* + W22c */
+     and the details open under the line, in line with the text. A record or a group is a <tbody> of its own
+     and the main column has 100 %, also while the list loads. A wide list such as Zadania keeps its table of rows (140 %).
+     The mail list has its own records of three rows. */
+  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {   /* + W22c */
     --p-plain-text-x: calc(24px + 34px + .38rem);                                          /* expand column + checkbox column + cell padding */
     display: block; width: 100%;
     > colgroup { display: none; }
