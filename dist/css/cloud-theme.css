@@ -19769,6 +19769,18 @@ html:not(#cloud-theme-off) {
 
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section tr:first-child > .td-datagrid-details) { --p-tor-x: 16px; }
 
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-grid .td-datagrid.tf-fill) { container-type: scroll-state;
+    &::before, &::after { content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch;
+      pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
+    &::before { top: calc(-1 * var(--p-fade-pad, 0px)); height: var(--p-fade-top); margin-bottom: calc(-1 * var(--p-fade-top));
+      background: linear-gradient(var(--p-fade-bg, var(--p-surface)), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
+    &::after { bottom: calc(-1 * var(--p-fade-pad, 0px)); height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
+      background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface))); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+  }
+  @container not scroll-state(scrollable: block) {
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-grid .td-datagrid.tf-fill)::before,
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-grid .td-datagrid.tf-fill)::after { animation-name: none; } }
+
 }
 }
 
@@ -19836,6 +19848,8 @@ html:not(#cloud-theme-off) {
       &.tf-active { --p-card-ring: 0 0 0 2px var(--bs-primary); --p-card-shadow: var(--p-shadow-lift); border-color: transparent;
         background: linear-gradient(rgba(var(--bs-primary-rgb), .05), rgba(var(--bs-primary-rgb), .05)), var(--p-card-bg); }
       > tr { --p-cell-bg: transparent; }
+      @media (hover: hover) {
+        &:not(.tf-active):hover { background: linear-gradient(var(--p-row-hover), var(--p-row-hover)), var(--p-card-bg); } }
     }
     > tbody.td-datagrid-rs:has(+ tbody > tr:first-child > td.td-datagrid-details) { display: none; }
     > tbody > tr:has(> td.td-datagrid-details) > td:not(.td-datagrid-details) {
@@ -19878,7 +19892,8 @@ html:not(#cloud-theme-off) {
   }
 
   .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
-    --p-plain-text-x: calc(24px + 34px + .38rem);
+    --p-plain-text-x: calc(34px + .38rem);
+    &:has(> thead > tr > th.td-datagrid-expand) { --p-plain-text-x: calc(24px + 34px + .38rem); }
     display: block; width: 100%;
     > colgroup { display: none; }
     > thead, > tbody { display: block; }
@@ -20059,6 +20074,7 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {
   > tbody.tf-active:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-active-bg) !important; }
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
 .td-datagrid-details > table > tbody > tr {
+  background-color: transparent !important;
   > td { padding: 8px 0 !important;
     &:not([style*=background]) { background-color: transparent !important; } }
   > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }

@@ -197,7 +197,8 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {        
   > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-surface) !important; }   /* fw: phone only */
   > tbody.tf-active:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-active-bg) !important; }
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
-.td-datagrid-details > table > tbody > tr {                                                 /* W22 Details grid - fw: backgrounds, label size */
+.td-datagrid-details > table > tbody > tr {                                                 /* W22 Details grid - fw: backgrounds, label size, vendo: row hover */
+  background-color: transparent !important;
   > td { padding: 8px 0 !important;
     &:not([style*=background]) { background-color: transparent !important; } }
   > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
