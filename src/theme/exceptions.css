@@ -154,13 +154,22 @@ html:not(#cloud-theme-off) {
 @media (max-width: 767.98px) {
   :is(.tw-window.v-card, .tw-modal):has(> aside > ul.tn-navbar > li) > aside {            /* W20 Card menu - bs: .d-none, fw: drawer */
     display: block !important; background: var(--p-surface) !important; }
-  .tc-tabs > section:not(:has(> .tc-tabs)):has(.td-datagrid-details) { background: var(--p-m-list-bg) !important;   /* W22 Detail cards - fw: margin -4px. The pane background beats the card panel pane */
+  .tc-tabs > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { background: var(--p-m-list-bg) !important;   /* W22 Detail cards - fw: margin -4px. The pane background beats the card panel pane */
     .td-datagrid { margin-inline: 0 !important; } }
-  .td-datagrid:has(> section > table > tbody > tr > td.td-datagrid-details) { margin-inline: 4px !important; }
-  .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr > td.td-datagrid-details) {
+  .td-datagrid:has(> section > table > tbody > tr:first-child > td.td-datagrid-details) { margin-inline: 4px !important; }
+  .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) {
     box-shadow: var(--p-card-ring), var(--p-card-shadow) !important;
     > tr > td { background-color: transparent !important; }
     &.tf-active .tp.tp-checkbox { border-color: var(--bs-primary) !important; } }
+  .td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody:has(> tr > td.td-datagrid-group) {   /* W22 Group title - fw: card shadow, padding, background */
+    box-shadow: none !important;
+    > tr > td { padding: 0 !important; background-color: transparent !important; } }
+  /* W22c Plain list, e.g. Zdarzenia - fw: tile shadow, a frame around every header cell of a list with groups.
+     With one record open the detail card mode sets padding 0 and no border on every cell and a line under the checkbox */
+  .td-datagrid:not(.v-mail-client__list) > section > table:has(> tbody:is(.td-datagrid-rs, [data-handle])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
+    > tbody:not(.td-datagrid-rs) { box-shadow: none !important; }
+    > thead > tr > th { border: 0 !important; }
+    > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; } }   /* a row of --p-row-h */
   /* W22a Empty or loading list: a single row with a [colspan] cell and no detail cards.
      fw: margin -4px gives a horizontal scrollbar and a clipped search field, and a card border and shadow frame the ∅ sign.
      Shallow :has(), once per list */
@@ -174,9 +183,10 @@ html:not(#cloud-theme-off) {
       &:not([style*=background]) { background-color: transparent !important; } }
     > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
     > td + td a { color: inherit !important; }
-    > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; }
-    &:first-child > td { padding: 0 !important; text-align: left !important; }
-    &:first-child > td:first-child { font-size: 12px !important; } }
+    > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; } }
+  tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {                   /* W22 Detail card title */
+    > td { padding: 0 !important; text-align: left !important; }
+    > td:first-child { font-size: 12px !important; } }
 }
 @media (max-width: 599.98px) {                                                             /* W23 Phone layout - fw: floating window, paddings */
   :is(.tw-window, .tw-modal) > .page > section:has(> .tc-workspace) { padding: 0 !important; }
@@ -185,7 +195,7 @@ html:not(#cloud-theme-off) {
     > section { padding-inline: 4px !important; }
     /* Detail cards in a card window get the 16px of the main list. The padding goes on the pane, not on the card,
        otherwise the search field stays at 4px. Measured at 375px: search field and detail card span 16..359 */
-    > section:has(.td-datagrid-details) { padding-inline: 16px !important; }
+    > section:has(tr:first-child > .td-datagrid-details) { padding-inline: 16px !important; }
     > header { margin-left: var(--p-form-x) !important; margin-right: calc(var(--p-form-x) + 10px) !important;
       max-width: calc(100% - 2 * var(--p-form-x) - 10px) !important; } }
 }

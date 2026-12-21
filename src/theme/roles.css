@@ -461,18 +461,20 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       > header > ul { padding-left: 4px; }                         /* 4 + the 6 px tab margin + 6 px tab padding */
       /* A list: 8 px pane + the 6 px top margin of the search field. A form: 6 px pane + the 8 px top margin of the field group */
       > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;   /* the calendar keeps the full width */
-        /* The framework phone list stands 4 px out and its rows 4 px in, so the search field takes the 4 px back.
+        /* The framework phone list stands 4 px out and its rows 4 px in, so the search field and the grouping bar take the 4 px back.
            W22 sets no margin on the lists of a pane with detail cards and the framework none on the mail list,
            so there the rows lose the 4 px instead. */
         .td-datagrid.tf-fill { margin-top: 0;
-          > header > .te-search { margin-inline: 4px; } }
-        &:has(.td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list {
+          > header > .te-search { margin-inline: 4px; max-width: calc(100% - 8px); }     /* W10 sets the width */
+          > header > .td-datagrid-gbp { margin-inline: 4px; } }
+        &:has(tr:first-child > .td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list {
           > section { padding-inline: 0; }
-          > header > .te-search { margin-inline: 0; } }
+          > header > :is(.te-search, .td-datagrid-gbp) { margin-inline: 0; } }
         :is(.tl-formgroup, .tl-stack > * > .tp-button) { margin-inline: 0; } }   /* the framework 12 px form indent */
       > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; --p-fade-pad: 6px; }
       /* Panels: the tabs like the main window tabs, their lists and fields on the 16 px line. The workspace sits 1 px out. */
       > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 11px; --p-tor-top: 10px; --p-tor-li-pad: 0 8px 0 6px;
+        > section { margin-top: 0; border: 0; border-radius: 0; }                         /* folded panels like one panel, as from 768 px */
         > section:has(> .td:only-child) { padding: 8px 17px 0; }
         > section:has(> .tl-stack) { padding: 6px 17px 0;
           > .tl-stack > div > :is(.td, .te, .tl-formgroup, .tp-button) { margin-inline: 0; } } }
@@ -495,15 +497,15 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   /* Calendar filters: -6 px like a list + the 10 px by which the framework indents a list grid and not the calendar grid */
   .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > .td-scheduler) { --p-filters-ml: 4px; }
 }
-/* Main window tab with setting `window-tabs` = `underline`. The fallbacks are the framework values of mini mode from 767 px. */
+/* Main window tab with setting `window-tabs` = `underline`. The fallbacks are the framework values, the tab padding those of mini mode
+   from 767 px. The × keeps its square on the phone too, so the focus ring is not taller than wide. */
 @media only screen and (min-width: 767px) {
-  &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
-    padding-left: var(--p-wtab-pl, 4px);
-    > button { display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
-      width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
-      /* no radius: the × radius comes from framework variables, a fallback here would change the default theme */
-  }
+  &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li { padding-left: var(--p-wtab-pl, 4px); }
 }
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li > button {
+  display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
+  width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
+  /* no radius: the × radius comes from framework variables, a fallback here would change the default theme */
 /* Pill track and pills: every tab bar except the main window */
 .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {   /* + W6, :where adds no specificity */
   /* --p-tor-*, --p-pill-hover-bg: setting `tab-strips`, a full-width bar with a line below, W6 */

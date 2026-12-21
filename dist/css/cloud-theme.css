@@ -18988,14 +18988,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;
 
         .td-datagrid.tf-fill { margin-top: 0;
-          > header > .te-search { margin-inline: 4px; } }
-        &:has(.td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list {
+          > header > .te-search { margin-inline: 4px; max-width: calc(100% - 8px); }
+          > header > .td-datagrid-gbp { margin-inline: 4px; } }
+        &:has(tr:first-child > .td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list {
           > section { padding-inline: 0; }
-          > header > .te-search { margin-inline: 0; } }
+          > header > :is(.te-search, .td-datagrid-gbp) { margin-inline: 0; } }
         :is(.tl-formgroup, .tl-stack > * > .tp-button) { margin-inline: 0; } }
       > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; --p-fade-pad: 6px; }
 
       > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 11px; --p-tor-top: 10px; --p-tor-li-pad: 0 8px 0 6px;
+        > section { margin-top: 0; border: 0; border-radius: 0; }
         > section:has(> .td:only-child) { padding: 8px 17px 0; }
         > section:has(> .tl-stack) { padding: 6px 17px 0;
           > .tl-stack > div > :is(.td, .te, .tl-formgroup, .tp-button) { margin-inline: 0; } } }
@@ -19019,13 +19021,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 
 @media only screen and (min-width: 767px) {
-  &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
-    padding-left: var(--p-wtab-pl, 4px);
-    > button { display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
-      width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
-
-  }
+  &[data-ui-mode=mini] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li { padding-left: var(--p-wtab-pl, 4px); }
 }
+.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li > button {
+  display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
+  width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
 
 .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
 
@@ -19753,9 +19753,9 @@ html:not(#cloud-theme-off) {
     }
   }
 
-  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section .td-datagrid-details) { --p-tor-x: 16px; }
+  :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section tr:first-child > .td-datagrid-details) { --p-tor-x: 16px; }
 
-  .tc-tabs > section:not(:has(> .tc-tabs)):has(.td-datagrid-details) {
+  .tc-tabs > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) {
     --p-fade-bg: var(--p-m-list-bg); --p-fade-pad: 10px;
     padding: 10px 16px 0; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; scrollbar-width: none;
     &::before, &::after { content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch;
@@ -19767,15 +19767,15 @@ html:not(#cloud-theme-off) {
     .tl-split-panel, .td-datagrid { overflow: visible; }
     .tl-split-panel { margin-inline: 0; }
   }
-  .tc-tabs.tf-noborder > section:not(:has(> .tc-tabs)):has(.td-datagrid-details) { padding-top: 0; --p-fade-pad: 0px; }
-  .td-datagrid:has(> section > table > tbody > tr > td.td-datagrid-details) {
+  .tc-tabs.tf-noborder > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { padding-top: 0; --p-fade-pad: 0px; }
+  .td-datagrid:has(> section > table > tbody > tr:first-child > td.td-datagrid-details) {
     --p-fade-pad: 0px;
     > section { padding: 0 0 14px; overflow: visible; border-radius: 0; background: transparent; }
     &:not(:has(> header > .te-search)) > section { padding-top: 8px; }
   }
 
   .td-datagrid > section > table {
-    > tbody:not(.td-datagrid-rs):has(> tr > td.td-datagrid-details) {
+    > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) {
       --p-card-ring: 0 0 transparent; --p-card-shadow: var(--p-shadow-card);
       display: block; position: relative; margin: 0 0 16px; overflow: hidden; border: 1px solid var(--p-card-bd);
       border-radius: var(--p-r-card); background: var(--p-card-bg); transition: box-shadow .15s, border-color .15s;
@@ -19784,7 +19784,7 @@ html:not(#cloud-theme-off) {
         background: linear-gradient(rgba(var(--bs-primary-rgb), .05), rgba(var(--bs-primary-rgb), .05)), var(--p-card-bg); }
       > tr { --p-cell-bg: transparent; }
     }
-    > tbody.td-datagrid-rs:has(+ tbody > tr > td.td-datagrid-details) { display: none; }
+    > tbody.td-datagrid-rs:has(+ tbody > tr:first-child > td.td-datagrid-details) { display: none; }
     > tbody > tr:has(> td.td-datagrid-details) > td:not(.td-datagrid-details) {
       position: absolute; top: 10px; right: 10px; z-index: 2; height: 32px; border: none; border-radius: var(--p-r);
       > .tp.tp-checkbox { transform: scale(1.15); }
@@ -19805,13 +19805,47 @@ html:not(#cloud-theme-off) {
       > td:first-child { line-height: 1.3; letter-spacing: 0; white-space: normal; }
       > td + td { color: var(--p-tile-value); font-size: 14px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere;
         a { text-decoration: none; } }
-      &:first-child + tr { border-top-color: var(--p-border); }
-      &:first-child { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 8px 0; border-top: none;
-        > td + td { color: var(--p-text); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
-          svg, img { width: 20px; height: 20px; vertical-align: -4px; } }
-      }
+      &:first-child { border-top: none; }
     }
     .tp-badge { display: inline-block; vertical-align: middle; }
+  }
+
+  tr:first-child > .td-datagrid-details > table > tbody > tr {
+    &:first-child + tr { border-top-color: var(--p-border); }
+    &:first-child { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 8px 0;
+      > td + td { color: var(--p-text); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
+        svg, img { width: 20px; height: 20px; vertical-align: -4px; } }
+    }
+  }
+
+  .td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody:has(> tr > td.td-datagrid-group) {
+    border: 0; overflow: visible;
+    > tr { padding: 2px 0 10px; }
+    > tr > td.td-datagrid-group { display: block; color: var(--p-text); font-weight: 600; }
+  }
+
+  .td-datagrid:not(.v-mail-client__list) > section > table:has(> tbody:is(.td-datagrid-rs, [data-handle])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
+    --p-plain-text-x: calc(24px + 34px + .38rem);
+    display: block; width: 100%;
+    > colgroup { display: none; }
+    > thead, > tbody { display: block; }
+    > tbody:not(.td-datagrid-rs) { border: 0; overflow: visible; }
+    > tbody.td-datagrid-rs { height: auto; > tr, > tr > td { display: block; } }
+    > :is(thead, tbody:not(.td-datagrid-rs)) > tr:first-child { display: flex;
+      > * { display: block; flex: 1 1 0; min-width: 0; height: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      > .td-datagrid-expand:not(.td-datagrid-group) { flex: 0 0 24px; }
+      > th, > :has(> .tp-checkbox), > :last-child:is(.td-datagrid-toolbox, th:has(> a)) { display: flex; align-items: center; }
+      > :has(> .tp-checkbox) { flex: 0 0 34px; justify-content: center;
+        > .tp-checkbox { transform: none; } }
+      > :last-child:is(.td-datagrid-toolbox, th:has(> a)) { flex: none; }
+    }
+    > thead > tr { border-bottom: 1px solid var(--p-border);
+      > th:last-child > a { width: 18px; margin-right: 2px; } }
+    > tbody > tr { border: 0; }
+    > tbody > tr + tr { display: block; }
+    > tbody > tr + tr > td.td-datagrid-details { display: block; padding-bottom: 6px; }
+    > tbody > tr + tr > td.td-datagrid-details > table > tbody { padding: 0; }
+    > tbody > tr + tr > td.td-datagrid-details > table > tbody > tr { margin: 0 6px 0 var(--p-plain-text-x); }
   }
 }
 }
@@ -19957,13 +19991,21 @@ html:not(#cloud-theme-off) {
 @media (max-width: 767.98px) {
   :is(.tw-window.v-card, .tw-modal):has(> aside > ul.tn-navbar > li) > aside {
     display: block !important; background: var(--p-surface) !important; }
-  .tc-tabs > section:not(:has(> .tc-tabs)):has(.td-datagrid-details) { background: var(--p-m-list-bg) !important;
+  .tc-tabs > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { background: var(--p-m-list-bg) !important;
     .td-datagrid { margin-inline: 0 !important; } }
-  .td-datagrid:has(> section > table > tbody > tr > td.td-datagrid-details) { margin-inline: 4px !important; }
-  .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr > td.td-datagrid-details) {
+  .td-datagrid:has(> section > table > tbody > tr:first-child > td.td-datagrid-details) { margin-inline: 4px !important; }
+  .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) {
     box-shadow: var(--p-card-ring), var(--p-card-shadow) !important;
     > tr > td { background-color: transparent !important; }
     &.tf-active .tp.tp-checkbox { border-color: var(--bs-primary) !important; } }
+  .td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody:has(> tr > td.td-datagrid-group) {
+    box-shadow: none !important;
+    > tr > td { padding: 0 !important; background-color: transparent !important; } }
+
+  .td-datagrid:not(.v-mail-client__list) > section > table:has(> tbody:is(.td-datagrid-rs, [data-handle])):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
+    > tbody:not(.td-datagrid-rs) { box-shadow: none !important; }
+    > thead > tr > th { border: 0 !important; }
+    > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; } }
 
   .td-datagrid:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
     margin-inline: 0 !important;
@@ -19975,9 +20017,10 @@ html:not(#cloud-theme-off) {
       &:not([style*=background]) { background-color: transparent !important; } }
     > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
     > td + td a { color: inherit !important; }
-    > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; }
-    &:first-child > td { padding: 0 !important; text-align: left !important; }
-    &:first-child > td:first-child { font-size: 12px !important; } }
+    > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; } }
+  tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {
+    > td { padding: 0 !important; text-align: left !important; }
+    > td:first-child { font-size: 12px !important; } }
 }
 @media (max-width: 599.98px) {
   :is(.tw-window, .tw-modal) > .page > section:has(> .tc-workspace) { padding: 0 !important; }
@@ -19985,7 +20028,7 @@ html:not(#cloud-theme-off) {
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
     > section { padding-inline: 4px !important; }
 
-    > section:has(.td-datagrid-details) { padding-inline: 16px !important; }
+    > section:has(tr:first-child > .td-datagrid-details) { padding-inline: 16px !important; }
     > header { margin-left: var(--p-form-x) !important; margin-right: calc(var(--p-form-x) + 10px) !important;
       max-width: calc(100% - 2 * var(--p-form-x) - 10px) !important; } }
 }
