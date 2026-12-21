@@ -492,6 +492,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       .td-datagrid.tf-fill { margin-top: 0;
         > header > .te-search { margin-inline: 4px; max-width: calc(100% - 8px); }     /* W10 sets the width */
         > header > .td-datagrid-gbp { margin-inline: 4px; } }
+      .tn-crumbar { margin-inline: 0; }                                                    /* the pane has the 16 px */
       /* W22a sets no margin on an empty or loading list, so its rows and search field lose the 4 px too */
       &:has(tr:first-child > .td-datagrid-details) .td-datagrid.tf-fill, .td-datagrid.tf-fill.v-mail-client__list,
       .td-datagrid.tf-fill:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
@@ -596,6 +597,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 
 /* Form */
+/* Breadcrumbs above the content of a pane, e.g. Dokumentacja: the 12 px side and 8 px top margin of a field group. fw: no margin, 16 px below */
+.tl-stack > * > .tn-crumbar { margin: 8px 12px 0; > ol { margin-bottom: 4px; } }
 /* Group box at level 1 and subgroup at level 2: one look, two sets of the local variables --p-t-*.
    --p-t-k: 0 = a title with a line, level with the fields, 1 = a bar. */
 .tc-group-header, .tc-group > header {                                                     /* + W7 */
