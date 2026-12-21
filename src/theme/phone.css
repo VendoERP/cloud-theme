@@ -51,6 +51,8 @@ html:not(#cloud-theme-off) {
      Measured at 694px: track, search field and detail card span 44..650 */
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs:has(> section tr:first-child > .td-datagrid-details) { --p-tor-x: 16px; }
 
+  /* fw: the phone list stands 4 px out of its panel, which scrolls both ways and got a horizontal scrollbar at the list end */
+  .tl-split-panel:has(> .td-datagrid.tf-fill) { overflow-x: hidden; }
   /* A list pane of the main window scrolls as a whole, the list grows with its rows. It fades like the detail card pane */
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-grid .td-datagrid.tf-fill) { container-type: scroll-state;
     &::before, &::after { content: ""; position: sticky; z-index: 3; display: block; flex: none; align-self: stretch;

@@ -460,12 +460,15 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         &:last-child { max-width: none; margin-right: -6px; > .td-datagrid { margin-right: 0; } } }
     }
   }
-  /* Phone and narrow window below 768 px: one left line 16 px from the window edge for the tab text and the content.
-     A tab bar stands 10 px and the first label or list search 14 px below the line above it, like on the desktop. */
+  /* Phone and narrow window below 768 px: one left line 16 px from the window edge for the tab text and the content (+ W26).
+     A tab bar stands 10 px and the first label or list search 14 px below the line above it, like on the desktop.
+     The tabs keep their desktop size, so they do not move apart when the width crosses 768 px. */
   @media (max-width: 767.98px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
-      > header > ul { padding-left: 4px;                           /* 4 + the 6 px tab margin + 6 px tab padding */
-        &::before { left: -4px; } }                                /* a sticky fade stops at the padding, so it starts 4 px in */
+      --p-wtab-m: 4px; --p-wtab-mn: 4px; --p-wtab-p: var(--p-wtab-pl, 4px) 4px; --p-wtab-ul: calc(12px - var(--p-wtab-pl, 4px));   /* mini mode values, + W27 */
+      > header > ul { padding-left: var(--p-wtab-ul);              /* + the 4 px tab margin + the tab padding = 16 */
+        &::before { left: calc(-1 * var(--p-wtab-ul)); }           /* a sticky fade stops at the padding, so it would start further in */
+        > li { margin-inline: var(--p-wtab-m); padding-inline: var(--p-wtab-p); } }
       /* A list: 8 px pane + the 6 px top margin of the search field. A form: 6 px pane + the 8 px top margin of the field group */
       > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;   /* the calendar keeps the full width */
         /* The framework phone list stands 4 px out and its rows 4 px in, so the search field and the grouping bar take the 4 px back.
@@ -482,7 +485,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         :is(.tl-formgroup, .tl-stack > * > .tp-button) { margin-inline: 0; } }   /* the framework 12 px form indent */
       > section:has(> .tl-stack > * > .tl-formgroup, > .tl-grid > .row > * > .tl-formgroup) { padding-top: 6px; --p-fade-pad: 6px; }
       /* Panels: the tabs like the main window tabs, their lists and fields on the 16 px line. The workspace sits 1 px out. */
-      > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 11px; --p-tor-top: 10px; --p-tor-li-pad: 0 8px 0 6px;
+      > section :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 5px; --p-tor-top: 10px;   /* 5 - 1 + the 12 px tab padding = 16 */
         > section { margin-top: 0; border: 0; border-radius: 0; }                         /* folded panels like one panel, as from 768 px */
         > section:has(> .td:only-child) { padding: 8px 17px 0; }
         > section:has(> .tl-stack) { padding: 6px 17px 0;

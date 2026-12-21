@@ -201,6 +201,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    Tabs
    --p-track-pad: pill track padding - `form-tabs`, `tab-strips`
    --p-tabs-ring: pill track outline, --p-track-ring by default - `form-tabs`, `tab-strips`
+   --p-wtab-m / -mn / -p / -ul: main window tab margin, margin after another tab, side padding and bar inset below 768 px, W27 - `panels`
    --p-tor-x: pill track inset from the sides, also set in the phone block above
    --p-tor-top: pill track inset from the top - `tab-strips`
    --p-tor-r: pill track corners, --p-r-pop by default - `tab-strips`

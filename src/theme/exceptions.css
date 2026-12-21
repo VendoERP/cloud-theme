@@ -221,7 +221,7 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {        
       max-width: calc(100% - 2 * var(--p-form-x) - 10px) !important; } }
 }
 
-/* W24 767 to 767.98 px - fw: mini mode starts at 767 px and the phone layout ends at 768 px. In this one device pixel at 125 %
+/* W27 767 to 767.98 px - fw: mini mode starts at 767 px and the phone layout ends at 768 px. In this one device pixel at 125 %
    scaling the phone layout got the tabs, cell padding, field height and window frame of mini mode */
 @media (min-width: 767px) and (max-width: 767.98px) {
   &[data-ui-mode=mini] { --tv-default-margin: 6px 12px !important;
@@ -232,20 +232,27 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {        
   &[data-ui-mode=mini] .tc-workspace { margin: 0 !important; height: 100% !important;
     > .tc-tabs > header { border-top-width: 0 !important; border-inline-width: 0 !important; }
     > .tc-tabs > section { border-inline-width: 0 !important; } }
-  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li { margin-inline: 6px !important; padding-inline: 6px 8px !important;
-    & + li { margin-left: -1px !important; } }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {   /* --p-wtab-*: setting `panels` = `flat` */
+    margin-inline: var(--p-wtab-m, 6px) !important; padding-inline: var(--p-wtab-p, 6px 8px) !important;
+    & + li { margin-left: var(--p-wtab-mn, -1px) !important; } }
   .td-datagrid:not(.v-mail-client__list) > section > table > thead > tr > th,
   .td-datagrid:not(.v-mail-client__list) > section > table > tbody > tr[data-handle] > td,
   .v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) > tr > td:not(.text-center:first-child, .text-center[rowspan]:nth-child(2)) { padding: .38rem !important; }
   .v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) > tr > td.text-center[rowspan]:nth-child(2) { padding-inline: .38rem !important; padding-bottom: .38rem !important; }
   .td-datagrid > header > .te-search { height: 35px !important; }
 }
-/* W24a Bold text below 767 px - bs: .fw-bold 700. The framework mini mode from 767 px sets 600, the same text keeps it on the phone */
+/* W26 Main window below 768 px with setting `panels` = `flat` - fw: 12 px pane padding. Below 600 px W23 drops it, a wider window got
+   more margin than the desktop */
+@container style(--p-flat: 1) {
+  @media (min-width: 600px) and (max-width: 767.98px) {
+    .tw-window:not(.v-card) > .page > section:has(> .tc-workspace) { padding: 0 !important; } }
+}
+/* W28 Bold text below 767 px - bs: .fw-bold 700. The framework mini mode from 767 px sets 600, the same text keeps it on the phone */
 @media (max-width: 766.98px) {
   &[data-ui-mode=mini] .fw-bold { font-weight: var(--t-font-weight-bold, 600) !important; }
   &[data-ui-mode=mini] { --t-font-weight-bold: 600 !important; }
 }
-/* W25 768 px - fw: the phone grouping bar margin up to 768 px, the desktop layout starts at 768 px. Record frames: roles.css */
+/* W29 768 px - fw: the phone grouping bar margin up to 768 px, the desktop layout starts at 768 px. Record frames: roles.css */
 @media (min-width: 768px) and (max-width: 768px) {
   .td-datagrid > header ul.td-datagrid-gbp { margin-bottom: 2px !important; }                 /* the theme value, see roles.css */
 }
