@@ -34,6 +34,7 @@ All notable changes to this project are documented in this file. The format foll
 - A window from 767 px to 768 px wide, e.g. one step while resizing at 125 % scaling, shows the phone layout or the desktop layout alone. Before, the phone layout got the tab spacing, cell padding, lighter bold text and window frame of the desktop mini mode, and at 768 px the list records got a frame.
 - Below 768 px, a list with one record per row, such as Zdarzenia, shows its records and groups as rows with a line between them, and the details of a record open under its row. The header looks the same while the list loads. Before, the records were tiles with gray bars between them, and the details of one record turned the whole list into cards with empty group rows and records without their text.
 - Below 768 px, the list pane of the main window, e.g. Zdarzenia, fades out at the top and bottom edge while it scrolls, like the other panes.
+- Below 768 px, the bottom fade of a pane with detail cards, such as Zadania in Panel programisty, stays at the pane edge. Before, it rose into the cards while scrolling and covered a part of a card with a white band.
 - A detail card lights up as a whole under the cursor. Before, each row inside the card lit up alone with a rounded background.
 - Below 768 px, the group titles of a list of detail cards, such as Prace with grouping, stand above the cards. Before, they were empty lines.
 - With `window-tabs` = `underline`, the × of a main window tab keeps its 24 px square below 767 px, so the focus ring around it is square.

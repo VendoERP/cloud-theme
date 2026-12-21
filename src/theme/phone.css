@@ -115,7 +115,9 @@ html:not(#cloud-theme-off) {
       background: linear-gradient(var(--p-fade-bg), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
     &::after { bottom: calc(-1 * var(--p-fade-pad)); height: var(--p-fade-bottom); margin-top: calc(-1 * var(--p-fade-bottom));
       background: linear-gradient(transparent, var(--p-fade-bg)); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
-    .tl-split-panel, .td-datagrid { overflow: visible; }
+    /* The pane scrolls, the list grows with its cards. fw: tf-fill max-height: 100% kept the list one pane tall with the cards
+       overflowing, so the bottom fade, which cannot leave the list end, rose into the cards while scrolling */
+    .tl-split-panel, .td-datagrid { overflow: visible; max-height: none; }
     .tl-split-panel { margin-inline: 0; }                                                  /* List starts at the pane edge (+ W22) */
   }
   .tc-tabs.tf-noborder > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { padding-top: 0; --p-fade-pad: 0px; }
