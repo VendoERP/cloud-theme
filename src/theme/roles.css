@@ -458,7 +458,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
      A tab bar stands 10 px and the first label or list search 14 px below the line above it, like on the desktop. */
   @media (max-width: 767.98px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
-      > header > ul { padding-left: 4px; }                         /* 4 + the 6 px tab margin + 6 px tab padding */
+      > header > ul { padding-left: 4px;                           /* 4 + the 6 px tab margin + 6 px tab padding */
+        &::before { left: -4px; } }                                /* a sticky fade stops at the padding, so it starts 4 px in */
       /* A list: 8 px pane + the 6 px top margin of the search field. A form: 6 px pane + the 8 px top margin of the field group */
       > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;   /* the calendar keeps the full width */
         /* The framework phone list stands 4 px out and its rows 4 px in, so the search field and the grouping bar take the 4 px back.

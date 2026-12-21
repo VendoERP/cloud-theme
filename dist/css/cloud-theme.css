@@ -18983,7 +18983,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 
   @media (max-width: 767.98px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs {
-      > header > ul { padding-left: 4px; }
+      > header > ul { padding-left: 4px;
+        &::before { left: -4px; } }
 
       > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)) { padding: 8px 16px 0; --p-fade-pad: 8px;
 
