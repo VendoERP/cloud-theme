@@ -310,6 +310,14 @@ app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !importa
   ul > li > span { float: none !important; margin: 0 !important; }
   ul > li > a:first-child { width: auto !important; }
   .container > .row { padding: 0 !important; } }
+/* W34e The same panel with setting `panels` = `flat` - bs: .border on the frame, .fw-bold on the count. inline: bold <b>, font size 80% on the date */
+@container style(--p-flat: 1) {
+  .v-scheduler-container .tl-stack.border:has(.td-webview) { border-color: transparent !important; }
+  .v-scheduler-container .td-webview {
+    b { font-weight: 500 !important; }
+    ul > li > span { font-size: 12px !important; }
+    :is(b:first-child, hr + b, .v-scheduler-datails > b), .container > .row > .col-4 { font-weight: 600 !important; } }
+}
 /* W24 Mail list hover background - fw: list cells have their own !important background, which hides the hover.
    Rounded corners: modules.css. --p-cell-bg keeps it in line with W11 */
 .td-datagrid.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) { border: 0 !important; }   /* The square record border hides the rounded corners */

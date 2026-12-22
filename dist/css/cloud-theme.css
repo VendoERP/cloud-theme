@@ -19722,6 +19722,25 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   .container > .row > .col-4 { color: var(--p-text); font-variant-numeric: tabular-nums; text-align: right; }
 }
 
+@container style(--p-flat: 1) {
+  .v-scheduler-container .td-webview {
+    padding: 0 12px 0 16px;
+    > div { padding-bottom: 12px; }
+    .v-scheduler-datails { padding: 0; }
+    b { margin: 14px 0 2px; padding: 0; border: 0; color: var(--p-label, var(--p-muted)); line-height: 18px; letter-spacing: 0; text-transform: none;
+      &::before { display: none; } }
+    :is(b:first-child, hr + b, .v-scheduler-datails > b) { margin: 0 0 4px; color: var(--p-text); font-size: 14px; line-height: 21px; }
+    .v-scheduler-datails > b ~ b { margin-top: 20px; }
+    hr { width: 100%; margin: 16px 0; border-color: var(--p-border); opacity: 1; }
+    ul { margin: 0; }
+    ul > li { grid-template-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0 -8px; padding: 5px 8px; font-size: 13px;
+      &::after { display: none; }
+      & + li::before { content: ""; position: absolute; top: 0; left: 8px; right: 8px; height: 1px; background: var(--p-line); pointer-events: none; } }
+    .container > .row > [class*=col-] { padding: 6px 0; border-bottom: 0;
+      &:nth-child(n + 3) { border-top: 1px solid var(--p-line); } }
+  }
+}
+
 svg:has(> svg > circle[r="70"] + text) { clip-path: inset(0 round 4px); }
 circle[r="70"] {
   &[style*="--bs-primary-rgb"] { --bs-primary-rgb: var(--p-fill-primary); }
@@ -20261,6 +20280,14 @@ app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !importa
   ul > li > span { float: none !important; margin: 0 !important; }
   ul > li > a:first-child { width: auto !important; }
   .container > .row { padding: 0 !important; } }
+
+@container style(--p-flat: 1) {
+  .v-scheduler-container .tl-stack.border:has(.td-webview) { border-color: transparent !important; }
+  .v-scheduler-container .td-webview {
+    b { font-weight: 500 !important; }
+    ul > li > span { font-size: 12px !important; }
+    :is(b:first-child, hr + b, .v-scheduler-datails > b), .container > .row > .col-4 { font-weight: 600 !important; } }
+}
 
 .td-datagrid.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs) { border: 0 !important; }
 .td-datagrid.v-mail-client__list > section > table > tbody:not(.td-datagrid-rs, .tf-active):hover > tr > td {
