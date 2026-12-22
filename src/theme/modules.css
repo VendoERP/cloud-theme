@@ -84,11 +84,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
 .tbs-scheduler-header-days-timeline td > span:last-child::before { display: none; }
 .tbs-scheduler-header-days-timeline td.tf-current > span:first-child { color: rgb(var(--bs-primary-rgb)); }
 .tbs-scheduler-header-days-timeline td.tf-current > span:last-child { margin-left: 3px; background: var(--bs-primary); color: var(--p-ink-primary); }
-/* Setting `panels` = `flat`: no frame around the calendar, so the empty corner above the hours covers the header lines in it, but not the one above the first hour */
+/* Setting `panels` = `flat`: no frame around the calendar, so the line above the days starts at the first day, + W34d */
 @container style(--p-flat: 1) {
-  .tbs-scheduler:has(.tbs-scheduler-content-hours) .tbs-scheduler-header { anchor-scope: --p-cal-corner;
-    .tbs-scheduler-header-days-timeline tr:first-child > td:first-child { anchor-name: --p-cal-corner; }
-    &::before { content: ""; position: absolute; z-index: 1; inset: -1px anchor(--p-cal-corner right) 0 0; pointer-events: none; background: var(--p-surface); } }
+  .tbs-scheduler:has(.tbs-scheduler-content-hours) .tbs-scheduler-header { border-top-color: var(--p-surface);
+    .tbs-scheduler-header-days-timeline tbody { border-top-color: var(--p-border); } }
 }
 /* Group bar, e.g. one per user with `Grupowanie`: the app paints the cell inline in a Bootstrap color, the name takes black or white
    by contrast. A cell without one of these colors has no --p-cal-group, so the color declaration drops and the text inherits. */

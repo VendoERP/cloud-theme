@@ -292,6 +292,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !importa
 .v-scheduler-datails > b { font-weight: 600 !important; }
 .v-scheduler-container .tbs-scheduler { height: 100% !important; margin: 0 !important; }
 .tbs-scheduler-header td, .tbs-scheduler-allday td { border-width: 0 1px 0 0 !important; border-style: solid !important; border-color: var(--p-border-strong) !important; }
+/* W34d Empty corner above the hours with setting `panels` = `flat`: `hidden` wins over the row line in a collapsed table, the day line on the right stays */
+@container style(--p-flat: 1) {
+  .tbs-scheduler:has(.tbs-scheduler-content-hours) :is(.tbs-scheduler-header-days-timeline, .tbs-scheduler-allday-timeline) tr:first-child > td:first-child { border-top-style: hidden !important; }
+}
 .tbs-scheduler-task-container div:not(.tbs-scheduler-interval) { background-color: color-mix(in srgb, var(--p-cal) var(--p-cal-tint), var(--p-surface)) !important;   /* inline: background while dragging */
   &:hover { z-index: 50 !important; } }
 /* W34c Background info on the calendar - inline: color with color-contrast(), which no browser knows, so it inherits the text color */
