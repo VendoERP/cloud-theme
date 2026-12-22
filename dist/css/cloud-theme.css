@@ -19159,7 +19159,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 
       &:has(> .td:only-child) { padding-inline: 16px; > .td:only-child { margin: 0; } }
 
-      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px; }
+      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px;
+        > section { padding-bottom: 0; } }
       &, > .tc-tabs.tf-noborder > section {
         > .tl-split, > .tl-grid.v-list > .row > div > .tl-split {
           > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px; } }

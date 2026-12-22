@@ -451,7 +451,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       /* A document list or a report, with and without filters, the same: the split panel moves 6 px out of the 10 px pane padding,
          and the list has its 12 px framework margin. Next to the preview card the list keeps its right side.
          Document kinds, e.g. FV | PR | ZA, stand on the same line with their list below. */
-      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px; }
+      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px;
+        > section { padding-bottom: 0; } }                                                 /* the window pane has the space below a list */
       &, > .tc-tabs.tf-noborder > section {
         > .tl-split, > .tl-grid.v-list > .row > div > .tl-split {
           > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px; } }

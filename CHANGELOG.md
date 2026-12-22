@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Changed
 
 - With `panels` = `flat`, every list in the main window stands on the line of the tab text with even side margins, with or without filters, like the forms. Before, a list without filters started 12 px further left, a report 6 px further right.
+- With `panels` = `flat`, a list below document kinds, such as Dokumenty sprzedaży, ends as close to the bottom of the window as the other lists. Before, it ended 10 px higher.
 
 ## [0.1.7] - 2026-12-22
 
