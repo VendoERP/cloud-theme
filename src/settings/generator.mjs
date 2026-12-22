@@ -323,7 +323,8 @@ const SwitchSettings = {
     panels: { light: { '--p-flat': '1', '--p-ws-t': '0px', '--p-wall': Surface, '--p-filters-ml': '-6px' } },
     'ribbon-icons': { light: { '--p-rb-mono': '1' } },
     // After 'group-bars': the section title gets its own size, space and line, the group box titles below keep theirs
-    'section-titles': { light: { '--p-gh-size': '16px', '--p-gh-gap': '12px', '--p-gh-line': 'var(--p-border-strong)' } },
+    'section-titles': { light: { '--p-gh-size': '16px', '--p-gh-gap': '12px', '--p-gh-line': 'var(--p-border-strong)',
+      '--p-gh-filters-size': '14px', '--p-gh-filters-line': 'transparent' } },
     'toggle-text': { light: { '--p-seg-w': '400' } },
     'tab-scrollbar': { light: { '--p-tabs-line': '1' } },
     'filters-animation': { light: { '--p-filters-anim': 'none' } },

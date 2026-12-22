@@ -19123,6 +19123,9 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
+
+.tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
+  --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
 .tc-group:not(.tc-group .tc-group) > header {
   --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
   --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size));

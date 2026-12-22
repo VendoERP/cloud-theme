@@ -610,6 +610,9 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 /* Setting `group-bars`: --p-gh-* style the level 1 title, --p-gbox-* turn the title of a top-level group card into a bar.
    The fallbacks are the group box values. */
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
+/* Filters next to a list or the calendar are a narrow side panel, so their titles can be lighter than those of a form */
+.tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
+  --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
 .tc-group:not(.tc-group .tc-group) > header {                                              /* + W7, W44 */
   --p-t-bg: var(--p-gbox-bg, var(--p-grp-bg)); --p-t-line: var(--p-gbox-line, var(--p-grp-line)); --p-t-k: var(--p-gbox-belka, var(--p-grp-belka));
   --p-t-gap: var(--p-gbox-gap, var(--p-grp-gap)); --p-t-size: var(--p-gbox-size, var(--p-grp-size));

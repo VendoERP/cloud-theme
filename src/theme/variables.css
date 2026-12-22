@@ -228,6 +228,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
      by default - `subgroup-title-style`, `-text`, `-size`, `-gap`, `-mark`
    --p-sub-card-bg: subgroup card background, the framework --bs-body-bg by default - `form-background`
    --p-gh-gap / -size / -line: level 1 title .tc-group-header - `group-bars`, `section-titles`
+   --p-gh-filters-size / -line: the same title in the filters, like --p-gh-size / -line by default - `section-titles`
    --p-gbox-belka / -bg / -line / -gap / -size / -r: title of a top-level group box as a bar - `group-bars`
    --p-gbox-card-r / -mx / -pad: corners, margin and padding of a top-level group box, W7 - `group-bars`
    With --p-gbox-belka: 1, @container style() rules set the title line height 22 / 20px in roles.css and the bar margin in W44.

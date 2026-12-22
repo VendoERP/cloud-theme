@@ -660,7 +660,7 @@
                   "Większe: 16 px, wyraźna linia, odstęp 12 px"
                 ]
               ],
-              "hint": "Tytuł sekcji formularza, np. Schemat widoku, ma 16 px, wyraźniejszą linię i 12 px odstępu nad sobą. Groupboxy pod nim, np. Samochody, zostają przy swoim rozmiarze i stylu, więc widać, co jest zagnieżdżone."
+              "hint": "Tytuł sekcji formularza, np. Schemat widoku, ma 16 px, wyraźniejszą linię i 12 px odstępu nad sobą. Groupboxy pod nim, np. Samochody, zostają przy swoim rozmiarze i stylu, więc widać, co jest zagnieżdżone. W filtrach obok listy i kalendarza tytuł ma 14 px i nie ma linii."
             }
           ]
         },
