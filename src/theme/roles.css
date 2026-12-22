@@ -369,6 +369,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 &[data-bs-theme=dark] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs:hover {   /* framework glow in dark mode */
   box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(53, 53, 53)); }
+/* A window with one pane and no tab bar. fw: the pane leaves the height of the bar empty below itself */
+.tw-window > .page > section > .tc-tabs > section:first-child { max-height: none; }
 /* Setting `tab-scrollbar` = `line`: the scrollbar of every tab bar lies right under its line.
    The line is a local background, so it ends with the tabs, with or without a scrollbar, and the active tab line covers it.
    The bar hangs below the tab bar into the gap above the pane, so the tabs keep their height whether they fit or not.
@@ -475,10 +477,28 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
           > .tl-stack > div > :is(.td, .te, .tl-formgroup, .tp-button) { margin-inline: 0; } } }
     }
   }
-  /* Phone lists on the 16 px line: a list in a main window pane, a list alone in a card window pane */
+  /* A window without the card and the tabs of a card window, e.g. Wersja: a form and lists in one pane.
+     The title, the fields, the tab text and the lists stand on one line 22 px from both window edges, like a form in a card window. */
+  @media (min-width: 768px) {
+    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+      > section > .tl-grid { width: calc(100cqi - 20px);                                 /* the scrollbar lies in the right margin */
+        > .row > * > .tl-formgroup > .tl-grid { margin-inline: -12px; }                    /* fields of a titled group, fw: 12 px further in */
+        > .row > * > .tc-tabs { --p-tor-x: 0px; > section { padding-inline: 0; } } } }
+  }
+  @media (max-width: 767.98px) {                                                           /* the same on the 16 px line of the phone */
+    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+      > section:has(> .tl-grid) { padding: 6px 16px 0; --p-fade-pad: 6px; }
+      > section > .tl-grid { width: calc(100cqi - 32px);
+        > .row > * > .tl-formgroup { margin-inline: 0; > .tl-grid { margin-inline: -12px; } }
+        > .row > * > .tc-tabs { --p-tor-x: -12px;                                      /* 16 - 12 px tab padding */
+          > header { margin-inline: var(--p-tor-x); }
+          > section { margin-inline: -4px; padding: 8px 4px 0; } } } }                     /* room for the ring of the selected card */
+  }
+  /* Phone lists on the 16 px line: a list in a main window pane, a list alone in a card window pane, a list in a window like Wersja */
   @media (max-width: 767.98px) {
     :is(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)),
-      .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child)) {
+      .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child),
+      .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tc-tabs > section) {
       /* The framework phone list stands 4 px out and its rows 4 px in, so the search field and the grouping bar take the 4 px back.
          W22 sets no margin on the lists of a pane with detail cards and the framework none on the mail list,
          so there the rows lose the 4 px instead. */
@@ -610,6 +630,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 /* Setting `group-bars`: --p-gh-* style the level 1 title, --p-gbox-* turn the title of a top-level group card into a bar.
    The fallbacks are the group box values. */
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
+/* The label of a whole group of fields in a window without group boxes, e.g. Wersja, is a title like .tc-group-header */
+@container style(--p-flat: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tl-formgroup:has(> .tl-grid .tp-label) > .tp-label {
+    top: 0; width: auto; max-width: none; height: auto; margin: 0 0 4px; padding-bottom: var(--p-grp-pb); border-bottom: 1px solid var(--p-gh-line, var(--p-grp-line));
+    color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
+}
 /* Filters next to a list or the calendar are a narrow side panel, so their titles can be lighter than those of a form */
 .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
   --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
