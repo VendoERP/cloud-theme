@@ -75,7 +75,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   table > tbody { border-color: var(--p-line); border-left: 0; border-right: 0; }
 }
 .tbs-scheduler-content-hours tr { height: 13.2px; }                                       /* One row per quarter hour, which makes an hour 20% taller */
-.tbs-scheduler-content-hours td:first-child { border-left-color: transparent; color: var(--p-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.tbs-scheduler-content-hours td:first-child { border-left-width: 0; color: var(--p-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .tbs-scheduler-header { border-top: 1px solid var(--p-border); border-bottom: 1px solid var(--p-border-strong); background-color: var(--p-surface-2); }
 .tbs-scheduler-header td, .tbs-scheduler-allday td { background-color: transparent; }    /* + W34 (borders) */
 .tbs-scheduler-header-days-timeline td > span { display: inline-block; margin: 8px 0; padding: 0; vertical-align: baseline; }
