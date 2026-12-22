@@ -36,6 +36,7 @@ All notable changes to this project are documented in this file. The format foll
 - A list in a panel, from 768 px, scrolls its rows under the search field and the column titles. Before, the search field and the titles scrolled away with the rows.
 - A list or form that no longer scrolls has no leftover fade, e.g. over the search field of Dokumenty after scrolling the Ogólne tab of a card.
 - The larger icons in the top bar of the main window and of a card window stand in the middle. Before, they were 1 screen pixel too high at 125 % scaling.
+- With `panels` = `flat`, the empty corner of the calendar above the hours has no lines.
 - The info on the calendar background, such as Niedostępny, is plain text in a softer color. Before, it had the border and the text color of an event.
 - A form pane of a card window keeps its fades at the edges after a visit to the Chat, Mapa or Oś czasu tab. Before, every tab of the card lost them, and with a hidden scrollbar nothing showed that the form goes on.
 - The breadcrumbs above the content of a pane, such as in the Dokumentacja tab, line up with the search field and stand below the tab line like a form. Before, they stood 12 px to the left, close to the line.
