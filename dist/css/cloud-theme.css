@@ -19629,7 +19629,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
 @container style(--p-flat: 1) {
   .tbs-scheduler:has(.tbs-scheduler-content-hours) .tbs-scheduler-header { anchor-scope: --p-cal-corner;
     .tbs-scheduler-header-days-timeline tr:first-child > td:first-child { anchor-name: --p-cal-corner; }
-    &::before { content: ""; position: absolute; z-index: 1; inset: -1px calc(anchor(--p-cal-corner right) + 1px) -1px 0; pointer-events: none; background: var(--p-surface); } }
+    &::before { content: ""; position: absolute; z-index: 1; inset: -1px anchor(--p-cal-corner right) 0 0; pointer-events: none; background: var(--p-surface); } }
 }
 
 .tbs-scheduler-header td {
