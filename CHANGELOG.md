@@ -34,6 +34,8 @@ All notable changes to this project are documented in this file. The format foll
 - With `panels` = `flat`, a main window from 600 px to 767 px wide has no margin around it, like a narrower one. Before, it had 12 px more on every side.
 - Every pane with a hidden scrollbar fades out at the edge where content goes on. New are the underlined tab bars of cards and panels, a list in a panel such as Zadania in Panel programisty, the bottom of the calendar, and Klient poczty at the top and on the phone.
 - A list in a panel, from 768 px, scrolls its rows under the search field and the column titles. Before, the search field and the titles scrolled away with the rows.
+- A list or form that no longer scrolls has no leftover fade, e.g. over the search field of Dokumenty after scrolling the Ogólne tab of a card.
+- The larger icons in the top bar of the main window and of a card window stand in the middle. Before, they were 1 screen pixel too high at 125 % scaling.
 - A form pane of a card window keeps its fades at the edges after a visit to the Chat, Mapa or Oś czasu tab. Before, every tab of the card lost them, and with a hidden scrollbar nothing showed that the form goes on.
 - The breadcrumbs above the content of a pane, such as in the Dokumentacja tab, line up with the search field and stand below the tab line like a form. Before, they stood 12 px to the left, close to the line.
 - Below 768 px, the title of a group box inside a form section, such as 05. Podstawowe under Parametry, looks like on the desktop. Before, it had the size and the line of the section title with `section-titles` = `heading`.

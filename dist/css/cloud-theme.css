@@ -18772,19 +18772,12 @@ body { font-family: var(--p-font); }
 
 @media (min-width: 768px) {
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace) > .tc-tabs {
-    anchor-scope: --p-pole-k; timeline-scope: --p-pole-k;
+    anchor-scope: --p-pole-k;
     > section:not(:has(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)) { anchor-name: --p-pole-k; scroll-timeline: --p-pole-k block;
-      &::before, &::after { display: none; } }
-    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before, &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after {
-      content: ""; display: block; position: absolute; z-index: 3; inset: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
-      pointer-events: none; opacity: 0; position-anchor: --p-pole-k; left: anchor(left); right: anchor(right);
-      animation: linear both; animation-timeline: --p-pole-k; }
-    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::before { top: anchor(top); height: var(--p-fade-top);
-      background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent);
-      animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
-    &:has(> section):not(:has(> section:not(.d-none) :is(iframe.v-conversation, iframe.v-task-timeline, iframe.v-map)))::after { bottom: anchor(bottom); height: 48px;
-      background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface)));
-      animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+      &::before, &::after { position: absolute; inset: auto; margin: 0; border-image: none; position-anchor: --p-pole-k; left: anchor(left); right: anchor(right);
+        animation-timeline: --p-pole-k; }
+      &::before { top: anchor(top); height: var(--p-fade-top); background: linear-gradient(var(--p-fade-bg, var(--p-surface)) var(--p-fade-solid, 0%), transparent); }
+      &::after { bottom: anchor(bottom); height: 48px; background: linear-gradient(transparent, var(--p-fade-bg, var(--p-surface))); } }
   }
 }
 
@@ -18817,6 +18810,8 @@ body { font-family: var(--p-font); }
 }
 .tn-ribbon > header, .tn-ribbon > header > div, :is(.tw-window, .tw-modal) > .page > header,
 :is(.tw-window, .tw-modal) > .page > header > div { color: var(--p-text); }
+
+:is(.tn-ribbon > header, :is(.tw-window, .tw-modal) > .page > header) button > i { position: relative; top: .5px; }
 
 :is(.tn-ribbon > header, .tn-ribbon > footer, :is(.tw-window, .tw-modal) > .page > header) > a {
   --p-tab-bg: transparent; --p-tab-fg: var(--p-tab-inactive);
@@ -19345,6 +19340,9 @@ footer .tn-navmenu {
     animation: p-ml linear both, p-mr linear both; animation-timeline: scroll(self inline), scroll(self inline);
     animation-range: 0 min(var(--p-fade-len), 100%), max(0px, calc(100% - var(--p-fade-len))) 100%;
   }
+  .td-datagrid.tf-fill > section { container-type: scroll-state; }
+  @container not scroll-state(scrollable: block) {
+    .td-datagrid.tf-fill > section::before, .td-datagrid.tf-fill > section::after, .td-datagrid.tf-fill > section > table > thead::after { animation-name: none; } }
 
   @media (min-width: 768px) {
     .td-datagrid.tf-fill:has(> section > table > thead) { position: relative; anchor-scope: --p-pole; timeline-scope: --p-pole-x;
@@ -19669,6 +19667,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
 .tbs-scheduler-view::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; height: 40px; margin-top: -40px; pointer-events: none; opacity: 0;
   background: linear-gradient(transparent, var(--p-surface)); animation: p-out linear both; animation-timeline: scroll(nearest block);
   animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.tbs-scheduler-view { container-type: scroll-state; }
+@container not scroll-state(scrollable: block) { .tbs-scheduler-view::after { animation-name: none; } }
 .tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
 .tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
   background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
