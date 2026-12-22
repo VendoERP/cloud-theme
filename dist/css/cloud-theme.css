@@ -19983,6 +19983,19 @@ circle[r="70"] {
     i { font-size: 15px; } }
 }
 
+@media (min-width: 768px) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe[data-page-edge]) {
+    --p-addon-top: 4px;  --p-addon-right: var(--p-pad);  --p-addon-bottom: 0px;  --p-addon-left: 0px;
+    margin-right: calc(-1 * var(--p-pad)); }
+  :is(.tw-window, .tw-modal) > .page > section > iframe[data-page-edge] {
+    --p-addon-top: 12px;  --p-addon-right: 20px;  --p-addon-bottom: 16px;  --p-addon-left: 20px; }
+}
+
+@container style(--p-flat: 1) {
+  @media (min-width: 768px) {
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe.td-webview:only-child:not([data-page-edge])) { padding-inline: 4px; } }
+}
+
 .tc-tabs > section:has(> iframe.v-map) { display: flex; flex-direction: column;
   > iframe.v-map { flex: 1 1 auto; min-height: 0; background: transparent; } }
 

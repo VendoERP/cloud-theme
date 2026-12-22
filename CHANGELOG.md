@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- The margins of an add-on page with the shared styles 0.2 come from the theme, and its scrollbar lies in the right margin of the tab. Pages with older shared styles keep their look.
+
 ### Changed
 
 - With `panels` = `flat`, every list in the main window stands on the line of the tab text with even side margins, with or without filters, like the forms. Before, a list without filters started 12 px further left, a report 6 px further right.
