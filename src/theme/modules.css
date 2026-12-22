@@ -111,6 +111,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   span, p { color: color-mix(in srgb, var(--p-cal) var(--p-cal-k2), var(--p-cal-ink)); }
   @container (max-height: 34px) { span, p { display: none; } }                            /* Single-line tile */
 }
+/* Background info, e.g. Niedostępny: text over colored cells, not an event, so no tile and a softer text, + W34c */
+.tbs-scheduler-task-container div[type="2"] { border: 0; border-radius: 0; outline: none; }
 /* Default Bootstrap colors written inline by the app, mapped to the palette */
 .tbs-scheduler-task-container {
   div[style*="--tv-background-color: #0d6efd" i] { --p-cal-c: var(--bs-primary); }
@@ -126,17 +128,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   div[style*="--tv-background-color: #6610f2" i] { --p-cal-c: var(--bs-indigo); }
 }
 .tbs-scheduler-view { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: var(--p-thumb) transparent; } }
-/* The scrollbar hides, so a fade shows that the day goes on */
-.tbs-scheduler-view::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; height: 40px; margin-top: -40px; pointer-events: none; opacity: 0;
-  background: linear-gradient(transparent, var(--p-surface)); animation: p-out linear both; animation-timeline: scroll(nearest block);
-  animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
-.tbs-scheduler-view { container-type: scroll-state; }
-@container not scroll-state(scrollable: block) { .tbs-scheduler-view::after { animation-name: none; } }   /* the Chrome trap of roles.css */
 .tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
 .tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
   background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
 .tbs-scheduler-content::after { position: sticky; bottom: 0; z-index: 60; display: block; height: 36px; margin-top: -36px;
   background: linear-gradient(transparent, var(--p-surface)); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.tbs-scheduler-view { container-type: scroll-state; }
+@container not scroll-state(scrollable: block) { .tbs-scheduler-header::after, .tbs-scheduler-content::after { animation-name: none; } }   /* the Chrome trap of roles.css */
 .v-scheduler-container .td-webview { > div { color: var(--p-muted); font-size: 12px; }
   ul > li { border-radius: var(--p-r); transition: background-color .12s; &:hover { background-color: var(--p-hover); } } }
 /* Task panel next to the calendar: the app renders a bare <b> and <ul> without any framework rules.

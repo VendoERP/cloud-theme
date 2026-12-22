@@ -19649,6 +19649,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   @container (max-height: 34px) { span, p { display: none; } }
 }
 
+.tbs-scheduler-task-container div[type="2"] { border: 0; border-radius: 0; outline: none; }
+
 .tbs-scheduler-task-container {
   div[style*="--tv-background-color: #0d6efd" i] { --p-cal-c: var(--bs-primary); }
   div[style*="--tv-background-color: #6c757d" i] { --p-cal-c: var(--bs-secondary); }
@@ -19663,17 +19665,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   div[style*="--tv-background-color: #6610f2" i] { --p-cal-c: var(--bs-indigo); }
 }
 .tbs-scheduler-view { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: var(--p-thumb) transparent; } }
-
-.tbs-scheduler-view::after { content: ""; position: sticky; bottom: 0; left: 0; z-index: 3; display: block; height: 40px; margin-top: -40px; pointer-events: none; opacity: 0;
-  background: linear-gradient(transparent, var(--p-surface)); animation: p-out linear both; animation-timeline: scroll(nearest block);
-  animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
-.tbs-scheduler-view { container-type: scroll-state; }
-@container not scroll-state(scrollable: block) { .tbs-scheduler-view::after { animation-name: none; } }
 .tbs-scheduler-header::after, .tbs-scheduler-content::after { content: ""; pointer-events: none; opacity: 0; animation: linear both; animation-timeline: scroll(nearest block); }
 .tbs-scheduler-header::after { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 28px;
   background: linear-gradient(var(--p-surface), transparent); animation-name: p-in; animation-range: 0 min(var(--p-fade-len), 100%); }
 .tbs-scheduler-content::after { position: sticky; bottom: 0; z-index: 60; display: block; height: 36px; margin-top: -36px;
   background: linear-gradient(transparent, var(--p-surface)); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
+.tbs-scheduler-view { container-type: scroll-state; }
+@container not scroll-state(scrollable: block) { .tbs-scheduler-header::after, .tbs-scheduler-content::after { animation-name: none; } }
 .v-scheduler-container .td-webview { > div { color: var(--p-muted); font-size: 12px; }
   ul > li { border-radius: var(--p-r); transition: background-color .12s; &:hover { background-color: var(--p-hover); } } }
 
@@ -20241,6 +20239,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) { height: 100vh !importa
 .tbs-scheduler-header td, .tbs-scheduler-allday td { border-width: 0 1px 0 0 !important; border-style: solid !important; border-color: var(--p-border-strong) !important; }
 .tbs-scheduler-task-container div:not(.tbs-scheduler-interval) { background-color: color-mix(in srgb, var(--p-cal) var(--p-cal-tint), var(--p-surface)) !important;
   &:hover { z-index: 50 !important; } }
+
+.tbs-scheduler-task-container div[type="2"] { color: color-mix(in srgb, var(--p-muted) 80%, var(--p-text)) !important; }
 
 .tbs-scheduler-interval.dragging { border: 1px solid rgba(var(--bs-primary-rgb), .55) !important; border-radius: var(--p-r-bar, 6px) !important;
   background-color: rgba(var(--bs-primary-rgb), .14) !important; box-shadow: none !important; color: var(--bs-primary-text-emphasis) !important; }
