@@ -64,6 +64,39 @@ The configurator server starts on `http://127.0.0.1:8766/` and opens the configu
 
 The application address is `https://app.vendo.cloud/` by default. Another address goes in the `app` parameter, e.g. `http://127.0.0.1:8766/?app=http://localhost:5173/`. Chrome may ask app.vendo.cloud for access to the local network the first time. Allow it, otherwise the preview stays off.
 
+## Add-ons
+
+`addons/` holds the shared styles of Vendo add-ons, a separate library with its own version in `addons/package.json` and its own `addons/CHANGELOG.md`. An add-on picks a version and keeps it, so a tag of the main stylesheet never changes an add-on. The two stylesheets share no code, but they have to fit together: an add-on page runs in a frame inside Vendo Lite.
+
+| Path | Content |
+|---|---|
+| `addons/lib` | The library as it is published: `theme.css`, `min.css` built from it, and the controls. |
+| `addons/lib/controls` | Optional JavaScript modules. An add-on imports only the controls it uses, and the styles work without any of them. |
+| `addons/sample` | A page with every class and every control. |
+
+| Control | Content |
+|---|---|
+| `period-picker.js` | Choice of a period with arrows, ready periods and dates. |
+| `list.js` | A list of records with sorting, selection, ticked rows, pages, totals, loading, printout and export to Excel. It loads `print.js` and `excel.js` only with their first use. |
+| `list-clicks.js`, `pager.js`, `print.js`, `excel.js`, `dialog.js` | Parts of the list for a page with its own table. |
+
+The loading circle needs no script: `<span class="spinner"></span>`, or the class `loading` on the element of a list.
+
+```
+npm run sample
+```
+
+The command serves the sample page at `http://127.0.0.1:8767/sample/`. `npm run build` writes `min.css`.
+
+The store at `https://cdn.vendo.cloud` publishes a version at `/lib/theme/{version}/`. A published version never changes. To release a version:
+
+1. Update `version` in `addons/package.json` and `addons/CHANGELOG.md`.
+2. Run `npm run build` and `npm test`, then commit.
+3. Tag the commit with `addons-` and the version, e.g. `addons-0.2.0`, and push the tag. jsDelivr ignores this tag in version ranges, because it is not a version number.
+4. Run `npm run theme -- 0.2.0` in the repository of the store. The script copies `addons/lib` from the tag.
+
+When a change needs both stylesheets, e.g. margins of the page, release the main one first.
+
 ## Sources
 
 | Path | Content |
@@ -131,6 +164,8 @@ npm test
 ```
 
 The tests check the settings and themes, then open a mock of Vendo pages in Chrome and compare the computed style of every element and pseudo-element with a reference in `test/fixtures/reference`. Each reference is TagBites 0.1.97 from the CDN with the rest of an approved build. `dist` is compared with `default.css`, with mesh on and off, and `themes/old.json` with `old.css`. The tests cover the list, the event card, the invoice card and the phone list, in light and dark mode. Google Chrome must be installed.
+
+The tests of the add-on library open its sample page: every class is on the page, `min.css` looks like `theme.css`, nothing is too wide from 390 to 1440 px, and the controls work. A page in the frame of a mocked main window has to line up with the tabs of Vendo Lite and have its colors.
 
 A deliberate change of the look needs a new reference, e.g. `default.css` after a change of `themes/default.json`.
 

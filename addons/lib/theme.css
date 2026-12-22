@@ -1,0 +1,536 @@
+/*
+ * Shared styles of Vendo add-ons. The store publishes a version of this folder at https://cdn.vendo.cloud/lib/theme/<version>/.
+ * An add-on uses min.css, and copies this file only when it has to change the styles themselves. The file loads nothing from the network.
+ * The look is flat like Vendo Lite: a page is one surface, and lines and gaps separate its parts instead of frames and shadows.
+ * Colors come from the --vendo-* variables of the program. Vendo Lite copies them from its main window, Vendo from the skin.
+ * Without a program, e.g. in a preview of a file, the default values are the colors of Vendo Lite.
+ * The program sets data-bs-theme="dark" together with the colors.
+ * An add-on can set the variables in :root again, and keeps the layout of its views in an own file, e.g. page.css.
+ * The margin of the page is the padding of html, and the program sets it through --vendo-page-top, -right, -bottom and -left.
+ * A panel has no side padding. Titles, labels, fields, lines and the text of the outer table columns share one edge.
+ * A list below a toolbar is the exception: the highlight of a row lines up with the fields, and its text is 8px inside.
+ * Clickable elements do not select text, user-select: text brings the selection back.
+ * Up to 1000px side columns move under the content, up to 700px the page has one column like on a phone.
+ */
+
+:root {
+  --font: var(--vendo-font, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif);
+  --font-size: 14px;
+  /* A fill, e.g. of the main button. Text in the accent color uses --link, which is lighter in the dark theme */
+  --primary: var(--vendo-primary, #226ec3);
+  --primary-rgb: var(--vendo-primary-rgb, 31, 102, 182);
+  --link: rgb(var(--primary-rgb));
+  --success: #2f8f12;
+  --danger: #db0031;
+  --warning: #ffb020;
+  --info: #2b8fb8;
+  --purple: #9652b7;
+  --teal: #20a187;
+
+  --surface: var(--vendo-surface, #fff);
+  --bg: var(--surface);
+  --surface-muted: var(--vendo-surface-muted, #f5f7fa);
+  --field: var(--surface);
+  --text: var(--vendo-text, #1b1d21);
+  --text-soft: color-mix(in srgb, var(--text) 82%, var(--surface));
+  --text-faint: color-mix(in srgb, var(--text) 68%, var(--surface));
+  /* An inactive tab of the page, like in Vendo Lite */
+  --tab: color-mix(in srgb, var(--text) 65%, var(--surface));
+  --line: var(--vendo-line, #e4e8ee);
+  --line-soft: color-mix(in srgb, var(--line) 62%, var(--surface));
+  --line-strong: var(--vendo-line-strong, color-mix(in srgb, var(--line) 86%, var(--text)));
+  --row-hover: color-mix(in srgb, var(--text) 4.5%, var(--surface));
+  --row-selected: var(--vendo-row-selected, color-mix(in srgb, var(--link) 10%, var(--surface)));
+  --tint: 16%;
+  --shadow: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
+  --radius: 8px;
+  --radius-small: 6px;
+  --gap: 16px;
+  /* Margins of the page. The program gives its own in --vendo-page-*, and --page-edge tells it that the page uses them */
+  --page-edge: 1;
+  --page-top: var(--vendo-page-top, 10px);
+  --page-right: var(--vendo-page-right, 12px);
+  --page-bottom: var(--vendo-page-bottom, 10px);
+  --page-left: var(--vendo-page-left, 12px);
+  --bleed: min(8px, var(--page-left));
+  /* Room for the vertical scrollbar in the right margin */
+  --lane: 0px;
+  /* The right margin has less room for a highlight, because the scrollbar takes a part of it */
+  --bleed-end: min(var(--bleed), max(0px, calc(var(--page-right) - var(--lane))));
+}
+
+[data-bs-theme="dark"] {
+  --primary-rgb: var(--vendo-primary-rgb, 125, 179, 238);
+  --success: #5cc53a;
+  --danger: #f4587a;
+  --info: #5cb8dc;
+  --purple: #b98ad2;
+  --teal: #3fc7ab;
+
+  --surface: var(--vendo-surface, #1b1d21);
+  --surface-muted: var(--vendo-surface-muted, #23272e);
+  --field: color-mix(in srgb, var(--text) 3.5%, var(--surface));
+  --text: var(--vendo-text, #e4e5e8);
+  --tab: color-mix(in srgb, var(--text) 53%, var(--surface));
+  --line: var(--vendo-line, #2d333c);
+  --row-hover: color-mix(in srgb, var(--text) 6%, var(--surface));
+  --row-selected: var(--vendo-row-selected, color-mix(in srgb, var(--link) 20%, var(--surface)));
+  --tint: 22%;
+  --shadow: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+/* Base. Vendo Lite shows a page in quirks mode and Vendo in standards mode, so the window height goes to #app step by step */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body, #app { height: 100%; margin: 0; }
+html { padding: var(--page-top) max(0px, calc(var(--page-right) - var(--lane))) var(--page-bottom) var(--page-left); background: var(--bg); -webkit-text-size-adjust: 100%; accent-color: var(--primary); }
+/* The content of a window starts below the first caption of its header */
+html[data-window-id] {
+  --page-top: var(--vendo-page-top, 12px);
+  --page-right: var(--vendo-page-right, 20px);
+  --page-bottom: var(--vendo-page-bottom, 16px);
+  --page-left: var(--vendo-page-left, 20px);
+}
+body { font: var(--font-size) / 1.5 var(--font); font-variant-numeric: tabular-nums; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+table { font: inherit; color: inherit; border-collapse: collapse; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input:is([type="checkbox"], [type="radio"]) { margin-left: 0; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h1 { font-size: 18px; }
+h2 { font-size: 16px; line-height: 1.35; }
+h3 { font-size: 14px; }
+/* The focus ring shows only with the keyboard, fields have their own focus look */
+:focus { outline: none; }
+:focus-visible:not(.input) { outline: 2px solid var(--link); outline-offset: 2px; }
+/* The ring of a button lies on its edge, so no container cuts it. A main button has it outside, because inside it would blend with the fill */
+button:not(.main):focus-visible, .button:not(.main):focus-visible { outline-offset: -2px; }
+.page-tabs button:focus-visible, .page-tabs button.active:focus-visible { outline-offset: -4px; border-bottom-color: transparent; border-radius: var(--radius); }
+/* The scrollbar has a fixed place in the margin, so the content never moves. Its thumb always shows, because nothing else tells that more content follows.
+   On a touch screen the system bar lies over the content and takes no room */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    :root { --lane: 10px; }
+    html { scrollbar-gutter: stable; }
+    /* A fill page does not scroll as a whole, the bar of its list lies in the margin */
+    html:has(> body > #app > .page.fill) { padding-right: var(--page-right); scrollbar-gutter: auto; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb { min-height: 32px; border: 2.5px solid transparent; border-radius: 10px; background: color-mix(in srgb, var(--text) 24%, transparent) padding-box; }
+    ::-webkit-scrollbar-thumb:is(:hover, :active) { background-color: color-mix(in srgb, var(--text) 42%, transparent); }
+    .scroll { margin-right: calc(var(--lane) * -1); scrollbar-gutter: stable; }
+    .scroll:has(> .data.sticky)::-webkit-scrollbar-track { margin-top: 40px; }
+  }
+}
+/* Text is selectable only where nothing is clickable */
+button, label, a[href], [role="button"], [data-tab], .button, .link, .icon-button, .page-tabs, .segmented, .data.rows tbody tr, .data th[data-sort] { -webkit-user-select: none; user-select: none; }
+svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Helpers */
+.num { font-variant-numeric: tabular-nums; }
+.right { text-align: right; }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--text-faint); }
+.up { color: var(--success); }
+.down { color: var(--danger); }
+.code { font-weight: 600; color: var(--link); white-space: nowrap; }
+.sub { display: block; margin: 0; font-size: 12px; color: var(--text-faint); }
+.sub:empty { display: none; }
+.sub-title { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.empty { padding: 48px 16px; text-align: center; color: var(--text-faint); }
+
+/* The tone of a state, a bar and a counter. Text in a tone is darker than the fill, and lighter in the dark theme */
+.primary { --tone: var(--link); }
+.success { --tone: var(--success); }
+.danger { --tone: var(--danger); }
+.warning { --tone: var(--warning); }
+.info { --tone: var(--info); }
+.muted, .neutral { --tone: var(--text-faint); }
+
+/* Page. The class fill gives the page the height of the window, and lists scroll in their panels */
+.page { padding-bottom: max(12px, var(--page-bottom)); }
+.page.fill { display: flex; flex-direction: column; height: 100%; padding-bottom: 0; }
+.page.fill > .page-content { flex: 1; min-height: 0; }
+.page.fill > .page-content > * { height: 100%; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+
+/* Tabs of the page look like the tabs of the program. They stay in place while the page scrolls, and their shadow covers the margin above them.
+   scroll-padding keeps a field reached with the keyboard from hiding under them */
+html:has(.page-tabs) { scroll-padding-top: calc(var(--page-top) + 50px); }
+/* The bar reaches into the left margin, so the text of the first tab stands on the line of the content and of the program tabs.
+   A tab has its own space above the text, so the page starts 4px higher than with a field or a list at the top */
+html:has(.page-tabs) { --page-top: max(0px, calc(var(--vendo-page-top, 10px) - 4px)); }
+.page-tabs { --tab-padding: clamp(8px, var(--page-left), 12px); position: sticky; top: var(--page-top); z-index: 5; display: flex; align-items: flex-start; margin: 0 0 6px calc(-1 * min(var(--tab-padding), var(--page-left))); padding-bottom: 8px; box-shadow: 0 calc(var(--page-top) * -1) 0 var(--bg); background: linear-gradient(var(--line), var(--line)) 0 35px / 100% 1px no-repeat var(--bg); overflow-x: auto; scrollbar-width: none; container-type: scroll-state; }
+/* Fade of an edge with more tabs behind it. The browser tells if the bar can scroll there, so the fade never shows without a reason */
+.page-tabs::before, .page-tabs::after { content: ""; position: sticky; z-index: 1; flex: none; width: 48px; height: 35px; background: linear-gradient(to right, var(--bg), transparent); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.page-tabs::before { left: 0; margin-right: -48px; }
+.page-tabs::after { right: 0; margin-left: -48px; transform: scaleX(-1); }
+@container scroll-state(scrollable: left) { .page-tabs::before { opacity: 1; } }
+@container scroll-state(scrollable: right) { .page-tabs::after { opacity: 1; } }
+/* The scrollbar lies below the line of the tabs in a constant gap and shows under the pointer, because the fade already tells about more tabs */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    .page-tabs { padding-bottom: 0; overflow-x: scroll; scrollbar-width: auto; }
+    .page-tabs::-webkit-scrollbar { height: 8px; }
+    .page-tabs::-webkit-scrollbar-thumb { border: 0; border-bottom: 6px solid transparent; border-radius: 0; background-color: transparent; }
+    .page-tabs:hover::-webkit-scrollbar-thumb { background-color: var(--line-strong); }
+  }
+}
+.page-tabs button { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 36px; padding: 2px var(--tab-padding) 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tab); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.page-tabs button:hover { color: var(--text); }
+.page-tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
+
+/* Counter next to a tab, a heading or an item of a list */
+.count { display: inline-block; min-width: 18px; padding: 0 6px; border-radius: 9px; background: color-mix(in srgb, var(--tone, var(--text)) var(--tint), var(--surface)); font-size: 12px; font-weight: 500; line-height: 18px; color: color-mix(in srgb, var(--tone, var(--text)) 45%, var(--text)); text-align: center; }
+
+/* Grids: stack under each other, row in columns, split with a side panel. A line separates neighbouring panels */
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+.stack > * + :is(.panel, .row, .split) { padding-top: var(--gap); border-top: 1px solid var(--line-soft); }
+.row { display: grid; gap: var(--gap) calc(var(--gap) * 2); grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); }
+.row.cols-3 { --columns: 3; }
+.row.cols-4 { --columns: 4; }
+.row.wide-left { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.row.wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.split { position: relative; display: grid; gap: var(--gap) calc(var(--gap) * 2); grid-template-columns: minmax(0, 1fr) var(--side, 300px); align-items: start; }
+.row > .panel { position: relative; }
+.row > .panel::before, .split::before { content: none; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) * -1); width: 1px; background: var(--line-soft); }
+.split::before { content: ""; left: auto; right: calc(var(--side, 300px) + var(--gap)); }
+.row:not(.cols-3, .cols-4) > .panel:nth-child(even)::before { content: ""; }
+.row.cols-3 > .panel:not(:nth-child(3n + 1))::before, .row.cols-4 > .panel:not(:nth-child(4n + 1))::before { content: ""; }
+
+/* Panel: a part of the page without a frame and a background. Its title has a line like a group title on a card, and a table brings the line of its header */
+.panel { display: flex; flex-direction: column; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 4px 0; border-bottom: 1px solid var(--line-strong); }
+.panel-head:has(+ :is(.scroll, .table-scroll, .toolbar, .summary)) { border-bottom: 0; }
+.panel-head .meta { margin-left: auto; font-size: 12px; color: var(--text-faint); }
+.panel-body { padding: 12px 0; }
+.panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding: 8px 0; border-top: 1px solid var(--line); }
+/* A footer at the bottom of the window adds no padding, so the gap is the same as at the top. The edge would cut the focus ring */
+.page.fill .panel-foot:last-child { padding-bottom: 0; }
+.page.fill .panel-foot:last-child .input:focus { box-shadow: none; }
+.page.fill .panel-foot:last-child :focus-visible:not(.input) { outline-offset: -2px; }
+/* Below a list with a toolbar the footer starts where the text of the cells starts */
+.toolbar ~ .panel-foot { padding-left: 8px; padding-right: 8px; }
+.panel-foot > .meta { margin-right: auto; font-size: 12px; color: var(--text-faint); }
+.scroll { flex: 1; min-height: 0; overflow: auto; }
+.table-scroll { flex: 1; overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-soft); }
+
+/* Row of key figures. The negative margin puts the first column on the edge and hides its line, also after wrapping */
+.summary { --inset: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-left: calc(var(--inset) * -1); overflow: hidden; }
+.stack > * + .panel.summary { padding-top: 0; border-top: 0; background: linear-gradient(var(--line-soft), var(--line-soft)) var(--inset) 0 / 100% 1px no-repeat; }
+.figure { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px var(--inset); box-shadow: -1px -1px 0 var(--line-soft); }
+.figure-caption { font-size: 12px; font-weight: 500; color: var(--text-faint); }
+.figure-value { font-size: 20px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.figure-note { font-size: 12px; color: var(--text-faint); }
+.figure .meter { margin: 2px 0; }
+
+/* Row of fields over a list */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 10px; }
+.panel-head + .toolbar { padding-top: 4px; }
+.toolbar .search { flex: 1; min-width: 240px; }
+.toolbar .meta { margin-left: auto; font-size: 12px; color: var(--text-faint); }
+
+/* The switch looks like a Yes / No field on a card */
+.segmented { display: inline-flex; gap: 2px; max-width: 100%; height: 32px; padding: 3px; background: var(--field); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line-strong); overflow-x: auto; scrollbar-width: none; }
+.segmented button { flex: none; padding: 0 12px; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-soft); white-space: nowrap; cursor: pointer; }
+.segmented button:hover { background: var(--row-hover); }
+.segmented button.active { background: color-mix(in srgb, var(--text) 10%, var(--field)); color: var(--text); }
+
+/* A state or a feature as a badge in a tone, like in the lists of the program */
+.badge { display: inline-block; padding: 0 7px; border-radius: 9px; background: color-mix(in srgb, var(--tone, var(--text-faint)) var(--tint), transparent); color: color-mix(in srgb, var(--tone, var(--text)) 45%, var(--text)); font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+
+/* A change against an earlier period, only a text color */
+.delta { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Bar of a share, e.g. of a credit limit */
+.meter { display: flex; align-items: center; gap: 8px; }
+.meter .track { flex: 1; min-width: 36px; max-width: var(--track, 80px); height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.meter .track span { display: block; height: 100%; background: var(--tone, var(--primary)); }
+.meter b { min-width: 34px; font-size: 12px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.meter.full { --track: none; }
+
+/* Table like a list of the program: 36px rows and a 38px header. The header line is a background, because a border does not stick with its cell and a shadow leaves gaps between columns */
+.data { --edge: 0px; width: 100%; }
+.toolbar ~ :is(.scroll, .table-scroll) > .data { --edge: 8px; }
+.data th { padding: 9px 8px; background: linear-gradient(var(--line-strong), var(--line-strong)) bottom / 100% 1px no-repeat var(--surface); font-size: 13px; font-weight: 600; color: var(--text-soft); text-align: left; white-space: nowrap; }
+.data td { padding: 7px 8px; border-top: 1px solid var(--row-line, var(--line-soft)); white-space: nowrap; }
+/* The line belongs to the row below it. The first row has the header line above, and a selected row and the row under the pointer have no line on either side */
+.data tbody:first-of-type tr:first-child, .data tbody tr.selected, .data tbody tr.selected + tr, .data.rows tbody tr:not(.filler):hover, .data.rows tbody tr:not(.filler):hover + tr { --row-line: transparent; }
+.data th:first-child, .data td:first-child { padding-left: var(--edge); }
+.data th:last-child, .data td:last-child { padding-right: var(--edge); }
+.data th.right, .data td.right { text-align: right; }
+.data th.center { text-align: center; }
+.data tfoot td { border-top: 0; background: linear-gradient(var(--line-strong), var(--line-strong)) top / 100% 1px no-repeat var(--surface); font-weight: 600; }
+.data td.wrap { width: 100%; white-space: normal; }
+.data.sticky th { position: sticky; top: 0; z-index: 1; }
+.data.sticky tfoot td { position: sticky; bottom: 0; }
+.data.rows tbody tr { cursor: default; }
+.data.rows tbody tr:not(.selected):hover > td { background-color: var(--row-hover); }
+.data tbody tr.selected > td { background-color: var(--row-selected); }
+.data.rows tbody td:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.data.rows tbody td:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+/* Without a toolbar the highlight reaches past the text by --bleed, as far as the page has a margin */
+.data.rows tbody tr:hover > td:first-child { box-shadow: calc(var(--edge) - 8px) 0 0 var(--row-hover); }
+.data.rows tbody tr:hover > td:last-child { box-shadow: calc(8px - var(--edge)) 0 0 var(--row-hover); }
+.data.rows tbody tr.selected > td:first-child { box-shadow: calc(var(--edge) - 8px) 0 0 var(--row-selected); }
+.data.rows tbody tr.selected > td:last-child { box-shadow: calc(8px - var(--edge)) 0 0 var(--row-selected); }
+.table-scroll:not(.toolbar ~ *):has(> .data.rows) { margin-inline: calc(var(--bleed) * -1) calc(var(--bleed-end) * -1); padding-inline: var(--bleed) var(--bleed-end); }
+@media (min-width: 1001px) { .row > .panel:not(:last-child) { --bleed-end: var(--bleed); } }
+/* An empty row takes the free space, so the row of totals lies at the bottom of the panel */
+.table-scroll > .data, .scroll > .data { height: 100%; }
+.data tr.filler td { height: 100%; padding: 0; }
+.data.rows tbody tr.filler:hover > td { background: none; box-shadow: none; }
+
+/* List of items, e.g. events or tasks */
+.list { margin: 0; padding: 0; list-style: none; }
+.list > li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.list > li:last-child { border-bottom: 0; }
+.list .grow { flex: 1; min-width: 0; }
+.list .grow > b { font-weight: 600; }
+.list .end { flex: none; text-align: right; }
+
+/* Timeline: a time, a dot in the tone of the event and a description */
+.timeline { margin: 0; padding: 10px 0; list-style: none; }
+.timeline li { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding-bottom: 12px; }
+.timeline li::before { content: ""; position: absolute; left: 55px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--tone, var(--text-faint)); }
+.timeline li::after { content: ""; position: absolute; left: 58px; top: 18px; bottom: 0; width: 1px; background: var(--line); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:last-child::after { display: none; }
+.timeline time { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.timeline div { padding-left: 10px; }
+
+/* Pairs of a name and a value */
+.pairs { display: grid; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.pairs dt { font-size: 12px; font-weight: 500; color: var(--text-faint); }
+.pairs dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Messages of a data check */
+.checks { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 8px 0 12px; list-style: none; }
+.checks li { position: relative; padding-left: 16px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; }
+.checks li.error::before { background: var(--danger); }
+.checks li.warning::before { background: var(--warning); }
+.checks li.ok::before { background: var(--success); }
+
+/* Initials in a circle like the avatar of the program, in a neutral color */
+.mark { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--text) 9%, var(--surface)); font-size: 11px; font-weight: 600; color: var(--text-soft); }
+.mark.big { width: 44px; height: 44px; font-size: 15px; }
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label { font-size: 12px; font-weight: 500; line-height: 16px; color: var(--text-faint); }
+.field-error { font-size: 12px; color: var(--danger); }
+.field-hint { font-size: 12px; color: var(--text-faint); }
+.field-error:empty, .field-hint:empty { display: none; }
+.field.invalid :is(.input, .input-group) { border-color: var(--danger); }
+.field.invalid .field-hint { display: none; }
+.input { width: 100%; min-width: 0; height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background-color: var(--field); color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s; }
+.input:hover:not(:disabled) { border-color: color-mix(in srgb, var(--line-strong) 82%, var(--text)); }
+.input:focus { border-color: var(--link); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .2); }
+.input::placeholder { color: var(--text-faint); }
+.input:disabled { background-color: var(--surface-muted); color: var(--text-faint); opacity: 1; }
+textarea.input { height: auto; padding: 5px 12px; resize: vertical; }
+/* A select with its own arrow, the text does not run under it */
+select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; cursor: pointer; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.2L6 7.7l3.5-3.5' fill='none' stroke='%236b6f76' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center / 13px; }
+.search { position: relative; }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-faint); }
+.search .input { padding-left: 34px; }
+/* A field with buttons, e.g. × and …, or with a unit in a span: one common frame like in the program */
+.input-group { display: flex; align-items: stretch; min-width: 0; height: 32px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--field); transition: border-color .15s, box-shadow .15s; }
+.input-group:hover { border-color: color-mix(in srgb, var(--line-strong) 82%, var(--text)); }
+.input-group:focus-within { border-color: var(--link); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .2); }
+.input-group:is(:has(> .input:disabled), :has(> .input[readonly]):not(:has(> button:enabled))) { background: var(--surface-muted); }
+.input-group > .input, .input-group > .input:focus { flex: 1; width: auto; height: auto; border: 0; background-color: transparent; box-shadow: none; }
+.input-group > button { flex: none; min-width: 26px; margin: 3px 3px 3px 0; padding: 0 6px; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-faint); line-height: 1; cursor: pointer; }
+.input-group > button + button { margin-left: -1px; }
+.input-group > button:hover:not(:disabled) { background: var(--row-hover); color: var(--text); }
+.input-group > button:disabled { opacity: .5; cursor: default; }
+.input-group > span { display: inline-flex; align-items: center; flex: none; padding: 0 10px; border-left: 1px solid var(--line-strong); background: var(--surface-muted); color: var(--text-faint); }
+.input-group > span:first-child { border-left: 0; border-right: 1px solid var(--line-strong); border-radius: 7px 0 0 7px; }
+.input-group > span:last-child { border-radius: 0 7px 7px 0; }
+/* A value between a previous and a next button. The styles draw the arrows, because the sign ‹ sits lower in the font than digits */
+.stepper { display: inline-flex; align-items: stretch; height: 32px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--field); transition: border-color .15s, box-shadow .15s; }
+.stepper:hover { border-color: color-mix(in srgb, var(--line-strong) 82%, var(--text)); }
+.stepper:focus-within { border-color: var(--link); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .2); }
+.stepper > button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--text-faint); font-size: 0; cursor: pointer; }
+.stepper > button:hover:not(:disabled) { background: var(--row-hover); color: var(--text); }
+.stepper > button:disabled { opacity: .4; cursor: default; }
+.stepper > button::before { content: ""; width: 14px; height: 14px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M8.75 3.5L5.25 7l3.5 3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.stepper > button:last-child::before { transform: scaleX(-1); }
+.stepper > .input, .stepper > .input:focus { width: auto; height: auto; padding: 0 6px; border: 0; border-radius: var(--radius-small); background: none; box-shadow: none; text-align: center; text-align-last: center; }
+.stepper > select.input:hover:not(:disabled) { background: var(--row-hover); }
+.with-action { display: flex; gap: 8px; }
+.form-grid { display: grid; grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr)); gap: 12px 24px; align-items: start; }
+.form-grid .span-2 { grid-column: span 2; }
+.form-grid .span-3 { grid-column: span 3; }
+.form-grid .span-all { grid-column: 1 / -1; }
+.form-section { margin: 22px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.form-section:first-child { margin-top: 0; }
+/* A table brings the line of its header */
+.form-section:has(+ :is(table, .table-scroll)) { margin-bottom: 4px; padding-bottom: 0; border-bottom: 0; }
+
+/* Message over the content, a warning by default, and another color with the tone info, success or danger */
+.banner { padding: 8px 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--tone, var(--warning)) var(--tint), var(--surface)); }
+
+/* Buttons in the content. Commands of the page belong to the ribbon, these are for steps of a form */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--field); color: var(--text); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .12s, border-color .12s; }
+.button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--line-strong) 82%, var(--text)); background: var(--row-hover); }
+.button:disabled { opacity: .5; cursor: default; }
+.button.main { border-color: var(--primary); background: var(--primary); color: #fff; }
+.button.main:hover:not(:disabled) { border-color: transparent; background: color-mix(in srgb, var(--primary) 88%, #000); }
+.link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.icon-button { padding: 0 4px; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-faint); font-size: 18px; line-height: 1; cursor: pointer; }
+.icon-button:hover { background: var(--row-hover); color: var(--text); }
+
+/* Drop-down of a field */
+.menu { position: absolute; top: calc(100% + 4px); left: -1px; z-index: 70; min-width: calc(100% + 2px); max-height: min(420px, calc(100vh - 16px)); margin: 0; padding: 4px; overflow-y: auto; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.menu.up { top: auto; bottom: calc(100% + 4px); }
+.menu.end { left: auto; right: 0; }
+.menu-item { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: var(--radius-small); line-height: 20px; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.menu-item.active { background: var(--row-hover); outline: none; }
+.menu-item.selected { background: var(--row-selected); }
+.menu-group { padding: 8px 10px 2px; font-size: 12px; font-weight: 500; color: var(--text-faint); }
+
+/* Choice of a period, controls/period-picker.js: a stepper whose caption opens ready periods and dates */
+.period { position: relative; display: inline-block; }
+.period > .stepper { display: flex; }
+.stepper > .period-caption { flex: 1; width: auto; min-width: 132px; padding: 0 6px; color: var(--text); font-size: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stepper > .period-caption::before { content: none; }
+.period-menu { left: 0; width: 452px; min-width: 0; max-width: calc(100vw - 24px); padding: 8px; }
+.period-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.period-presets .menu-group { padding-top: 2px; }
+.period-presets hr { grid-column: 1 / -1; margin: 4px 2px; border: 0; border-top: 1px solid var(--line-soft); }
+.period-presets .short { display: none; }
+.period-presets .menu-item { border: 0; background: none; text-align: left; }
+.period-presets .menu-item:is(:hover, :focus-visible) { background: var(--row-hover); }
+.period-presets .menu-item.selected { background: var(--row-selected); }
+.period-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; padding: 8px 2px 2px; border-top: 1px solid var(--line-soft); }
+.period-dates .input { padding: 0 0 0 10px; }
+.period-dates .input-group { position: relative; }
+.period-dates .calendar::before { content: ""; display: block; width: 14px; height: 14px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.75 3h10.5v9.25H1.75zM1.75 5.75h10.5M4.5 1.5V4M9.5 1.5V4' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.period-dates [data-picker] { position: absolute; inset: auto 0 0 auto; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+
+/* List, controls/list.js: sorting, rows to tick, another record under Ctrl and loading */
+.data th[aria-sort]::after { margin-left: 4px; color: var(--link); }
+.data th[aria-sort="ascending"]::after { content: "↑"; }
+.data th[aria-sort="descending"]::after { content: "↓"; }
+.data.rows tbody tr:focus-visible { outline: none; }
+.ctrl-down [data-rel] { color: var(--link); text-decoration: underline; cursor: pointer; }
+.data .check-cell { width: 34px; text-align: left; }
+.data .check-cell input, .check input { width: 16px; height: 16px; margin: 0; vertical-align: middle; cursor: pointer; }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+
+/* Loading: a circle of its own, or over a list whose element has the class loading */
+.spinner { display: inline-block; width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite; }
+.spinner.small { width: 16px; height: 16px; border-width: 2px; }
+.loading { position: relative; }
+.loading > * { opacity: .45; pointer-events: none; }
+.loading::after { content: ""; position: absolute; top: 96px; left: calc(50% - 14px); width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner, .loading::after { animation-duration: 2s; } }
+
+/* Pages of a list in the footer of a panel, controls/pager.js */
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pager .meta { margin-right: auto; font-size: 12px; color: var(--text-faint); }
+.pager .page-size { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-faint); }
+.pager .page-size .input { width: 72px; height: 28px; font-size: 13px; }
+.pager .pages { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -7px; color: var(--text-faint); }
+.page-button { min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-soft); font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.page-button:hover:not(:disabled) { background: var(--row-hover); color: var(--text); }
+.page-button[aria-current] { background: var(--row-selected); color: var(--text); font-weight: 600; }
+.page-button:disabled { opacity: .4; cursor: default; }
+.page-button:is(.previous, .next)::before { content: ""; display: block; width: 14px; height: 14px; margin: auto; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M8.75 3.5L5.25 7l3.5 3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.page-button.next::before { transform: scaleX(-1); }
+
+/* Small window in the page, controls/dialog.js */
+.dialog { width: 400px; max-width: calc(100vw - 32px); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.dialog::backdrop { background: rgba(16, 24, 40, .4); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 0 20px; }
+.dialog-head .icon-button { width: 28px; height: 28px; }
+.dialog-body { display: flex; flex-direction: column; gap: 14px; padding: 12px 20px 16px; }
+.dialog-body .segmented { display: flex; }
+.dialog-body .segmented button { flex: 1; }
+.dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line-soft); }
+
+/* Printout, controls/print.js: only the table stays on the page */
+#print-root { display: none; }
+@media print {
+  html, body { height: auto; padding: 0; background: #fff; }
+  body > :not(#print-root) { display: none !important; }
+  #print-root { display: block; font: 8.5pt/1.35 "Segoe UI", Arial, sans-serif; color: #000; }
+  #print-root h1 { font-size: 13pt; }
+  #print-root p { margin: 3px 0 8px; color: #444; }
+  #print-root table { width: 100%; }
+  #print-root th { padding: 4px 6px; border-bottom: 1.5px solid #000; text-align: left; white-space: nowrap; }
+  #print-root td { padding: 3px 6px; border-bottom: .5px solid #bbb; vertical-align: top; }
+  #print-root tr { break-inside: avoid; }
+  #print-root .right { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #print-root .total td { border-top: 1.5px solid #000; border-bottom: 0; font-weight: 700; }
+}
+
+/* Tablet and narrow window */
+@media (max-width: 1000px) {
+  .row, .row.cols-3, .row.cols-4 { --columns: 2; }
+  .row.wide-left, .row.wide-right, .split { grid-template-columns: minmax(0, 1fr); }
+  .row:is(.wide-left, .wide-right) > .panel::before, .split::before { content: none; }
+  .row:is(.wide-left, .wide-right) > * + .panel, .split > * + .panel { padding-top: var(--gap); border-top: 1px solid var(--line-soft); }
+  .row:is(.cols-3, .cols-4) > .panel:nth-child(odd)::before { content: none; }
+  .row:is(.cols-3, .cols-4) > .panel:nth-child(even)::before { content: ""; }
+  .form-grid { --columns: 2; }
+  .form-grid .span-3 { grid-column: 1 / -1; }
+  .hide-md { display: none; }
+}
+
+/* Phone: one column, the page scrolls as a whole */
+@media (max-width: 700px) {
+  :root { --gap: 12px; }
+  :root, html[data-window-id] {
+    --page-top: var(--vendo-page-top, 6px);
+    --page-right: var(--vendo-page-right, 8px);
+    --page-bottom: var(--vendo-page-bottom, 6px);
+    --page-left: var(--vendo-page-left, 8px);
+  }
+  .page.fill .scroll { margin-right: 0; scrollbar-gutter: auto; }
+  .page, .page.fill { padding-bottom: max(8px, var(--page-bottom)); }
+  .page.fill { height: auto; }
+  .page.fill > .page-content > * { height: auto; }
+  .row, .row.cols-3, .row.cols-4 { grid-template-columns: minmax(0, 1fr); }
+  .row > .panel:nth-child(n)::before { content: none; }
+  .row > * + .panel { padding-top: var(--gap); border-top: 1px solid var(--line-soft); }
+  .summary { --inset: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure-value { font-size: 17px; }
+  .toolbar .search { flex: none; width: 100%; }
+  .toolbar .meta { margin-left: 0; }
+  .form-grid { --columns: 1; }
+  .form-grid .span-2, .form-grid .span-3 { grid-column: auto; }
+  .hide-sm { display: none; }
+  .data td .sub { white-space: normal; }
+  /* A cards table shows each row as a card and takes the labels from the data-label attribute of the cells */
+  .data.cards :is(thead, tr.filler) { display: none; }
+  .data.cards, .data.cards tbody, .data.cards tfoot { display: block; }
+  .data.cards tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 10px max(4px, var(--edge)); border-bottom: 1px solid var(--line); }
+  .data.cards tfoot tr:last-child { border-bottom: 0; }
+  .data.cards td { padding: 0; border: 0; white-space: normal; background-image: none; }
+  .data.cards td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--text-faint); }
+  .data.cards td.span-all { grid-column: 1 / -1; }
+  .data.cards td.right { text-align: left; }
+  .data.cards tr:has(> td.corner) { position: relative; padding-right: 40px; }
+  .data.cards td.corner { position: absolute; top: 8px; right: 8px; }
+  /* The whole card is highlighted, not its cells */
+  .data.cards tbody tr:nth-child(n) > td:nth-child(n) { background-color: transparent; box-shadow: none; }
+  .data.cards.rows tbody tr:not(.filler, .selected):hover { background: var(--row-hover); }
+  .data.cards tbody tr.selected:nth-child(n) { background: var(--row-selected); }
+
+  .period { width: 100%; }
+  .menu-item { padding-top: 9px; padding-bottom: 9px; }
+  .period-menu { width: 100%; }
+  .period-presets .menu-item { padding: 6px 4px 6px 8px; white-space: normal; }
+  .period-presets .menu-group { padding-left: 8px; }
+  .period-presets .long { display: none; }
+  .period-presets .short { display: inline; }
+  .dialog { width: 100%; max-width: none; margin: auto 0 0; border: 0; border-radius: 14px 14px 0 0; }
+  .dialog-foot .button { flex: 1; height: 40px; }
+}

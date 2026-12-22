@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { addonsLibrary, addonsMinCss } from './addons.mjs';
 import { readText } from './sheets.mjs';
 import { createThemeBuilder, distFiles, readTheme, root } from './theme.mjs';
 
@@ -21,3 +22,7 @@ for (const [name, text] of Object.entries(distFiles(builder, theme, version))) {
     const brotli = zlib.brotliCompressSync(text).length;
     console.log(`dist/css/${name}: ${Buffer.byteLength(text)} B, gzip ${gzip} B, brotli ${brotli} B`);
 }
+
+const addonsCss = addonsMinCss();
+fs.writeFileSync(path.join(addonsLibrary, 'min.css'), addonsCss);
+console.log(`addons/lib/min.css: ${Buffer.byteLength(addonsCss)} B, gzip ${zlib.gzipSync(addonsCss, { level: 9 }).length} B`);

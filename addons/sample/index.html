@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!--
+  Sample page of add-on styles, every class of lib/theme.css and every control of lib/controls.
+  npm run sample opens it. Address parameters: tab=list | elements | card, theme=light | dark, css=min for min.css.
+-->
+<html lang="pl" data-page-id="sample" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style dodatków</title>
+<script>
+  const parameters = new URLSearchParams(location.search);
+  document.documentElement.dataset.bsTheme = parameters.get('theme') === 'dark' ? 'dark' : 'light';
+  document.write(`<link rel="stylesheet" href="../lib/${parameters.get('css') === 'min' ? 'min' : 'theme'}.css">`);
+  // The program gives this object to a page
+  window.vendo ??= { ui: { open: async link => console.log('open', link), message: async text => console.log('message', text) } };
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="sample.js"></script>
+</body>
+</html>

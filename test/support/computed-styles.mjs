@@ -55,7 +55,7 @@ export async function openMockBrowser() {
 }
 
 // Runs in the page: one entry per element and pseudo-element, with every standard computed property
-async function collectStyles(rootAttributes) {
+export async function collectStyles(rootAttributes) {
     for (const [name, value] of Object.entries(rootAttributes))
         document.documentElement.setAttribute(name, value);
 

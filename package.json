@@ -11,6 +11,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "start": "node configurator/server.mjs",
+    "sample": "node build/addons.mjs",
     "test": "node --test \"test/**/*.test.mjs\""
   },
   "engines": {
