@@ -546,7 +546,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li > button {
   display: var(--p-wtab-x-d, inline-block); align-items: var(--p-wtab-x-c, normal); justify-content: var(--p-wtab-x-c, normal);
   width: var(--p-wtab-x-w, auto); height: var(--p-wtab-x-w, auto); margin-left: var(--p-wtab-x-ml, 6px); padding: var(--p-wtab-x-pad, 5px); }
-  /* no radius: the × radius comes from framework variables, a fallback here would change the default theme */
+  /* no radius: the × radius comes from framework variables, a fallback here would change the pill tabs */
 /* Pill track and pills: every tab bar except the main window */
 .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {   /* + W6, :where adds no specificity */
   /* --p-tor-*, --p-pill-hover-bg: setting `tab-strips`, a full-width bar with a line below, W6 */

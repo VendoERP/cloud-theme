@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
-import { root } from '../build/theme.mjs';
+import { createThemeBuilder, readTheme, root } from '../build/theme.mjs';
 import { compareStyles, openMockBrowser, Pages } from './support/computed-styles.mjs';
 
-// TagBites 0.1.97 from the CDN with the rest of an approved build: the default theme with and without mesh
+// TagBites 0.1.97 from the CDN with the rest of an approved build: the default theme and the old one
 const reference = name => fs.readFileSync(path.join(root, 'test', 'fixtures', 'reference', name), 'utf8');
 const referenceTheme = name => ({ framework: reference('tagbites-0.1.97.css'), theme: reference(name) });
 const dist = name => ({ theme: fs.readFileSync(path.join(root, 'dist', 'css', name), 'utf8') });
@@ -13,6 +13,7 @@ const MeshOff = { 'data-vendo-mesh': 'off' };
 
 describe('computed styles', () => {
     let browser;
+    const old = { theme: createThemeBuilder().css(readTheme('old')) };
 
     before(async () => browser = await openMockBrowser());
     after(async () => await browser?.close());
@@ -25,8 +26,11 @@ describe('computed styles', () => {
                 assertSameStyles(await browser.computedStyles(referenceTheme('default.css'), page), await browser.computedStyles(dist(file), page)));
 
             test(`${file} with mesh off looks like its approved reference: ${name}`, async () =>
-                assertSameStyles(await browser.computedStyles(referenceTheme('default-mesh-off.css'), page), await browser.computedStyles(dist(file), page, MeshOff)));
+                assertSameStyles(await browser.computedStyles(referenceTheme('default.css'), page), await browser.computedStyles(dist(file), page, MeshOff)));
         }
+
+        test(`themes/old.json looks like its approved reference: ${name}`, async () =>
+            assertSameStyles(await browser.computedStyles(referenceTheme('old.css'), page), await browser.computedStyles(old, page)));
     }
 });
 

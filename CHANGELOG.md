@@ -6,13 +6,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
-- Setting `filters-animation` = `none` shows the filters next to a list at once, without the slide from the left that also plays on every return to the tab of the list. The taste theme uses `none`.
+- Setting `filters-animation` = `none` shows the filters next to a list at once, without the slide from the left that also plays on every return to the tab of the list. The default theme uses `none`.
 
 ### Changed
 
 - A list on the phone has the column titles and the bold text of the desktop, e.g. `Temat` instead of `TEMAT`, and a wide list such as Zadania looks like on the desktop.
-- The taste theme uses the Cosmo palette, `palette` = `cosmo`, instead of Fluent.
-- The taste theme shows the ribbon icons in their own colors, with `ribbon-icons` = `standard`.
+- The default theme and `dist` have the flat look of the former `themes/taste.json`, with the Cosmo palette and the ribbon icons in their own colors. The previous default look is `themes/old.json`.
 - The classic theme `themes/classic.json` is removed.
 - With `panels` = `flat`, the panel next to the calendar has no frame. A person is a title like in the filters, and lines only separate the rows and the persons.
 - With `section-titles` = `heading`, the group titles in the filters next to a list or the calendar are 14 px without a line, instead of 16 px with a line like in a form.
