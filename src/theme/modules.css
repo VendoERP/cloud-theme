@@ -245,22 +245,19 @@ circle[r="70"] {                                                                
 }
 
 /* Page of an add-on that lays out its own margins. AddonApi.js of VendoStandard sets data-page-edge on its iframe
-   and passes --p-addon-* to the page, so every margin of these pages is set here. A place without the variables keeps the margins of the page.
-   In a tab of the main window the pane takes the window padding on the right and the page gives it back, because the scrollbar of the page
-   can lie only inside the iframe. The rest of the margins comes from the pane, 4 px at the top is the gap above a list search. */
+   and passes --p-addon-* to the page, so every margin of these pages is set here. A place without the variables keeps the margins of the page. */
 @media (min-width: 768px) {
-  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe[data-page-edge]) {
-    --p-addon-top: 4px;  --p-addon-right: var(--p-pad);  --p-addon-bottom: 0px;  --p-addon-left: 0px;
-    margin-right: calc(-1 * var(--p-pad)); }
   :is(.tw-window, .tw-modal) > .page > section > iframe[data-page-edge] {   /* window of an add-on, in line with the window title */
     --p-addon-top: 12px;  --p-addon-right: 20px;  --p-addon-bottom: 16px;  --p-addon-left: 20px; }
 }
 
-/* Any other page in a tab of the main window has margins of its own, 12 px in an add-on with the shared styles before 0.2.
-   It keeps 4 px here, because the 16 px of a list alone would come on top of them. */
+/* Page in a tab of the main window: 4 px of the pane + 12 px of the page put its content on the line of the tab text. The 12 px lie inside
+   the iframe, because the tabs of the page start there and its scrollbar takes the right side. A page with older shared styles has 12 px of its own.
+   Above and below the pane has the space already, 4 px at the top is the gap above a list search. */
 @container style(--p-flat: 1) {
   @media (min-width: 768px) {
-    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe.td-webview:only-child:not([data-page-edge])) { padding-inline: 4px; } }
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe.td-webview:only-child) { padding-inline: 4px;
+      --p-addon-top: 4px;  --p-addon-right: 12px;  --p-addon-bottom: 0px;  --p-addon-left: 12px; } }
 }
 
 /* Map in a panel. The stylesheet inside the iframe clips the corners */

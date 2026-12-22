@@ -419,11 +419,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   }
   /* Desktop only: below 768 px the phone layout keeps its own 16 px margins, see the phone block below */
   @media (min-width: 768px) {
+    /* The bar of the main window without the 4 px margin of its first tab. A clip moves no tab, and the margin on the right keeps the last tab whole. */
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul { margin-right: 16px; clip-path: inset(0 0 0 4px); }
     /* Panels in the main window: the tabs start like the main window tabs, 10 px below the line above them.
        The window pane padding gives the 10 px above the top panels, 1 px makes up for the framework pulling the workspace 1 px up.
        The 18 px splitter between stacked panels, with its line at 8 px, gives the 9 px + 1 px below the line. */
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {
       :is(.tc-workspace-it, .tc-workspace) > .tc-tabs { --p-tor-x: 4px; --p-tor-top: 1px; }
+      /* Every tab bar and its line start at one place, 12 px before the text, and end where the content ends */
+      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > header, > .tc-tabs.tf-noborder > header {
+        margin-right: calc(var(--p-tor-x, 10px) + 12px); max-width: calc(100% - 2 * var(--p-tor-x, 10px) - 12px); }
       .tc-workspace-sp-v { --p-sp-v: 18px; background-position: 0 8px; }   /* W1 */
       /* Panels collapsed into one tab bar, mini mode up to 1360 px: plain tabs with a framed pane, made to look like one panel + W1 */
       .tc-workspace > .tc-tabs { border: 1px solid transparent; border-radius: 0; box-shadow: none;

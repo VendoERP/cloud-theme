@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The tabs inside an add-on page with the shared styles 0.2 stand on the line of the tab text of the main window, like the tabs of the program.
+
+- With `panels` = `flat`, the lines under the tabs of the main window and under the tabs inside a page start at one place and end where the content ends. Before, the line of the main window started 4 px further left, and both reached further right than the content.
+
+### Fixed
+
+- With `panels` = `standard`, an add-on page with the shared styles 0.2 keeps its side margins. Before, its content touched the edges of the tab.
+
 ## [0.1.8] - 2026-12-22
 
 ### Added
