@@ -1129,7 +1129,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tw-window.v-card .tn-ribbon > header { min-height: var(--p-bar-h, 38px); max-height: var(--p-bar-h, 38px); }
 
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {
   align-self: center; margin: var(--p-wt-m, 0 auto); padding: var(--p-wt-pad, 3px 14px); max-width: var(--p-wt-maxw, 60%);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   border: var(--p-wt-bw, 1px) solid var(--p-wt-bd, var(--p-border)); border-radius: var(--p-wt-r, var(--p-r-pop)); background: var(--p-wt-bg, var(--p-surface-2));
@@ -1202,6 +1202,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 &[data-bs-theme=dark] .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs:hover {
   box-shadow: var(--p-wtabs-glow, 0px 0px 10px 0px rgb(53, 53, 53)); }
 
+.tw-window > .page > section > .tc-tabs > section:first-child { max-height: none; }
+
 @container style(--p-tabs-line: 1) {
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header { --p-tl-h: var(--p-wtab-h, 40px); }
   .tc.tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
@@ -1247,11 +1249,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       .tc-workspace-sp-v { --p-sp-v: 18px; background-position: 0 8px; }
 
       .tc-workspace > .tc-tabs { border: 1px solid transparent; border-radius: 0; box-shadow: none;
-        > section { margin-top: 0; border: 0; border-radius: 0; }
-        > section:has(> .td:only-child) { padding: var(--p-list-pane-pt, 10px) var(--p-tor-x, 10px) 0;
-          > .td:only-child { margin: 0; } } }
+        > section { margin-top: 0; border: 0; border-radius: 0; } }
 
-      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .tl-stack) { padding-inline: var(--p-tor-x, 10px);
+      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .td:only-child) { padding: var(--p-list-pane-pt, 10px) calc(var(--p-tor-x, 10px) + 12px) 0;
+        > .td:only-child { margin: 0; } }
+      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .tl-stack) { padding-inline: calc(var(--p-tor-x, 10px) + 12px);
         > .tl-stack > div > :is(.td, .te, .tl-formgroup) { margin-inline: 0; } }
     }
 
@@ -1264,11 +1266,14 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       &:has(> .tl-stack, > .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid)) { padding-inline: 4px; }
       &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) { --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); }
 
-      &:has(> .td:only-child) { padding-inline: 4px; > .td:only-child { margin: 0; } }
+      &:has(> .td:only-child) { padding-inline: 16px; > .td:only-child { margin: 0; } }
 
-      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px;
-        > .td-datagrid { margin-left: 0; }
-        &:last-child { max-width: none; margin-right: -6px; > .td-datagrid { margin-right: 0; } } }
+      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px; }
+      &, > .tc-tabs.tf-noborder > section {
+        > .tl-split, > .tl-grid.v-list > .row > div > .tl-split {
+          > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px; } }
+        > .tl-split, > .tl-grid.v-list > .row > div:last-child > .tl-split {
+          > .tl-split-panel:last-child:has(> .td-datagrid) { max-width: none; margin-right: -6px; } } }
     }
   }
 
@@ -1291,9 +1296,26 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     }
   }
 
+  @media (min-width: 768px) {
+    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+      > section > .tl-grid { width: calc(100cqi - 20px);
+        > .row > * > .tl-formgroup > .tl-grid { margin-inline: -12px; }
+        > .row > * > .tc-tabs { --p-tor-x: 0px; > section { padding-inline: 0; } } } }
+  }
+  @media (max-width: 767.98px) {
+    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+      > section:has(> .tl-grid) { padding: 6px 16px 0; --p-fade-pad: 6px; }
+      > section > .tl-grid { width: calc(100cqi - 32px);
+        > .row > * > .tl-formgroup { margin-inline: 0; > .tl-grid { margin-inline: -12px; } }
+        > .row > * > .tc-tabs { --p-tor-x: -12px;
+          > header { margin-inline: var(--p-tor-x); }
+          > section { margin-inline: -4px; padding: 8px 4px 0; } } } }
+  }
+
   @media (max-width: 767.98px) {
     :is(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)),
-      .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child)) {
+      .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child),
+      .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tc-tabs > section) {
 
       .td-datagrid.tf-fill { margin-top: 0;
         > header > .te-search { margin-inline: 4px; max-width: calc(100% - 8px); }
@@ -1316,7 +1338,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { container-type: inline-size; }
   @media (min-width: 768px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup) > :is(.tl-stack, .tl-grid) { width: calc(100cqi - 10px); }
-    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 8px); }
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 32px); }
     .tw-window.v-card :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 20px); }
   }
   @media (max-width: 767.98px) {
@@ -1414,6 +1436,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 }
 
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
+
+@container style(--p-flat: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tl-formgroup:has(> .tl-grid .tp-label) > .tp-label {
+    top: 0; width: auto; max-width: none; height: auto; margin: 0 0 4px; padding-bottom: var(--p-grp-pb); border-bottom: 1px solid var(--p-gh-line, var(--p-grp-line));
+    color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
+}
 
 .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
   --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
@@ -2331,7 +2359,7 @@ html:not(#cloud-theme-off) {
 .tn-ribbon > header > button, :is(.tw-window, .tw-modal) > .page > header > button,
 .tn-ribbon > header .tn-toolbox button, :is(.tw-window, .tw-modal) > .page > header .tn-toolbox button { background-color: var(--p-bar-bg) !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {
   flex: var(--p-wt-flex, 0 1 auto) !important; color: var(--p-wt-fg, var(--p-text)) !important; font-weight: 600 !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child > button,
 :is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child > button { justify-content: center !important; }

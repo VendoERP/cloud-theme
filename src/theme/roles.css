@@ -427,11 +427,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       .tc-workspace-sp-v { --p-sp-v: 18px; background-position: 0 8px; }   /* W1 */
       /* Panels collapsed into one tab bar, mini mode up to 1360 px: plain tabs with a framed pane, made to look like one panel + W1 */
       .tc-workspace > .tc-tabs { border: 1px solid transparent; border-radius: 0; box-shadow: none;
-        > section { margin-top: 0; border: 0; border-radius: 0; }
-        > section:has(> .td:only-child) { padding: var(--p-list-pane-pt, 10px) var(--p-tor-x, 10px) 0;
-          > .td:only-child { margin: 0; } } }
-      /* A form in a panel: lists and fields start at the tab bar edge like a list alone, without the 12 px form indent of the framework */
-      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .tl-stack) { padding-inline: var(--p-tor-x, 10px);
+        > section { margin-top: 0; border: 0; border-radius: 0; } }
+      /* A list or a form in a panel: on the line of the tab text, 12 px inside the tab bar */
+      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .td:only-child) { padding: var(--p-list-pane-pt, 10px) calc(var(--p-tor-x, 10px) + 12px) 0;
+        > .td:only-child { margin: 0; } }
+      :is(.tc-workspace-it, .tc-workspace) > .tc-tabs > section:has(> .tl-stack) { padding-inline: calc(var(--p-tor-x, 10px) + 12px);
         > .tl-stack > div > :is(.td, .te, .tl-formgroup) { margin-inline: 0; } }
     }
     /* Main window form or lists side by side, e.g. O aplikacji, Klient poczty, Chat: the content lines up with the tab text,
@@ -446,14 +446,17 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       &:has(> .tl-grid > .row > * > .td-datagrid.tf-fill) { --p-pane-pb-cut: 10px; }   /* lists side by side keep 4 px below them, fw: height 100% - 8px */
       &:has(> .tl-stack, > .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid)) { padding-inline: 4px; }
       &:has(> .tl-grid > .row > * > :is(.tl-formgroup, .td-datagrid), > .tl-stack > * > .tl-formgroup) { --p-pane-pt-form: calc(var(--p-pane-pt, 4px) - 4px); }
-      /* A list alone, e.g. Plany emisyjne: from the tab bar edge like a list alone in a panel. The framework pulls it 1 px onto the frame. */
-      &:has(> .td:only-child) { padding-inline: 4px; > .td:only-child { margin: 0; } }
-      /* A document list without filters, e.g. Akceptacja or Zdarzenia with the filters hidden, the same: the split panel moves 6 px
-         out of the 10 px pane padding and the list drops the 12 px framework margin. A negative list margin would be cut by the panel.
-         Alone in the split, without the preview card, it does the same on the right. */
-      > .tl-grid.v-list > .row > div > .tl-split > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px;
-        > .td-datagrid { margin-left: 0; }
-        &:last-child { max-width: none; margin-right: -6px; > .td-datagrid { margin-right: 0; } } }
+      /* A list alone, e.g. Plany emisyjne: on the line of the tab text too. The framework pulls it 1 px onto the frame. */
+      &:has(> .td:only-child) { padding-inline: 16px; > .td:only-child { margin: 0; } }
+      /* A document list or a report, with and without filters, the same: the split panel moves 6 px out of the 10 px pane padding,
+         and the list has its 12 px framework margin. Next to the preview card the list keeps its right side.
+         Document kinds, e.g. FV | PR | ZA, stand on the same line with their list below. */
+      > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: 4px; }
+      &, > .tc-tabs.tf-noborder > section {
+        > .tl-split, > .tl-grid.v-list > .row > div > .tl-split {
+          > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px; } }
+        > .tl-split, > .tl-grid.v-list > .row > div:last-child > .tl-split {
+          > .tl-split-panel:last-child:has(> .td-datagrid) { max-width: none; margin-right: -6px; } } }
     }
   }
   /* Phone and narrow window below 768 px: one left line 16 px from the window edge for the tab text and the content (+ W26).
@@ -524,7 +527,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { container-type: inline-size; }
   @media (min-width: 768px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid > .row > * > .tl-formgroup) > :is(.tl-stack, .tl-grid) { width: calc(100cqi - 10px); }   /* + the 1 px pane border */
-    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 8px); }
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 32px); }
     .tw-window.v-card :is(.tc-workspace, .tc-workspace-it) > .tc-tabs > section > .tl-stack { width: calc(100cqi - 20px); }
   }
   @media (max-width: 767.98px) {
