@@ -40,6 +40,7 @@ All notable changes to this project are documented in this file. The format foll
 - With `panels` = `flat`, the empty corner of the calendar above the hours has no lines.
 - The lines between the days in the calendar header and in the hours below meet at every window width. Before, they could stand 1 px apart.
 - With `panels` = `flat`, a window with a form and lists in one pane, such as Wersja, has its title, fields, tabs and lists on one line with even side margins. The name of the field group is a title instead of a field label.
+- The title of a window such as Wersja looks like the title of a card window. Before, it was gray and not bold in light mode.
 - A window with one pane and no tab bar fills its height. Before, 36 px at the bottom stayed empty.
 - The info on the calendar background, such as Niedostępny, is plain text in a softer color. Before, it had the border and the text color of an event.
 - A form pane of a card window keeps its fades at the edges after a visit to the Chat, Mapa or Oś czasu tab. Before, every tab of the card lost them, and with a hidden scrollbar nothing showed that the form goes on.

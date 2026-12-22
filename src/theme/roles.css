@@ -292,7 +292,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 /* Title of a card window, modal and page window: a centered badge, setting `window-title` picks its colors.
    Setting `top-bar` turns it into plain left-aligned text as in the framework, --p-wt-flex is in W3. */
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {                  /* + W3 */
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {                  /* + W3 */
   align-self: center; margin: var(--p-wt-m, 0 auto); padding: var(--p-wt-pad, 3px 14px); max-width: var(--p-wt-maxw, 60%);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   border: var(--p-wt-bw, 1px) solid var(--p-wt-bd, var(--p-border)); border-radius: var(--p-wt-r, var(--p-r-pop)); background: var(--p-wt-bg, var(--p-surface-2));

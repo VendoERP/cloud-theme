@@ -25,7 +25,7 @@ html:not(#cloud-theme-off) {
 .tn-ribbon > header > button, :is(.tw-window, .tw-modal) > .page > header > button,
 .tn-ribbon > header .tn-toolbox button, :is(.tw-window, .tw-modal) > .page > header .tn-toolbox button { background-color: var(--p-bar-bg) !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {   /* Setting `top-bar`: --p-wt-flex makes the title grow like .flex-fill */
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {   /* Setting `top-bar`: --p-wt-flex makes the title grow like .flex-fill */
   flex: var(--p-wt-flex, 0 1 auto) !important; color: var(--p-wt-fg, var(--p-text)) !important; font-weight: 600 !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child > button,
 :is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child > button { justify-content: center !important; }

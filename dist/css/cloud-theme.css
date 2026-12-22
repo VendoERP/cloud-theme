@@ -19020,7 +19020,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tw-window.v-card .tn-ribbon > header { min-height: var(--p-bar-h, 38px); max-height: var(--p-bar-h, 38px); }
 
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {
   align-self: center; margin: var(--p-wt-m, 0 auto); padding: var(--p-wt-pad, 3px 14px); max-width: var(--p-wt-maxw, 60%);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   border: var(--p-wt-bw, 1px) solid var(--p-wt-bd, var(--p-border)); border-radius: var(--p-wt-r, var(--p-r-pop)); background: var(--p-wt-bg, var(--p-surface-2));
@@ -20247,7 +20247,7 @@ html:not(#cloud-theme-off) {
 .tn-ribbon > header > button, :is(.tw-window, .tw-modal) > .page > header > button,
 .tn-ribbon > header .tn-toolbox button, :is(.tw-window, .tw-modal) > .page > header .tn-toolbox button { background-color: var(--p-bar-bg) !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > span.flex-fill,
-:is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > span.flex-fill {
+:is(.tw-window, .tw-modal) .tn-ribbon > header > span.flex-fill {
   flex: var(--p-wt-flex, 0 1 auto) !important; color: var(--p-wt-fg, var(--p-text)) !important; font-weight: 600 !important; }
 :is(.tw-window.v-card, .tw-modal, app > div > .tw-window:not(.v-card, .position-absolute)) > .page > header > .tn-toolbox:last-child > button,
 :is(.tw-window.v-card, .tw-modal) .tn-ribbon > header > .tn-toolbox:last-child > button { justify-content: center !important; }
