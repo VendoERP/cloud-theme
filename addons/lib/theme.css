@@ -444,14 +444,19 @@ select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; c
 .data .check-cell input, .check input { margin: 0; vertical-align: middle; cursor: pointer; }
 .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 
-/* Loading: a circle of its own, or over a list whose element has the class loading */
-.spinner { display: inline-block; width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite; }
+/* Loading: a circle of its own, or over a list whose element has the class loading. A delay keeps a fast page from flashing */
+.spinner { display: inline-block; width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite, appear .2s .3s backwards; }
 .spinner.small { width: 16px; height: 16px; border-width: 2px; }
 .loading { position: relative; }
-.loading > * { opacity: .45; pointer-events: none; }
-.loading::after { content: ""; position: absolute; top: 96px; left: calc(50% - 14px); width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite; }
+.loading > * { pointer-events: none; animation: dim .2s .3s forwards; }
+.loading::after, .scroll.loading::before { content: ""; position: absolute; top: 96px; left: calc(50% - 14px); width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--link); border-radius: 50%; animation: spin .8s linear infinite, appear .2s .3s backwards; }
+/* In a list that scrolls the circle stays in the visible part, and it takes no room */
+.scroll.loading::after { content: none; }
+.scroll.loading::before { position: sticky; z-index: 2; display: block; margin-bottom: -28px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner, .loading::after { animation-duration: 2s; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes dim { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .loading::after, .scroll.loading::before { animation-duration: 2s, .2s; } }
 
 /* Pages of a list in the footer of a panel, controls/pager.js */
 .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }

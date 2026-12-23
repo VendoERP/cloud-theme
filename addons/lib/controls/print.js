@@ -1,6 +1,6 @@
 // Printout of a list on A4: a window with the number of rows and the orientation, then the print window of the browser.
 // The table header repeats on every page, and the margins have the title, the range, the date and the page number.
-import { escapeHtml } from './common.js';
+import { escapeHtml, formatDay } from './common.js';
 import { showDialog } from './dialog.js';
 
 /** The result is { count, orientation, onlySelected }, or null after a cancel. count is null for all rows. */
@@ -76,10 +76,11 @@ export function printTable({ title, range = '', details = [], columns, rows, tot
         </table>`;
     const style = document.createElement('style');
     style.id = 'print-style';
+    const now = new Date();
     const margin = (place, content) => `@${place} { content: ${content}; font: 8pt "Segoe UI", Arial, sans-serif; color: #555; }`;
     style.textContent = `@page { size: A4 ${orientation}; margin: 14mm 10mm;
         ${margin('top-left', cssString(title))} ${margin('top-right', cssString(range))}
-        ${margin('bottom-left', cssString(`Wydrukowano ${new Date().toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })}`))}
+        ${margin('bottom-left', cssString(`Wydrukowano ${formatDay(now)} ${now.toLocaleTimeString('pl-PL', { timeStyle: 'short' })}`))}
         ${margin('bottom-right', '"Strona " counter(page) " z " counter(pages)')} }`;
     document.getElementById('print-root')?.remove();
     document.getElementById('print-style')?.remove();

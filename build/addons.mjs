@@ -7,10 +7,9 @@ import { minifySource, readText, withBanner } from './sheets.mjs';
 export const addonsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'addons');
 export const addonsLibrary = path.join(addonsRoot, 'lib');
 
-// Styles of add-ons have their own version, separate from the stylesheet of Vendo.Cloud
+// The store writes the version into the banner when it publishes the library
 export function addonsMinCss() {
-    const { version } = JSON.parse(readText(path.join(addonsRoot, 'package.json')));
-    return withBanner(minifySource(readText(path.join(addonsLibrary, 'theme.css'))), `/*! Vendo add-on theme v${version} */`) + '\n';
+    return withBanner(minifySource(readText(path.join(addonsLibrary, 'theme.css'))), '/*! Vendo add-on theme */') + '\n';
 }
 
 const Types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' };

@@ -34,7 +34,7 @@ export async function exportToExcel({ fileName, sheet = 'Lista', columns, rows }
 
 // A day as the day number of Excel, because a Date loses a day around a time change
 const cellOf = value => value instanceof Date
-    ? { t: 'n', v: (Date.UTC(value.getFullYear(), value.getMonth(), value.getDate()) - Date.UTC(1899, 11, 30)) / 86400000, z: 'dd/mm/yyyy' }
+    ? { t: 'n', v: (Date.UTC(value.getFullYear(), value.getMonth(), value.getDate()) - Date.UTC(1899, 11, 30)) / 86400000, z: 'yyyy.mm.dd' }
     : value ?? '';
 
 const textLength = value => value instanceof Date ? 10 : String(value ?? '').length;

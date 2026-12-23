@@ -7,7 +7,7 @@ import { createDocuments } from './data.js';
 const app = document.getElementById('app');
 const documents = createDocuments();
 const statuses = { Paid: ['Zapłacony', 'success'], Open: ['W terminie', 'info'], Late: ['Po terminie', 'danger'] };
-const money = value => `${value.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} zł`;
+const money = value => `${value.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' })} zł`;
 const searchIcon = '<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 
 const tabs = {

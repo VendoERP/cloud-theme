@@ -1,6 +1,5 @@
 {
   "name": "vendo-addon-theme",
-  "version": "0.2.0",
   "description": "Shared styles and optional controls of Vendo add-ons, published at https://cdn.vendo.cloud/lib/theme/<version>/.",
   "private": true,
   "type": "module"

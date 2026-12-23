@@ -3,11 +3,11 @@
 /**
  * @param {HTMLElement} host footer of the panel, .panel-foot
  * @param {object} options
- * @param {number[]} [options.sizes] choices of rows per page
+ * @param {number[]} [options.sizes] choices of rows per page, the list starts with 100 or with the first choice
  * @param {(state: { page: number, size: number }) => void} options.onChange page starts from zero
  */
-export function createPager(host, { sizes = [25, 50, 100], onChange }) {
-    let state = { page: 0, size: sizes[0], total: 0, selected: 0 };
+export function createPager(host, { sizes = [50, 100, 200, 500], onChange }) {
+    let state = { page: 0, size: sizes.includes(100) ? 100 : sizes[0], total: 0, selected: 0 };
     host.classList.add('pager');
     host.innerHTML = `
         <nav class="pages" aria-label="Strony"></nav>

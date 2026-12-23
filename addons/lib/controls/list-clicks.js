@@ -21,6 +21,7 @@ export function relatedAttributes(link, what) {
 
 export function setupListClicks(body, { row: rowSelector = 'tr[data-id]', select, open, openRelated = link => vendo.ui.open(link) }) {
     installCtrlHint();
+    let opensOnClick = false;
 
     body.addEventListener('click', e => {
         const related = e.target.closest('[data-rel]');
@@ -35,14 +36,16 @@ export function setupListClicks(body, { row: rowSelector = 'tr[data-id]', select
         const row = e.target.closest(rowSelector);
         if (!row || !body.contains(row))
             return;
-        if (e.pointerType === 'touch' || narrow.matches)
-            open(row);
-        else
+        opensOnClick = e.pointerType === 'touch' || narrow.matches;
+        if (!opensOnClick)
             selectRow(row);
+        // The second click of a double click does not open the record again
+        else if (e.detail < 2)
+            open(row);
     });
 
     body.addEventListener('dblclick', e => {
-        if (e.ctrlKey || e.metaKey || e.target.closest(SKIP))
+        if (opensOnClick || e.ctrlKey || e.metaKey || e.target.closest(SKIP))
             return;
         const row = e.target.closest(rowSelector);
         if (row && body.contains(row)) {

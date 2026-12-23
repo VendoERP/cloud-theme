@@ -4,6 +4,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
+### Changed
+
+- Dates have the year first, e.g. `2026.12.31`, in the list, the choice of a period, the printout and Excel.
+- A list starts with 100 rows per page and offers 50, 100, 200 and 500.
+- The loading circle shows after 300 ms, so a fast page does not flash.
+
+### Fixed
+
+- A double click in a window below 700 px opens a record once instead of three times.
+- A new page of a list starts at its first row.
+- The loading circle stays visible in a list that is scrolled down.
+- The fields of a period accept a date with the year first and dots, e.g. `2026.12.31`.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

@@ -1,6 +1,6 @@
 // List of records in a panel: sorting, selection, rows to tick, pages, totals, loading, printout and export to Excel.
 // print.js and excel.js load only with their first use, so a list without them loads neither.
-import { escapeHtml } from './common.js';
+import { escapeHtml, formatDay } from './common.js';
 import { relatedAttributes, setupListClicks } from './list-clicks.js';
 import { createPager } from './pager.js';
 
@@ -14,7 +14,7 @@ const collator = new Intl.Collator('pl', { numeric: true });
  * @param {object[]} [options.rows]
  * @param {(row) => string | number} [options.key] key of a row, row.id by default
  * @param {{ id: string, descending?: boolean }} [options.sort] initial order, without it rows keep the order of setRows
- * @param {number[]} [options.sizes] choices of rows per page
+ * @param {number[]} [options.sizes] choices of rows per page, the list starts with 100 or with the first choice
  * @param {boolean} [options.checkable] adds a column to tick rows
  * @param {string} [options.empty] message without rows
  * @param {(row) => void} [options.open] double click, Enter, and a tap on a phone
@@ -26,7 +26,7 @@ const collator = new Intl.Collator('pl', { numeric: true });
  * @property {string} id
  * @property {string} caption
  * @property {(row) => string | number | Date | null} value value for sorting and Excel
- * @property {(value) => string} [format] text of a value, by default a date as dd.mm.yyyy and a number in Polish format
+ * @property {(value) => string} [format] text of a value, by default a date as yyyy.mm.dd and a number in Polish format
  * @property {(row) => string} [html] content of the cell instead of the text
  * @property {(row) => { link: string, what: string } | null} [related] another record that Ctrl + click opens
  * @property {boolean} [right] right alignment, e.g. of amounts
@@ -48,7 +48,7 @@ export function createList(panel, options) {
     foot.className = 'panel-foot';
     panel.append(scroll, foot);
 
-    const pager = createPager(foot, { sizes: options.sizes, onChange: () => render() });
+    const pager = createPager(foot, { sizes: options.sizes, onChange: showPage });
     const findRow = element => rows.find(x => String(key(x)) === element.dataset.id);
 
     setupListClicks(scroll, {
@@ -106,6 +106,14 @@ export function createList(panel, options) {
                 return (a == null) - (b == null);
             return direction * (typeof a === 'string' ? collator.compare(a, b) : a - b);
         }).map(([, row]) => row);
+    }
+
+    function showPage() {
+        render();
+        scroll.scrollTop = 0;
+        // On a phone the whole page scrolls instead of the list
+        if (panel.getBoundingClientRect().top < 0)
+            panel.scrollIntoView();
     }
 
     function render(page) {
@@ -166,6 +174,8 @@ export function createList(panel, options) {
                 checked.set(key(row), row);
         setLoading(false);
         render(keepPage ? undefined : 0);
+        if (!keepPage)
+            scroll.scrollTop = 0;
     }
 
     return {
@@ -215,7 +225,7 @@ function textOf(column, value) {
     if (column.format)
         return column.format(value);
     if (value instanceof Date)
-        return value.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        return formatDay(value);
     return typeof value === 'number' ? value.toLocaleString('pl-PL') : String(value);
 }
 

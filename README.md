@@ -66,7 +66,7 @@ The application address is `https://app.vendo.cloud/` by default. Another addres
 
 ## Add-ons
 
-`addons/` holds the shared styles of Vendo add-ons, a separate library with its own version in `addons/package.json` and its own `addons/CHANGELOG.md`. An add-on picks a version and keeps it, so a tag of the main stylesheet never changes an add-on. The two stylesheets share no code, but they have to fit together: an add-on page runs in a frame inside Vendo Lite.
+`addons/` holds the shared styles of Vendo add-ons, a separate library with its own versions and its own `addons/CHANGELOG.md`. An add-on picks a version and keeps it, so a release of the main stylesheet never changes an add-on. The two stylesheets share no code, but they have to fit together: an add-on page runs in a frame inside Vendo Lite.
 
 | Path | Content |
 |---|---|
@@ -88,12 +88,11 @@ npm run sample
 
 The command serves the sample page at `http://127.0.0.1:8767/sample/`. `npm run build` writes `min.css`.
 
-The store at `https://cdn.vendo.cloud` publishes a version at `/lib/theme/{version}/`. A published version never changes. To release a version:
+The store at `https://cdn.vendo.cloud` publishes a version at `/lib/theme/{version}/`. A published version never changes. This repository has no tag and no number of it. To release a version:
 
-1. Update `version` in `addons/package.json` and `addons/CHANGELOG.md`.
+1. Write the number and the date over the changes in `addons/CHANGELOG.md`.
 2. Run `npm run build` and `npm test`, then commit.
-3. Tag the commit with `addons-` and the version, e.g. `addons-0.2.0`, and push the tag. jsDelivr ignores this tag in version ranges, because it is not a version number.
-4. Run `npm run theme -- 0.2.0` in the repository of the store. The script copies `addons/lib` from the tag.
+3. Run `npm run theme -- 0.2.1` in the repository of the store. The script copies `addons/lib` from the last commit and writes the number into `min.css`.
 
 When a change needs both stylesheets, e.g. margins of the page, release the main one first.
 

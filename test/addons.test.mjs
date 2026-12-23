@@ -41,7 +41,11 @@ describe('period', async () => {
         [{ preset: 'year', offset: -2 }, '2026-01-01', '2026-12-31', '2026'],
         [{ preset: 'ytd' }, '2028-01-01', '2028-01-31', 'Od początku roku'],
         [{ preset: 'all' }, null, null, 'Cały okres'],
-        [{ from: '2027-07-01', to: '2027-09-30' }, '2027-07-01', '2027-09-30', 'III kwartał 2027']
+        [{ from: '2027-07-01', to: '2027-09-30' }, '2027-07-01', '2027-09-30', 'III kwartał 2027'],
+        [{ preset: 'day', offset: -2 }, '2028-01-29', '2028-01-29', '2028.01.29'],
+        [{ from: '2027-10-01', to: '2027-10-15' }, '2027-10-01', '2027-10-15', '2027.10.01–10.15'],
+        [{ from: '2027-12-20', to: '2028-01-05' }, '2027-12-20', '2028-01-05', '2027.12.20–2028.01.05'],
+        [{ from: '2027-12-20', to: null }, '2027-12-20', null, 'od 2027.12.20']
     ];
     for (const [value, from, to, name] of cases)
         test(JSON.stringify(value), () => {
@@ -148,6 +152,16 @@ describe('sample page', () => {
         await page.getByLabel('Data do').press('Enter');
         assert.equal(await caption.textContent(), 'luty 2026');
         assert.ok(await page.locator('.period-menu').isHidden());
+
+        await caption.click();
+        for (const text of ['2026.02.10', '2026-02-10', '20260210', '10.2.2026', '10022026']) {
+            await page.getByLabel('Data od').fill('2026.02.01');
+            await page.getByLabel('Data od').blur();
+            await page.getByLabel('Data od').fill(text);
+            await page.getByLabel('Data od').blur();
+            assert.equal(await page.getByLabel('Data od').inputValue(), '2026.02.10', text);
+        }
+        assert.equal(await caption.textContent(), '2026.02.10–02.28');
     });
 
     // The list of all periods, so the number of rows does not depend on the day of the test
@@ -159,14 +173,18 @@ describe('sample page', () => {
 
     test('list: sorting, pages, selection and opening', async () => {
         await openWholeList();
-        assert.match(await page.locator('.pager .meta').textContent(), /^1–25 z 240$/);
+        assert.match(await page.locator('.pager .meta').textContent(), /^1–100 z 240$/);
         await page.locator('th', { hasText: 'Brutto' }).click();
         const amounts = await page.locator('tbody td[data-label="Brutto"]').evaluateAll(x => x.map(cell => parseFloat(cell.textContent.replace(/\s/g, '').replace(',', '.'))));
         assert.deepEqual(amounts, [...amounts].sort((a, b) => a - b));
         assert.equal(await page.locator('th[aria-sort]').getAttribute('aria-sort'), 'ascending');
 
+        const scrollTop = () => page.locator('.scroll').evaluate(x => x.scrollTop);
+        await page.locator('.scroll').evaluate(x => x.scrollTop = x.scrollHeight);
+        assert.ok(await scrollTop() > 0);
         await page.getByRole('button', { name: 'Następna strona' }).click();
-        assert.match(await page.locator('.pager .meta').textContent(), /^26–50 z 240$/);
+        assert.equal(await scrollTop(), 0);
+        assert.match(await page.locator('.pager .meta').textContent(), /^101–200 z 240$/);
 
         await page.evaluate(() => { window.calls = []; vendo.ui = { open: async x => calls.push(x), message: async x => calls.push(x) }; });
         const rows = page.locator('tbody tr[data-id]');
@@ -180,6 +198,26 @@ describe('sample page', () => {
         assert.equal(calls.length, 3);
         assert.match(calls[1], /^Karta dokumentu FV/);
         assert.match(calls[2], /^client:/);
+    });
+
+    test('list: a double click in a narrow window opens a record once', async () => {
+        await openWholeList(650);
+        await page.evaluate(() => { window.calls = []; vendo.ui = { message: async x => calls.push(x) }; });
+        await page.locator('tbody tr[data-id]').nth(1).locator('td').nth(2).dblclick();
+        assert.equal(await page.evaluate(() => window.calls.length), 1);
+    });
+
+    test('list: a new page starts at the top also when the whole page scrolls', async () => {
+        await openWholeList(390);
+        await page.getByRole('button', { name: 'Następna strona' }).click();
+        assert.match(await page.locator('.pager .meta').textContent(), /^101–200 z 240$/);
+        const top = await page.locator('.panel').evaluate(x => x.getBoundingClientRect().top);
+        assert.ok(top >= 0 && top < 100, `${top} px`);
+    });
+
+    test('list: dates have the year first', async () => {
+        await openWholeList();
+        assert.match(await page.locator('td[data-label="Data"]').first().textContent(), /^\d{4}\.\d{2}\.\d{2}$/);
     });
 
     test('list: ticks survive a filter, and the printout has only ticked rows', async () => {
@@ -201,6 +239,7 @@ describe('sample page', () => {
         await page.locator('.dialog [type=submit]').click();
         await page.waitForFunction(() => window.printed);
         assert.equal(await page.locator('#print-root tbody tr').count(), 3);
+        assert.match(await page.locator('#print-style').textContent(), /Wydrukowano \d{4}\.\d{2}\.\d{2} \d{2}:\d{2}"/);
 
         await page.emulateMedia({ media: 'print' });
         assert.ok(await page.locator('#print-root').isVisible());
@@ -219,6 +258,7 @@ describe('sample page', () => {
         assert.equal(name, 'Dokumenty');
         assert.equal(cells.length, 241);
         assert.equal(cells[1][1].t, 'n');
+        assert.equal(cells[1][1].z, 'yyyy.mm.dd');
         assert.equal(typeof cells[1][6], 'number');
     });
 
@@ -228,6 +268,31 @@ describe('sample page', () => {
         assert.equal(await page.locator('.scroll').getAttribute('aria-busy'), 'true');
         await page.waitForSelector('.scroll:not(.loading)');
         assert.equal(await page.locator('.scroll').getAttribute('aria-busy'), 'false');
+    });
+
+    test('list: the loading circle shows after a while in the visible part', async () => {
+        await openWholeList();
+        const { height, before, after } = await page.locator('.scroll').evaluate(x => {
+            const table = x.querySelector('table');
+            const top = () => table.getBoundingClientRect().top;
+            x.scrollTop = 1500;
+            const before = top();
+            x.classList.add('loading');
+            return { height: x.clientHeight, before, after: top() };
+        });
+        assert.equal(after, before);
+        const opacity = () => page.locator('.scroll').evaluate(x => getComputedStyle(x, '::before').opacity);
+        assert.equal(await opacity(), '0');
+        await page.waitForTimeout(700);
+        assert.equal(await opacity(), '1');
+        // A pseudo-element has no position to read, so an element with the same rule gives it
+        const top = await page.locator('.scroll').evaluate(x => {
+            const style = getComputedStyle(x, '::before');
+            const circle = Object.assign(document.createElement('i'), { style: `position: ${style.position}; top: ${style.top}; z-index: ${style.zIndex}; display: block; width: 28px; height: 28px; margin-bottom: -28px` });
+            x.prepend(circle);
+            return circle.getBoundingClientRect().top - x.getBoundingClientRect().top;
+        });
+        assert.ok(top >= 0 && top < height, `${top} px`);
     });
 });
 

@@ -51,10 +51,12 @@ export function fromIso(text) {
     return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12) : null;
 }
 
-// A typed date: 1.10.2026, 01-10-26, 01102026 or 2026-10-01. Returns YYYY-MM-DD, or undefined for a wrong one
+// A typed date: 2026.10.01, 2026-10-01, 20261001, or with the day first 1.10.2026, 01-10-26, 01102026.
+// Returns YYYY-MM-DD, or undefined for a wrong one
 function parseDate(text) {
     const value = text.trim();
-    const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
+    // Eight digits with the year first have a month in the middle, and the same digits with the day first would give a year before 1300
+    const iso = /^(\d{4})[.\-/ ](\d{1,2})[.\-/ ](\d{1,2})$/.exec(value) ?? /^(\d{4})(0[1-9]|1[0-2])(\d{2})$/.exec(value);
     const local = /^(\d{1,2})[.\-/ ](\d{1,2})[.\-/ ](\d{4}|\d{2})$/.exec(value) ?? /^(\d{2})(\d{2})(\d{4}|\d{2})$/.exec(value);
     if (!iso && !local)
         return undefined;
@@ -65,7 +67,7 @@ function parseDate(text) {
 
 export function formatDate(text) {
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(text ?? '');
-    return match ? `${match[3]}.${match[2]}.${match[1]}` : '';
+    return match ? `${match[1]}.${match[2]}.${match[3]}` : '';
 }
 
 function addDays(date, days) {
@@ -187,7 +189,7 @@ function stepValue(value, step, today) {
     return { from: toIso(addDays(from, step * days)), to: toIso(addDays(to, step * days)) };
 }
 
-// Readable name of a period, like in Vendo: "Ten miesiąc", "Poprzedni rok", "październik 2026", "01.10–15.10.2026"
+// Readable name of a period, like in Vendo: "Ten miesiąc", "Poprzedni rok", "październik 2026", "2026.10.01–10.15"
 export function describePeriod(value, today = new Date()) {
     const named = Object.values(ITEMS).find(x => sameValue(x.value, value));
     if (named)
@@ -229,7 +231,7 @@ export function describeRange({ from, to }) {
             return `${ROMAN[start.getMonth() / 3]} kwartał ${start.getFullYear()}`;
     }
     return start.getFullYear() === end.getFullYear()
-        ? `${formatDate(from).slice(0, 5)}–${formatDate(to)}`
+        ? `${formatDate(from)}–${formatDate(to).slice(5)}`
         : `${formatDate(from)}–${formatDate(to)}`;
 }
 
@@ -267,7 +269,7 @@ export function createPeriodPicker(host, options = {}) {
         <div class="field">
             <label>${caption}</label>
             <div class="input-group">
-                <input class="input" data-date="${name}" inputmode="numeric" autocomplete="off" placeholder="dd.mm.rrrr" aria-label="Data ${caption.toLowerCase()}">
+                <input class="input" data-date="${name}" inputmode="numeric" autocomplete="off" placeholder="rrrr.mm.dd" aria-label="Data ${caption.toLowerCase()}">
                 <button type="button" class="calendar" data-calendar="${name}" tabindex="-1" aria-label="Kalendarz"></button>
                 <input type="date" data-picker="${name}" max="9999-12-31" tabindex="-1" aria-hidden="true">
             </div>

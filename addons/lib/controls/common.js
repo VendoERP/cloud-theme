@@ -5,6 +5,11 @@ export function escapeHtml(text) {
     return String(text ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x]);
 }
 
+/** A day as 2026.12.31. */
+export function formatDay(date) {
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(x => String(x).padStart(2, '0')).join('.');
+}
+
 /** Puts a drop-down below its field from the left edge, or above it and from the right edge when there is no room. */
 export function placeMenu(menu, field) {
     menu.classList.remove('up', 'end');
