@@ -3,9 +3,11 @@
 
 html:not(#cloud-theme-off) {
 
-/* Context menu and dropdown lists */
-.tw-menu > .page { overflow: hidden; border: 1px solid var(--p-border); border-radius: var(--p-r-pop); background: var(--p-surface); box-shadow: var(--p-shadow-menu);
-  > nav { --p-fade-bg: var(--p-surface); } }
+/* Context menu and dropdown lists, also of a field. The border of a field and a strong shadow tell the menu from the content below it */
+.tw-menu > .page { overflow: hidden; border: 1px solid var(--p-border-strong); border-radius: var(--p-r-pop); background: var(--p-menu-bg); box-shadow: var(--p-shadow-pop);
+  > nav { --p-fade-bg: var(--p-menu-bg); } }
+/* The menu of a record card leaves room for the ring of the card. Only this menu gets its width from the application */
+@media (max-width: 767.98px) { .tw-menu[style*="min-width"] > .page { margin-top: 5px; } }
 .tw-menu .tn-menu { padding: 4px; border: 0; border-radius: 0; background: transparent;
   > li { margin: 1px 0; padding: 6px 12px; border-radius: var(--p-r-item); color: var(--p-text); transition: background-color .1s;
     &:hover { background-color: var(--p-hover); }

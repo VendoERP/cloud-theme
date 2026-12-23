@@ -74,6 +74,8 @@ html:not(#cloud-theme-off) {
   --p-shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 6px rgba(16, 24, 40, .05);
   --p-shadow-md: 0 2px 4px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .07);
   --p-shadow-menu: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
+  --p-shadow-pop: 0 2px 6px rgba(0, 0, 0, .12), 0 18px 40px -6px rgba(0, 0, 0, .34);   /* context menu and dropdown lists */
+  --p-menu-bg: var(--p-surface);
   --p-shadow-card: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .08), 0 12px 24px -8px rgba(16, 24, 40, .14);
   --p-shadow-lift: var(--p-shadow-card);   /* list card under the cursor - setting `micro-interactions` */
   --p-card-shadow: 0 1px 2px rgba(16, 24, 40, .06);   /* detail card on the phone */
@@ -157,6 +159,8 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
   --p-shadow-sm: 0 1px 2px rgba(0, 0, 0, .30), 0 2px 8px rgba(0, 0, 0, .22);
   --p-shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 10px 24px rgba(0, 0, 0, .3);
   --p-shadow-menu: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
+  --p-shadow-pop: 0 2px 6px rgba(0, 0, 0, .5), 0 18px 40px -6px rgba(0, 0, 0, .8);
+  --p-menu-bg: color-mix(in srgb, var(--p-surface) 94%, #fff);
   --p-shadow-card: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 4px rgba(0, 0, 0, .35), 0 8px 20px rgba(0, 0, 0, .45);
   --p-shadow-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 14px -4px rgba(0, 0, 0, .55), 0 16px 28px -10px rgba(0, 0, 0, .6);
   --p-card-shadow: 0 1px 2px rgba(0, 0, 0, .4);

@@ -18408,6 +18408,8 @@ html:not(#cloud-theme-off) {
   --p-shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 6px rgba(16, 24, 40, .05);
   --p-shadow-md: 0 2px 4px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .07);
   --p-shadow-menu: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
+  --p-shadow-pop: 0 2px 6px rgba(0, 0, 0, .12), 0 18px 40px -6px rgba(0, 0, 0, .34);
+  --p-menu-bg: var(--p-surface);
   --p-shadow-card: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .08), 0 12px 24px -8px rgba(16, 24, 40, .14);
   --p-shadow-lift: var(--p-shadow-card);
   --p-card-shadow: 0 1px 2px rgba(16, 24, 40, .06);
@@ -18481,6 +18483,8 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
   --p-shadow-sm: 0 1px 2px rgba(0, 0, 0, .30), 0 2px 8px rgba(0, 0, 0, .22);
   --p-shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 10px 24px rgba(0, 0, 0, .3);
   --p-shadow-menu: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
+  --p-shadow-pop: 0 2px 6px rgba(0, 0, 0, .5), 0 18px 40px -6px rgba(0, 0, 0, .8);
+  --p-menu-bg: color-mix(in srgb, var(--p-surface) 94%, #fff);
   --p-shadow-card: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 4px rgba(0, 0, 0, .35), 0 8px 20px rgba(0, 0, 0, .45);
   --p-shadow-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 14px -4px rgba(0, 0, 0, .55), 0 16px 28px -10px rgba(0, 0, 0, .6);
   --p-card-shadow: 0 1px 2px rgba(0, 0, 0, .4);
@@ -19858,8 +19862,10 @@ html:not(#cloud-theme-off) {
 
 html:not(#cloud-theme-off) {
 
-.tw-menu > .page { overflow: hidden; border: 1px solid var(--p-border); border-radius: var(--p-r-pop); background: var(--p-surface); box-shadow: var(--p-shadow-menu);
-  > nav { --p-fade-bg: var(--p-surface); } }
+.tw-menu > .page { overflow: hidden; border: 1px solid var(--p-border-strong); border-radius: var(--p-r-pop); background: var(--p-menu-bg); box-shadow: var(--p-shadow-pop);
+  > nav { --p-fade-bg: var(--p-menu-bg); } }
+
+@media (max-width: 767.98px) { .tw-menu[style*="min-width"] > .page { margin-top: 5px; } }
 .tw-menu .tn-menu { padding: 4px; border: 0; border-radius: 0; background: transparent;
   > li { margin: 1px 0; padding: 6px 12px; border-radius: var(--p-r-item); color: var(--p-text); transition: background-color .1s;
     &:hover { background-color: var(--p-hover); }
@@ -20143,6 +20149,8 @@ html:not(#cloud-theme-off) {
   .tc-tabs > header > ul, .tn-ribbon > section { scrollbar-width: none; }
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, .tw-window:not(.v-card) > .page > section > .tc-workspace) > .tc-tabs::after { display: none; }
   .tc-tabs > section { flex: 1 1 auto; min-height: 0; max-height: none; }
+
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { --p-wtab-h: 44px; }
 
   :is(.tw-window.v-card, .tw-modal):has(> aside > ul.tn-navbar > li) {
     > aside { position: absolute; top: 0; left: 1px; right: 1px; z-index: 5; padding: 8px 12px 4px;
@@ -20692,6 +20700,9 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
   background-color: var(--p-rec-bg, transparent) !important; color: inherit !important; }
 .td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging { box-shadow: 0 6px 16px -4px rgba(var(--bs-primary-rgb), .4) !important; }
 .td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { border: var(--p-rec-bd, 0) !important; }
+
+.tw-menu .tn-menu > li:focus:not(:has(> hr)) { background-color: var(--p-hover) !important; }
+.tw-menu .tn-menu:hover > li:focus:not(:hover) { background-color: transparent !important; }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;

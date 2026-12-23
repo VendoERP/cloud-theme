@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- A context menu and the drop-down list of a field have the border of a field and a stronger shadow. The first item is gray instead of blue, so it does not look chosen.
+
+- On the phone, the tabs of the main window are 44 px high instead of 36 px.
+
 ## [0.1.12] - 2026-12-23
 
 ### Changed

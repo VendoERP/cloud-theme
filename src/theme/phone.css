@@ -9,6 +9,8 @@ html:not(#cloud-theme-off) {
   .tc-tabs > header > ul, .tn-ribbon > section { scrollbar-width: none; }
   :is(.tc-workspace-it, .tw-window.v-card .tc-workspace, .tw-modal .tc-workspace, .tw-window:not(.v-card) > .page > section > .tc-workspace) > .tc-tabs::after { display: none; }
   .tc-tabs > section { flex: 1 1 auto; min-height: 0; max-height: none; }
+  /* Tabs of the main window: room for a finger, the desktop has 36px */
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { --p-wtab-h: 44px; }
 
   /* Card menu as a pill track above the content */
   :is(.tw-window.v-card, .tw-modal):has(> aside > ul.tn-navbar > li) {

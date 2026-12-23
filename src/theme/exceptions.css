@@ -354,6 +354,10 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
   background-color: var(--p-rec-bg, transparent) !important; color: inherit !important; }
 .td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging { box-shadow: 0 6px 16px -4px rgba(var(--bs-primary-rgb), .4) !important; }
 .td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { border: var(--p-rec-bd, 0) !important; }
+/* W47 Menu item with the keyboard focus - fw: li:focus { background-color: #e6f2fa !important }. The first item has it from the start
+   and looked like a chosen one. It has the look of the hover, and only until the mouse is over the menu */
+.tw-menu .tn-menu > li:focus:not(:has(> hr)) { background-color: var(--p-hover) !important; }
+.tw-menu .tn-menu:hover > li:focus:not(:hover) { background-color: transparent !important; }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }                             /* W38 File drop zone - fw: .visually-hidden removes the border */
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;   /* W39 Pagination - fw: vendo-theme active page */
