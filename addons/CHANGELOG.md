@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The look is flat like the current Vendo Lite: a panel has no frame, no background and no side padding.
 - `badge` replaces `status`.
+- Colors of states are the colors of Vendo Lite, so `info` is purple. The program can set them through `--vendo-success`, `--vendo-danger`, `--vendo-warning` and `--vendo-info`, and the fill of a badge through `--vendo-success-fill`, `--vendo-danger-fill` and `--vendo-info-fill`.
+- A check box, the current page of a list, a badge, a label, a button, a menu and the header of a list look like in Vendo Lite.
 - The phone layout starts below 700 px instead of 600 px.
 - Page tabs stay at the top while the page scrolls, stand in line with the tabs of the program, and fade at an edge with more tabs behind it.
 - A scrollbar has a fixed place in the right margin, so the content does not move when a list becomes longer.
