@@ -259,6 +259,10 @@ circle[r="70"] {                                                                
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe.td-webview:only-child) { padding-inline: 4px;
       --p-addon-top: 4px;  --p-addon-right: 12px;  --p-addon-bottom: 0px;  --p-addon-left: 12px; } }
 }
+/* On the phone a page and a window stand on the 16 px line of every other pane */
+@media (max-width: 767.98px) {
+  iframe[data-page-edge] { --p-addon-top: 12px;  --p-addon-right: 16px;  --p-addon-bottom: 12px;  --p-addon-left: 16px; }
+}
 
 /* Map in a panel. The stylesheet inside the iframe clips the corners */
 .tc-tabs > section:has(> iframe.v-map) { display: flex; flex-direction: column;            /* + W37 */

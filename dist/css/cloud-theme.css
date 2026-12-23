@@ -18673,7 +18673,7 @@ html:not(#cloud-theme-off) {
   --p-pane-pt-kind: 0px;
   --p-tor-li-pad: 0 12px;
   --p-tor-gap: 4px;
-  --p-kind-fs: 13px;
+  --p-kind-fs: 14px;
   --p-badge-pad: 1px 6px;
   --p-badge-fs: 12px;
   --p-badge-w: 500;
@@ -19171,7 +19171,19 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
           > .tl-split-panel:first-child:has(> .td-datagrid) { margin-left: -6px; } }
         > .tl-split, > .tl-grid.v-list > .row > div:last-child > .tl-split {
           > .tl-split-panel:last-child:has(> .td-datagrid) { max-width: none; margin-right: -6px; } } }
+
+      > .tl-split {
+        > .tl-split-panel:first-child > .td-datagrid { margin-top: 0; }
+        > .tl-split-panel:last-child { max-width: none; margin-right: -6px; } }
+
+      > .tl-grid > .row > * > .tl-formgroup > .td-datagrid { margin-inline: 0; }
     }
+
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-grid.v-list > .row > div:last-child:has(> .tc-tabs.v-card) {
+      width: calc(50% + 23px); max-width: none; margin-right: -23px;
+      > .tc-tabs.v-card { container-type: inline-size;
+        > header { max-width: calc(100% - 27px); margin-right: 17px; }
+        > section:has(> .tl-stack) { padding-top: 6px; > .tl-stack { width: calc(100cqi - 15px); } } } }
   }
 
   @media (max-width: 767.98px) {
@@ -19197,7 +19209,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
       > section > .tl-grid { width: calc(100cqi - 20px);
         > .row > * > .tl-formgroup > .tl-grid { margin-inline: -12px; }
-        > .row > * > .tc-tabs { --p-tor-x: 0px; > section { padding-inline: 0; } } } }
+        > .row > * > .tc-tabs { --p-tor-x: 0px; > section { padding-inline: 0; }
+          > section:has(> .td:only-child) { padding-inline: 12px; > .td:only-child { margin: 0; } } } }
+      :is(section > table.tl-grid > tr, section > table.tl-grid > tbody > tr) > td > .tl-formgroup > :is(.tl-grid, .tl-stack) { margin-inline: -12px; }
+      > section > .tc-tabs { --p-tor-x: 0px; container-type: inline-size; > section { padding-inline: 0; > .tl-stack { width: 100cqi; } } } }
   }
   @media (max-width: 767.98px) {
     .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
@@ -19207,6 +19222,23 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         > .row > * > .tc-tabs { --p-tor-x: -12px;
           > header { margin-inline: var(--p-tor-x); }
           > section { margin-inline: -4px; padding: 8px 4px 0; } } } }
+  }
+  @media (max-width: 767.98px) {
+
+    .tw-window:not(.v-card) > .page > section > .tc.tc-tabs.tf-noborder, .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tc.tc-tabs.tf-noborder {
+      --p-tor-x: 4px; > header { margin-inline: 4px; }
+      > section:has(> .tl-grid.v-list) { padding-top: 10px; --p-fade-pad: 10px; } }
+    .tw-window:not(.v-card) > .page > section > .tc.tc-tabs.tf-noborder { --p-tor-top: 4px;
+      > section:has(> .tc-tabs) { padding-inline: 0;
+        > .tc.tc-tabs { --p-tor-x: 4px; margin-inline: 0; > header { margin-inline: 4px; } > section { padding-inline: 16px; .tl-formgroup { margin-inline: 0; } } } }
+      :is(section > table.tl-grid > tr, section > table.tl-grid > tbody > tr) > td {
+        & + td { padding-left: 16px; }
+        > .tl-formgroup { margin-inline: 0; > :is(.tl-grid, .tl-stack) { margin-inline: -12px; } } } }
+
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-split) { padding: 8px 16px 0;
+      > .tl-split > .tl-split-panel:first-child > .td-datagrid { margin-top: 0; }
+      &:not(:has(tr:first-child > .td-datagrid-details)) > .tl-split > .tl-split-panel:first-child { padding-inline: 4px; }
+      > .tl-split > .tl-split-panel:last-child { margin-right: -12px; .row > :has(> .td-datagrid.tf-fill) { padding-inline: 12px; } } }
   }
 
   @media (max-width: 767.98px) {
@@ -19250,6 +19282,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
       .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter) { overflow: hidden auto; scrollbar-width: auto; scrollbar-color: auto; scrollbar-gutter: stable; --p-thumb-c: transparent;
         &:hover { --p-thumb-c: var(--p-thumb); }
         > .tl-stack { margin-right: -10px; } }
+      .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel { overflow: hidden auto; scrollbar-gutter: stable;
+        > .td-datagrid { margin-right: 2px; }
+        > :not(.td-datagrid) { margin-right: -10px; } }
+    }
+    @media (max-width: 767.98px) and (hover: hover) and (pointer: fine) {
+      .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:not(:has(tr:first-child > .td-datagrid-details)) > .tl-split > .tl-split-panel:last-child {
+        scrollbar-gutter: stable; > * { margin-right: -10px; } }
     }
   }
 
@@ -19335,7 +19374,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
 
 @container style(--p-flat: 1) {
-  .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tl-formgroup:has(> .tl-grid .tp-label) > .tp-label {
+  .tw-window:not(.v-card) > .page > section > .tc-tabs :is(section > .tl-grid > .row, section > table > tr, section > table > tbody > tr) > * > .tl-formgroup:has(> :is(.tl-grid, .tl-stack) .tp-label) > .tp-label {
     top: 0; width: auto; max-width: none; height: auto; margin: 0 0 4px; padding-bottom: var(--p-grp-pb); border-bottom: 1px solid var(--p-gh-line, var(--p-grp-line));
     color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
 }
@@ -19997,6 +20036,10 @@ circle[r="70"] {
   @media (min-width: 768px) {
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> iframe.td-webview:only-child) { padding-inline: 4px;
       --p-addon-top: 4px;  --p-addon-right: 12px;  --p-addon-bottom: 0px;  --p-addon-left: 12px; } }
+}
+
+@media (max-width: 767.98px) {
+  iframe[data-page-edge] { --p-addon-top: 12px;  --p-addon-right: 16px;  --p-addon-bottom: 12px;  --p-addon-left: 16px; }
 }
 
 .tc-tabs > section:has(> iframe.v-map) { display: flex; flex-direction: column;

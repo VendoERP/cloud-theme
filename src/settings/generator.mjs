@@ -295,7 +295,7 @@ const SwitchSettings = {
         '--p-tor-w': 'auto', '--p-tor-top': '4px', '--p-tor-mb': '0px', '--p-tk-top': '4px', '--p-tk-x': '10px', '--p-list-pane-pt': '10px', '--p-tr-x': '10px',
         '--p-tor-line': '1px solid var(--p-border)', '--p-tor-h': '36px', '--p-tor-ai': 'stretch', '--p-tor-r': '0px',
         '--p-kind-pane-pb': '10px', '--p-pane-pt-kind': '0px',
-        '--p-tor-li-pad': '0 12px', '--p-tor-gap': '4px', '--p-kind-fs': '13px' } },
+        '--p-tor-li-pad': '0 12px', '--p-tor-gap': '4px', '--p-kind-fs': '14px' } },
     'column-header-bar': { light: { '--p-belt-bg': 'var(--p-surface-2)', '--p-belt-r': '0px', '--p-belt-bt': '0', '--p-belt-bb': '1px solid var(--p-border)',
         '--p-belt-sh': 'none', '--p-belt-h': '36px', '--p-belt-gap': '0px', '--p-belt-cap': 'none', '--p-sort-mt': '0px',
         '--bs-gray-700': 'var(--p-text-2)' } },

@@ -10,9 +10,19 @@ All notable changes to this project are documented in this file. The format foll
 
 - With `panels` = `flat`, the lines under the tabs of the main window and under the tabs inside a page start at one place and end where the content ends. Before, the line of the main window started 4 px further left, and both reached further right than the content.
 
+- With `panels` = `flat`, the card next to a list, the settings pages, e.g. `Uprawnienia`, and a list under the label of its group end and start on the lines of the other panes. A group of fields in a window without group boxes has a title like in `Wersja`, and its fields are not indented.
+
+- With `tab-strips` = `underline`, the tabs above a list and inside a window have 14 px text like the other tabs. Before, they had 13 px.
+
+- Below 768 px, an add-on page with the shared styles 0.2 has 16 px side margins like the other pages.
+
 ### Fixed
 
 - With `panels` = `standard`, an add-on page with the shared styles 0.2 keeps its side margins. Before, its content touched the edges of the tab.
+
+- With `panels` = `flat`, a list alone in a tab of a window without a card, e.g. `Rozszerzenie`, no longer sticks out of the fields above it and shows the left edge of its search field.
+
+- With `panels` = `flat`, the phone layout keeps the 16 px margin for document kinds, for the tree of the settings pages and for the lists among the settings. Before, the lists covered the edge of the tree.
 
 ## [0.1.8] - 2026-12-22
 
