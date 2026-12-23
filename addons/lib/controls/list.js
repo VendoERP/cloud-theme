@@ -30,7 +30,7 @@ const collator = new Intl.Collator('pl', { numeric: true });
  * @property {(row) => string} [html] content of the cell instead of the text
  * @property {(row) => { link: string, what: string } | null} [related] another record that Ctrl + click opens
  * @property {boolean} [right] right alignment, e.g. of amounts
- * @property {boolean} [wide] takes the free width, and the whole width of a card on a phone
+ * @property {boolean} [wide] takes the free width
  * @property {boolean} [total] sum of the column in the last row
  * @property {'hide-md' | 'hide-sm'} [hide] hides the column below 1000 px or 700 px
  */

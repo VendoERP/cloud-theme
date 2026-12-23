@@ -4,6 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-23
+
+### Changed
+
+- Up to 700 px a row of a `cards` table is a card with a border, like a list in Vendo Lite. The first cell is the title, and the other cells have the label on the left and the value on the right, in two columns from 560 px. A table with fields keeps its labels above the fields.
+- `menu` has the look of the context menu in Vendo Lite, with the border of a field and a stronger shadow. `--shadow` has the same shadow, and the new `--menu` is the background.
+- The list of `select.input` has the same look in a browser with `appearance: base-select`. Other browsers show their own list.
+
+### Fixed
+
+- Below 700 px the choice of a period in a `toolbar` takes the whole width, so its menu is not cut.
+
 ## [0.2.1] - 2026-12-23
 
 ### Changed

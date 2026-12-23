@@ -48,7 +48,12 @@
   --row-hover: color-mix(in srgb, var(--text) 4.5%, var(--surface));
   --row-selected: var(--vendo-row-selected, color-mix(in srgb, var(--link) 10%, var(--surface)));
   --tint: 16%;
-  --shadow: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
+  /* A menu, a list of a field and a small window */
+  --menu: var(--surface);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .12), 0 18px 40px -6px rgba(0, 0, 0, .34);
+  /* A row of a cards table on the phone */
+  --card: var(--surface);
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, .06);
   --radius: 8px;
   --radius-small: 6px;
   --gap: 16px;
@@ -83,8 +88,11 @@
   --row-hover: color-mix(in srgb, var(--text) 6%, var(--surface));
   --row-selected: var(--vendo-row-selected, color-mix(in srgb, var(--link) 20%, var(--surface)));
   --tint: 22%;
-  --shadow: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
+  --menu: color-mix(in srgb, var(--surface) 94%, #fff);
+  --shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 18px 40px -6px rgba(0, 0, 0, .8);
   color-scheme: dark;
+  --card: color-mix(in srgb, var(--surface) 90%, #fff);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .4);
 }
 
 /* Base. Vendo Lite shows a page in quirks mode and Vendo in standards mode, so the window height goes to #app step by step */
@@ -406,14 +414,27 @@ select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; c
 .icon-button { padding: 0 4px; border: 0; border-radius: var(--radius-small); background: none; color: var(--text-faint); font-size: 18px; line-height: 1; cursor: pointer; }
 .icon-button:hover { background: var(--row-hover); color: var(--text); }
 
-/* Drop-down of a field */
-.menu { position: absolute; top: calc(100% + 4px); left: -1px; z-index: 70; min-width: calc(100% + 2px); max-height: min(420px, calc(100vh - 16px)); margin: 0; padding: 4px; overflow-y: auto; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+/* Menu and drop-down of a field, the same as in Vendo Lite */
+.menu { position: absolute; top: calc(100% + 4px); left: -1px; z-index: 70; min-width: calc(100% + 2px); max-height: min(420px, calc(100vh - 16px)); margin: 0; padding: 4px; overflow-y: auto; list-style: none; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--menu); box-shadow: var(--shadow); }
 .menu.up { top: auto; bottom: calc(100% + 4px); }
 .menu.end { left: auto; right: 0; }
 .menu-item { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 4px; line-height: 21px; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; }
-.menu-item.active { background: var(--row-hover); outline: none; }
-.menu-item.selected { background: var(--row-selected); }
+.menu-item.active { background: color-mix(in srgb, var(--text) 5%, transparent); outline: none; }
+.menu-item.selected { background: var(--row-selected); color: var(--link); font-weight: 500; }
+.menu hr { margin: 6px 8px; border: 0; border-top: 1px solid var(--line-strong); }
 .menu-group { padding: 8px 10px 2px; font-size: 12px; font-weight: 500; color: var(--text-faint); }
+/* The list of a select. A browser without ::picker(), e.g. Safari, shows its own list */
+@supports (appearance: base-select) {
+  select.input, select.input::picker(select) { appearance: base-select; }
+  select.input { align-items: center; overflow: hidden; line-height: 21px; white-space: nowrap; }
+  select.input::picker-icon { display: none; }
+  select.input::picker(select) { margin: 4px 0; padding: 4px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--menu); color: var(--text); box-shadow: var(--shadow); font-variant-numeric: inherit; }
+  select.input option { min-height: 0; padding: 6px 12px; border-radius: 4px; line-height: 21px; text-align: left; white-space: nowrap; cursor: pointer; }
+  select.input option:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 5%, transparent); outline: none; }
+  select.input option:checked { background: var(--row-selected); color: var(--link); font-weight: 500; }
+  select.input option:disabled { color: var(--text-faint); }
+  select.input option::checkmark { display: none; }
+}
 
 /* Choice of a period, controls/period-picker.js: a stepper whose caption opens ready periods and dates */
 .period { position: relative; display: inline-block; }
@@ -534,24 +555,54 @@ select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; c
   .form-grid .span-2, .form-grid .span-3 { grid-column: auto; }
   .hide-sm { display: none; }
   .data td .sub { white-space: normal; }
-  /* A cards table shows each row as a card and takes the labels from the data-label attribute of the cells */
-  .data.cards :is(thead, tr.filler) { display: none; }
+  /* A cards table shows each row as a card, like a list of Vendo Lite. The labels come from the data-label attribute of the cells */
+  .data.cards { container: cards / inline-size; }
   .data.cards, .data.cards tbody, .data.cards tfoot { display: block; }
-  .data.cards tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 10px max(4px, var(--edge)); border-bottom: 1px solid var(--line); }
-  .data.cards tfoot tr:last-child { border-bottom: 0; }
+  .data.cards :is(thead, tr.filler) { display: none; }
+  .data.cards tr { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 10px 14px 12px; }
+  .data.cards tbody tr { margin-bottom: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: var(--card-shadow); }
   .data.cards td { padding: 0; border: 0; white-space: normal; background-image: none; }
-  .data.cards td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--text-faint); }
+  .data.cards td[data-label]::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 500; color: var(--label); }
   .data.cards td.span-all { grid-column: 1 / -1; }
   .data.cards td.right { text-align: left; }
-  .data.cards tr:has(> td.corner) { position: relative; padding-right: 40px; }
-  .data.cards td.corner { position: absolute; top: 8px; right: 8px; }
+  .data.cards:has(td .input) tr:has(> td.corner) { padding-right: 40px; }
+  /* In line with the title and with the values on the right. The check box stands in the middle of a cell as wide as itself,
+     so a side padding from an add-on does not move it. The free space around it does not open the record */
+  .data.cards td.corner { position: absolute; top: 10px; right: 14px; display: flex; align-items: center; justify-content: center; height: 22px; padding: 0; isolation: isolate; }
+  .data.cards:has(td .input) td.corner { height: 30px; }
+  .data.cards td.corner.check-cell { width: 16px; }
+  .data.cards td.corner.check-cell::after { content: ""; position: absolute; z-index: -1; inset: -10px -14px -10px -12px; }
+  /* A row with a message is not a card */
+  .data.cards tbody tr:has(> td.empty) { grid-template-columns: minmax(0, 1fr); border: 0; background: none; box-shadow: none; }
   /* The whole card is highlighted, not its cells */
   .data.cards tbody tr:nth-child(n) > td:nth-child(n) { background-color: transparent; box-shadow: none; }
-  .data.cards.rows tbody tr:not(.filler, .selected):hover { background: var(--row-hover); }
-  .data.cards tbody tr.selected:nth-child(n) { background: var(--row-selected); }
+  .data.cards.rows tbody tr:hover { background: color-mix(in srgb, var(--text) 4.5%, var(--card)); }
+  .data.cards tbody tr.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .16); }
+  /* The ring of a selected card reaches out of the list, and the page scrolls as a whole */
+  :is(.scroll, .table-scroll):has(> .data.cards) { overflow: visible; }
+
+  /* A card without fields: the first cell is the title, then a line for each cell with the label on the left and the value on the right.
+     The value is one anonymous table cell, so it can hold a text with elements */
+  .data.cards:where(:not(:has(td .input))) tr { grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
+  .data.cards:where(:not(:has(td .input))) td:not(.corner, .empty, .hide-sm, .hide-md) { display: table; width: 100%; border-collapse: separate; border-spacing: 0; height: 26px; padding: 2px 0; line-height: 22px; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .data.cards:where(:not(:has(td .input))) td[data-label]::before { display: table-cell; padding-right: 14px; line-height: 22px; text-align: left; white-space: nowrap; }
+  .data.cards:where(:not(:has(td .input))) td:empty::after { content: "–"; color: var(--text-faint); }
+  /* A short text stands on the right, a longer one fills the line and reads from the left */
+  .data.cards:where(:not(:has(td .input))) td[data-label]:not(.corner, .empty, .hide-sm, .hide-md):is(:not(:has(> *)), :has(> [data-rel]:only-child)) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; justify-items: end; text-align: left; }
+  .data.cards:where(:not(:has(td .input))) .meter { justify-content: flex-end; }
+  .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)) { grid-column: 1 / -1; display: block; height: auto; padding: 0 0 6px; font-size: 16px; font-weight: 600; text-align: left; }
+  .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md))::before { content: none; }
+  .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)) :is(.sub, .muted) { font-weight: 400; }
+  .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)) .code { white-space: normal; }
+  .data.cards:where(:not(:has(td .input))) td.corner ~ td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)) { padding-right: 30px; }
+  @container cards (min-width: 560px) {
+    .data.cards:where(:not(:has(td .input))) tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .data.cards:where(:not(:has(td .input))) td.span-all:not(:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)))[data-label] { grid-column: auto; }
+  }
 
   .period { width: 100%; }
-  .menu-item { padding-top: 9px; padding-bottom: 9px; }
+  .toolbar > :is(.period, :has(> .period)) { flex: none; width: 100%; }
+  .menu-item, select.input option { padding-top: 7.5px; padding-bottom: 7.5px; }
   .period-menu { width: 100%; }
   .period-presets .menu-item { padding: 6px 4px 6px 8px; white-space: normal; }
   .period-presets .menu-group { padding-left: 8px; }
