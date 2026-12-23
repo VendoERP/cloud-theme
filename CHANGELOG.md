@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-23
+
 ### Changed
 
 - With `window-tabs` and `tab-strips` = `underline`, the line of a tab is as wide as its text, and the line of the tab bar starts and ends with the content below it.
