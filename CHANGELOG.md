@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-24
+
 ### Changed
 
 - On the phone, a value of several lines in a record card stands on the right like the other values. Before, its lines started on the left.
