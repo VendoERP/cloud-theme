@@ -175,7 +175,7 @@ html:not(#cloud-theme-off) {
   .td-datagrid { margin-inline: 0 !important; } }
 .td-datagrid:has(> section > table > tbody > tr:first-child > td.td-datagrid-details) { margin-inline: 4px !important; }
 .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) {
-  box-shadow: var(--p-card-ring), var(--p-card-shadow) !important;
+  box-shadow: var(--p-card-shadow) !important;
   > tr > td { background-color: transparent !important; }
   &.tf-active .tp.tp-checkbox { border-color: var(--bs-primary) !important; } }
 .td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody:has(> tr > td.td-datagrid-group) {   /* W22 Group title - fw: card shadow, padding, background */
@@ -183,9 +183,6 @@ html:not(#cloud-theme-off) {
   > tr > td { padding: 0 !important; border: 0 !important; background-color: transparent !important; } }
 .td-datagrid > section > table > tbody > tr:has(> td.td-datagrid-details) > td:not(.td-datagrid-details) { width: 32px !important; border: 0 !important; }   /* W22 Detail card checkbox - fw: width, bottom border */
 .td-datagrid > section > table > tbody > tr > td.td-datagrid-details { border-bottom: 0 !important; }   /* W22b Detail card content with a checkbox inside - fw: td:has(.tp-checkbox) bottom line */
-tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {                   /* W22 Detail card title */
-  > td { padding: 0 !important; text-align: left !important; }
-  > td:first-child { font-size: 12px !important; } }
 /* W22d Detail card cells on the desktop - fw: cell padding, the frame of every cell of a list with several <tbody>, a separator shadow */
 .td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) > tr > td {
   padding: 0 !important; border: 0 !important;
@@ -201,11 +198,14 @@ tr:first-child > .td-datagrid-details > table > tbody > tr:first-child {        
   > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-surface) !important; }   /* fw: phone only */
   > tbody.tf-active:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-active-bg) !important; }
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
-.td-datagrid-details > table > tbody > tr {                                                 /* W22 Details grid - fw: backgrounds, label size, vendo: row hover */
+.td-datagrid-details > table > tbody > tr {   /* W22 Details grid - fw: backgrounds, paddings, label size, vendo: row hover, bs: .text-end, .fw-bold, .me-1, inline: icon size */
   background-color: transparent !important;
-  > td { padding: 8px 0 !important;
+  > td { padding: 0 !important; text-align: left !important;
     &:not([style*=background]) { background-color: transparent !important; } }
   > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
+  > td + td.fw-bold { font-weight: 600 !important; }
+  > td + td > svg { width: 18px !important; height: 18px !important; }
+  > td + td > img:last-child { margin-right: 0 !important; }
   > td + td a { color: inherit !important; }
   > td + td.text-primary, > td + td :is(.text-primary, .text-primary a) { color: var(--p-active-text) !important; } }
 @media (max-width: 599.98px) {                                                             /* W23 Phone layout - fw: floating window, paddings */

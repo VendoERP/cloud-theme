@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- On the phone, a record card starts with one line of its icons and its main column, e.g. `Numer` or `Temat`, without column names. The fields below stand closer together without lines, with values on the right and a dash for an empty value.
+
+- On the phone, a record card at least 560 px wide shows its fields in two columns.
+
+- On the phone, a record card has the border and the corners of a field instead of a shadow. The selected card has a border in the main color with a light ring around it.
+
+### Fixed
+
+- On the phone, a tap on a link that opens only with Ctrl, e.g. `Numer`, selects the record. Before, it did nothing.
+
 ## [0.1.11] - 2026-12-23
 
 ### Changed

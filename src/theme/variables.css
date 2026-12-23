@@ -66,7 +66,7 @@ html:not(#cloud-theme-off) {
   --p-rb-icon-fg: currentColor;       /* ribbon icon without a text-* color, lighter in dark mode */
   --p-tile-value: var(--p-text);      /* values in a label | value details grid */
   --p-card-bg: var(--p-surface);      /* detail cards and list cards */
-  --p-card-bd: color-mix(in srgb, var(--p-border), transparent 30%);   /* detail card outline */
+  --p-card-bd: color-mix(in srgb, var(--p-border), transparent 30%);   /* list card outline */
   --p-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a93a3' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.8'/%3E%3Cpath d='M10.6 10.6 14 14'/%3E%3C/svg%3E");   /* magnifier, the color is written into the SVG - setting `text-colors` */
 
   /* Shadows, xs to md turned off by setting `shadows` */
@@ -75,7 +75,8 @@ html:not(#cloud-theme-off) {
   --p-shadow-md: 0 2px 4px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .07);
   --p-shadow-menu: 0 4px 6px -2px rgba(16, 24, 40, .06), 0 12px 28px -6px rgba(16, 24, 40, .18);
   --p-shadow-card: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 8px -2px rgba(16, 24, 40, .08), 0 12px 24px -8px rgba(16, 24, 40, .14);
-  --p-shadow-lift: var(--p-shadow-card);   /* raised detail card, i.e. the selected one */
+  --p-shadow-lift: var(--p-shadow-card);   /* list card under the cursor - setting `micro-interactions` */
+  --p-card-shadow: 0 1px 2px rgba(16, 24, 40, .06);   /* detail card on the phone */
 
   /* Palette - setting `palette`. --p-ink-* is the text on a color fill,
      --p-fill-* the r, g, b fill behind a document kind icon */
@@ -158,6 +159,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
   --p-shadow-menu: 0 4px 6px -2px rgba(0, 0, 0, .4), 0 14px 32px -8px rgba(0, 0, 0, .6);
   --p-shadow-card: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 4px rgba(0, 0, 0, .35), 0 8px 20px rgba(0, 0, 0, .45);
   --p-shadow-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 14px -4px rgba(0, 0, 0, .55), 0 16px 28px -10px rgba(0, 0, 0, .6);
+  --p-card-shadow: 0 1px 2px rgba(0, 0, 0, .4);
 }
 
 /* Framework mobile DOM below 768px: only the values that depend on framework rules at this width */
