@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-23
+
 ### Changed
 
 - A context menu and the drop-down list of a field have the border of a field and a stronger shadow. The first item is gray instead of blue, so it does not look chosen.
