@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-23
+
 ### Changed
 
 - The tabs inside an add-on page with the shared styles 0.2 stand on the line of the tab text of the main window, like the tabs of the program.
