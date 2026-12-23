@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- With `window-tabs` and `tab-strips` = `underline`, the line of a tab is as wide as its text, and the line of the tab bar starts and ends with the content below it.
+
+### Fixed
+
+- With `panels` = `flat`, a card opened as a dialog, e.g. `Rozszerzenia`, has the same title of a group and the same margins as in a window. Before, its fields stood 12 px further in than the title.
+
+- A list in the tabs under the fields of a card, e.g. `Najnowsze wersje`, shows its last row in full.
+
+- With `panels` = `flat`, fields without their own label and a list in a group, e.g. `GIT` and `Referencje` in `Weryfikacja kodu`, stand in line with the label of the group and with each other.
+
 ## [0.1.10] - 2026-12-23
 
 ### Changed

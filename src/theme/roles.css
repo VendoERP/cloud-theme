@@ -278,10 +278,15 @@ body { font-family: var(--p-font); }                                       /* ve
    Same specificity as the rule above, so it wins by order. */
 :is(.tn-ribbon > header, .tn-ribbon > footer, :is(.tw-window, .tw-modal) > .page > header) > a {                  /* + W3 */
   border-radius: var(--p-btab-r, var(--p-r));
-  &:hover { --p-tab-bg: var(--p-btab-hover-bg, var(--p-hover)); box-shadow: var(--p-btab-hover-line, none); }
+  &:hover { --p-tab-bg: var(--p-btab-hover-bg, var(--p-hover)); box-shadow: none; }
   &.tf-active { --p-tab-bg: var(--p-btab-on-bg, var(--p-active-bg)); --p-tab-fg: var(--p-btab-on-fg, var(--p-active-text));
-    font-weight: var(--p-btab-on-w, 600); box-shadow: var(--p-btab-line, none); }
-  &.tf-active:only-of-type { font-weight: 600; box-shadow: none; }   /* main window: the only tab is the page title, a line would double the window tab */
+    font-weight: var(--p-btab-on-w, 600); box-shadow: none; }
+  &.tf-active:only-of-type { font-weight: 600; }
+}
+@container style(--p-wtab-plain: 1) {                                                      /* the only tab is the page title, a line would double the window tab */
+  :is(.tn-ribbon > header, .tn-ribbon > footer, :is(.tw-window, .tw-modal) > .page > header) > a:is(.tf-active:not(:only-of-type), :hover:not(.tf-active)) {
+    --p-tab-line: var(--p-border-strong); background: linear-gradient(var(--p-tab-line), var(--p-tab-line)) 50% 100% / calc(100% - 2 * var(--p-btab-px, 12px)) 2px no-repeat;
+    &.tf-active { --p-tab-line: var(--bs-primary); } }
 }
 /* Main window ribbon bar: 39 px with 28 px pills, cards and modals keep their height */
 app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribbon > header {
@@ -352,7 +357,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   > header > ul { --p-fade-bg: var(--p-surface-2); --p-fade-side: 48px; height: var(--p-wtab-h, 40px); padding-block: 0; }
   > header > ul > li { height: auto; margin-block: 0; padding-block: 0;
     > a { font-weight: 500; }
-    &.tf-active { border-bottom-width: var(--p-wtab-bw, 2px);                             /* framework 2 px line, setting `window-tabs` = `underline` draws it as a shadow + W40 */
+    &.tf-active { border-bottom-width: var(--p-wtab-bw, 2px);                             /* framework 2 px line, setting `window-tabs` = `underline` draws its own + W40 */
       color: var(--p-wtab-on-fg, var(--bs-primary)); }                                     /* active label: framework primary, `underline`: text color */
     &.tf-active > a { font-weight: var(--p-wtab-on-w, 600); }
     &:not(.tf-active, :hover) > a { color: var(--p-tab-inactive); }
@@ -391,13 +396,30 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     > ul { --p-thumb-c: transparent; --p-tl-thumb: transparent;
       height: calc(var(--p-tl-h) + 8px); margin-bottom: -8px; align-items: flex-start;
       background: linear-gradient(var(--p-tl-thumb), var(--p-tl-thumb)) var(--p-tl-x) calc(var(--p-tl-h) - 2px) / var(--p-tl-w) 2px no-repeat scroll,
-        linear-gradient(var(--p-border), var(--p-border)) 0 calc(var(--p-tl-h) - 1px) / 100% 1px no-repeat local;
+        linear-gradient(var(--p-border), var(--p-border)) var(--p-tl-l, 12px) calc(var(--p-tl-h) - 1px) / calc(100% - var(--p-tl-l, 12px) - var(--p-tl-r, 12px)) 1px no-repeat local;
       animation: p-tl-thumb linear both; animation-timeline: scroll(self inline); }
     > ul > li { height: var(--p-tl-h); }
     > ul:hover { --p-thumb-c: transparent; --p-tl-thumb: var(--p-border-strong); }
     > ul::-webkit-scrollbar { height: 8px; }
     > ul::-webkit-scrollbar-thumb { border: 0; border-bottom: 6px solid transparent; border-radius: 0; min-height: 0; }
   }
+}
+/* Lines of the tabs on the lines of the content: the line of a tab is as wide as its text, 12 px from both edges of the tab,
+   and the line of the bar runs from the first text to the end of the content. Settings `window-tabs` and `tab-strips` = `underline`. */
+@container style(--p-wtab-plain: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li:is(.tf-active, :hover) {
+    --p-tab-line: var(--p-border-strong); background: linear-gradient(var(--p-tab-line), var(--p-tab-line)) 12px 100% / calc(100% - 16px) 2px no-repeat;
+    &.tf-active { --p-tab-line: var(--bs-primary); } }
+}
+@container style(--p-pill-plain: 1) {
+  .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) > ul > li:is(.tf-active, :hover) {
+    --p-tab-line: var(--p-border-strong); background: linear-gradient(var(--p-tab-line), var(--p-tab-line)) 50% 100% / calc(100% - 24px) 2px no-repeat;
+    &.tf-active { --p-tab-line: var(--bs-primary); } }
+}
+@container style(--p-tabs-line: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header { --p-tl-l: 16px; --p-tl-r: 16px; }
+  @media (min-width: 768px) {                                                              /* here a bar ends with its content */
+    .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs { > header, > section .tc-tabs > header { --p-tl-r: 0px; } } }
 }
 /* Setting `panels` = `flat`: the main window and the card panels lose their frame, corners and glow.
    The window is one surface, the line under the tabs and the ribbon separate its parts. The margin is 0 through --p-ws-t in W1. */
@@ -502,19 +524,21 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
           > .tl-stack > div > :is(.td, .te, .tl-formgroup, .tp-button) { margin-inline: 0; } } }
     }
   }
-  /* A window without the card and the tabs of a card window, e.g. Wersja: a form and lists in one pane.
+  /* A window or a dialog without the workspace of a card window, e.g. Wersja, Rozszerzenie: a form and lists in one pane.
      The title, the fields, the tab text and the lists stand on one line 22 px from both window edges, like a form in a card window. */
   @media (min-width: 768px) {
-    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+    .tw.tw-window > .page > section > .tc-tabs { container-type: inline-size;
       > section > .tl-grid { width: calc(100cqi - 20px);                                 /* the scrollbar lies in the right margin */
         > .row > * > .tl-formgroup > .tl-grid { margin-inline: -12px; }                    /* fields of a titled group, fw: 12 px further in */
         > .row > * > .tc-tabs { --p-tor-x: 0px; > section { padding-inline: 0; }
           > section:has(> .td:only-child) { padding-inline: 12px; > .td:only-child { margin: 0; } } } }
-      :is(section > table.tl-grid > tr, section > table.tl-grid > tbody > tr) > td > .tl-formgroup > :is(.tl-grid, .tl-stack) { margin-inline: -12px; }
+      :is(section > table.tl-grid > tr, section > table.tl-grid > tbody > tr) > td > .tl-formgroup {
+        > :is(.tl-grid, .tl-stack) { margin-inline: -12px; }
+        > .td-datagrid { margin-inline: 0; } }                                             /* a list under its label, e.g. Referencje, in line with it */
       > section > .tc-tabs { --p-tor-x: 0px; container-type: inline-size; > section { padding-inline: 0; > .tl-stack { width: 100cqi; } } } }
   }
   @media (max-width: 767.98px) {                                                           /* the same on the 16 px line of the phone */
-    .tw-window:not(.v-card) > .page > section > .tc-tabs { container-type: inline-size;
+    .tw.tw-window > .page > section > .tc-tabs { container-type: inline-size;
       > section:has(> .tl-grid) { padding: 6px 16px 0; --p-fade-pad: 6px; }
       > section > .tl-grid { width: calc(100cqi - 32px);
         > .row > * > .tl-formgroup { margin-inline: 0; > .tl-grid { margin-inline: -12px; } }
@@ -524,10 +548,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   }
   @media (max-width: 767.98px) {
     /* Tabs of a whole window or pane, e.g. Weryfikacja kodu or FV | PR | ZA: their text on the 16 px line like the tabs of panels */
-    .tw-window:not(.v-card) > .page > section > .tc.tc-tabs.tf-noborder, .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tc.tc-tabs.tf-noborder {
+    .tw.tw-window > .page > section > .tc.tc-tabs.tf-noborder, .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tc.tc-tabs.tf-noborder {
       --p-tor-x: 4px; > header { margin-inline: 4px; }
       > section:has(> .tl-grid.v-list) { padding-top: 10px; --p-fade-pad: 10px; } }          /* a list search 14 px below the tabs */
-    .tw-window:not(.v-card) > .page > section > .tc.tc-tabs.tf-noborder { --p-tor-top: 4px;
+    .tw.tw-window > .page > section > .tc.tc-tabs.tf-noborder { --p-tor-top: 4px;
       > section:has(> .tc-tabs) { padding-inline: 0;
         > .tc.tc-tabs { --p-tor-x: 4px; margin-inline: 0; > header { margin-inline: 4px; } > section { padding-inline: 16px; .tl-formgroup { margin-inline: 0; } } } }
       :is(section > table.tl-grid > tr, section > table.tl-grid > tbody > tr) > td {
@@ -544,7 +568,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
   @media (max-width: 767.98px) {
     :is(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-stack, > .tl-grid):not(:has(> .v-scheduler-container)),
       .tw-window.v-card .tc-workspace > .tc-tabs > section:has(> .v-list, > .tl-stack > * > .td-datagrid.tf-fill:only-child),
-      .tw-window:not(.v-card) > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tc-tabs > section) {
+      .tw.tw-window > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tc-tabs > section) {
       /* The framework phone list stands 4 px out and its rows 4 px in, so the search field and the grouping bar take the 4 px back.
          W22 sets no margin on the lists of a pane with detail cards and the framework none on the mail list,
          so there the rows lose the 4 px instead. */
@@ -685,9 +709,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tc-group-header { --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); }
 /* The label of a whole group of fields in a window without group boxes, e.g. Wersja, is a title like .tc-group-header */
 @container style(--p-flat: 1) {
-  .tw-window:not(.v-card) > .page > section > .tc-tabs :is(section > .tl-grid > .row, section > table > tr, section > table > tbody > tr) > * > .tl-formgroup:has(> :is(.tl-grid, .tl-stack) .tp-label) > .tp-label {
+  .tw.tw-window > .page > section > .tc-tabs :is(section > .tl-grid > .row, section > table > tr, section > table > tbody > tr) > * > .tl-formgroup:has(> :is(.tl-grid, .tl-stack) .tp-label) > .tp-label {
     top: 0; width: auto; max-width: none; height: auto; margin: 0 0 4px; padding-bottom: var(--p-grp-pb); border-bottom: 1px solid var(--p-gh-line, var(--p-grp-line));
     color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
+}
+/* A field without its own label in a group, e.g. GIT in Weryfikacja kodu, in line with the label of the group. fw: the text field had no margin */
+@container style(--p-flat: 1) {
+  .tl-formgroup > .tl-grid > .row > [class*="col-"] > :is(.te-text, .te-textarea) { width: calc(100% - 24px); max-width: none; margin-inline: 12px; }
+  .tl-formgroup > .tl-grid > .row + .row > [class*="col-"] > :is(.te-text, .te-textarea) { margin-top: 8px; }
+  /* A list under its label, e.g. Referencje: its search field starts and ends with the field next to it. Other lists: 4 px lower, 34 px high */
+  .tl-formgroup > .tp-label + .td-datagrid.td { margin-top: 0; > header > .te-search { height: var(--p-field-h); min-height: 0; margin-top: 0; } }
 }
 /* A group on a settings page, e.g. Uprawnienia, has no section title above it, so it is the section and has its title. The phone already has it. */
 @container style(--p-flat: 1) {

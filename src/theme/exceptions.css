@@ -47,6 +47,9 @@ html:not(#cloud-theme-off) {
       padding-top: var(--p-pane-pt-form, var(--p-pane-pt, 4px)) !important; }
     > .tc-tabs.tf-noborder:has(> section .tl-split-panel > .td-datagrid.tf-fill) { height: 100% !important; } }
 }
+/* W45 Tabs with a list under the fields of a card - fw: .tc-tabs { height: calc(100% - 12px) !important }.
+   As high as the list, because the 12px cut its last row. */
+.tw-window > .page > section > .tc-tabs > section > .tl-grid > .row > * > .tc-tabs:has(> section > .td-datagrid.tf-fill:only-child) { height: auto !important; }
 
 /* W6 Pill track and pills - fw: collapsed card border, bold .tf-topactive, hover and selection background and shadow */
 .tc-tabs > header:not(:where(.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header)) {
@@ -54,15 +57,11 @@ html:not(#cloud-theme-off) {
   > ul { border: 0 !important; }
   > ul > li { border: 0 !important; background-color: var(--p-pill-bg) !important; font-weight: var(--p-pill-w) !important;
     &.tf-active { box-shadow: var(--p-pill-shadow, none) !important; }
-    &:not(.tf-active):hover { box-shadow: var(--p-pill-hover-line, none) !important; }   /* Setting `tab-strips`: underline on hover, framework value none */
+    &:not(.tf-active):hover { box-shadow: none !important; }
     > a { font-weight: inherit !important; } } }
 
-/* W40 Main window tabs with setting `window-tabs` set to `underline`: line under the active and hovered tab as a shadow.
-   fw: li.tf-active, li:hover { box-shadow: none !important }. Without the setting the value is none, like the framework.
-   fw: li:not(.tf-active):hover { background-color !important }, a pill left from the framework, which `underline` drops */
-.tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li {
-  &.tf-active { box-shadow: var(--p-wtab-line, none) !important; }
-  &:not(.tf-active):hover { box-shadow: var(--p-wtab-hover-line, none) !important; } }
+/* W40 Main window tabs with setting `window-tabs` set to `underline` - fw: li:not(.tf-active):hover { background-color !important },
+   a pill left from the framework. The line under the tab: roles.css */
 @container style(--p-wtab-plain: 1) {
   .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > header > ul > li:not(.tf-active):hover {
     background-color: transparent !important; border-radius: 0 !important; } }

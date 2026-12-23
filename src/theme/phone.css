@@ -38,7 +38,7 @@ html:not(#cloud-theme-off) {
     mask-image: linear-gradient(to left, transparent, #000 48px); mask-size: calc(100% + 48px) 100%; mask-repeat: no-repeat;
     mask-position: calc(100% + var(--p-mr)) 0; animation: p-mr linear both; animation-timeline: scroll(self inline);
     animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%;
-    > a { display: block; flex: 0 0 auto; padding: 0 10px; max-width: calc(18ch + 20px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    > a { --p-btab-px: 10px; display: block; flex: 0 0 auto; padding: 0 var(--p-btab-px); max-width: calc(18ch + 20px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
       height: calc(40px - 2 * var(--p-btab-bar-py, 4px)); line-height: calc(40px - 2 * var(--p-btab-bar-py, 4px));
       margin-bottom: 0; }                                                                   /* fw: -1 px over the bar border */
     > :is(a, button, div):first-child { position: sticky; left: 0; z-index: 2; flex: none; background: var(--p-surface); box-shadow: -16px 0 0 var(--p-surface);

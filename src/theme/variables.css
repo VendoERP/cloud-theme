@@ -181,7 +181,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-wt-flex / -m / -pad / -maxw / -bw / -r / -lh: window title as plain text from the left, like the framework .flex-fill,
      -flex in W3 - `top-bar`
    --p-bar-h / --p-bar-fg: top bar height and button color - `top-bar`
-   --p-btab-r / -h / -self / -hover-bg / -hover-line / -on-bg / -on-fg / -on-w / -line / -px: top bar tabs and page title,
+   --p-btab-r / -h / -self / -hover-bg / -on-bg / -on-fg / -on-w / -px: top bar tabs and page title,
      without -h / -self / -px also the tabs of the phone bottom bar, pills by default - `window-tabs`
    --p-btab-bar-py: phone bottom bar padding above and below the tabs - `window-tabs`
 
@@ -190,11 +190,12 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-pane-pt / -pb: main window pane padding, W5 - `workspace-spacing`
    --p-pane-pb-cut: part of --p-pane-pb left out, none by default, W5 - `panels`
    --p-wtabs-r / -glow / -bd: window panel - `workspace-spacing`, `text-colors`
-   --p-wtab-h / -bw / -on-w / -line / -hover-line: main window tab bar and line, framework look by default, W40 - `window-tabs`
+   --p-wtab-h / -bw / -on-w: main window tab bar, framework look by default, W40 - `window-tabs`
    --p-wtab-on-fg / -pl / -x-d / -x-c / -x-w / -x-ml / -x-pad: active tab text, tab padding, close button - `window-tabs`
    --p-tabs-line: 1 turns the main window tab scrollbar into a part of the line under the tabs, an @container style()
      condition in roles.css - `tab-scrollbar`
-   --p-wtab-plain: 1 drops the framework hover pill of the main window tabs, an @container style() condition in W40 - `window-tabs`
+   --p-wtab-plain: 1 draws a line under the text of a main window tab and drops the framework hover pill,
+     an @container style() condition in roles.css and W40 - `window-tabs`
    --p-wtab-x-on / -x-pe: close button of the active tab without hover, opacity 0 or 1 and pointer events.
      Hidden by default - `window-tabs`
    --p-win-sh: card window shadow, read inside @container style(--p-shadow-sm: none) in roles.css - `shadows`
@@ -211,7 +212,8 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-tk-top / --p-tk-x: pill track in a card panel - `tab-strips`
    --p-pill-weight / -on-weight: pill text weight - `inactive-tabs`, `tab-strips`
    --p-pill-on-bg / -on-fg / -r / -shadow: active pill - `form-tabs`, `tab-strips`, `form-background`
-   --p-pill-hover-bg / -hover-line: pill under the cursor, W6 - `tab-strips`
+   --p-pill-hover-bg: pill under the cursor, W6 - `tab-strips`
+   --p-pill-plain: 1 draws a line under the text of the other tabs, an @container style() condition in roles.css - `tab-strips`
    --p-list-pane-pt: gap between the tabs and the list in a card window or modal, 0 by default - `tab-strips`
 
    Document kinds
