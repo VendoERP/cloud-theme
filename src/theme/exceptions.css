@@ -195,7 +195,7 @@ html:not(#cloud-theme-off) {
   > tbody { box-shadow: none !important; }                                                  /* fw: also a shadow under the separator on the desktop */
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }   /* a row of --p-row-h */
-  > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-surface) !important; }   /* fw: phone only */
+  > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--p-cell-bg, var(--table-tile-surface)) !important; }   /* fw: phone only */
   > tbody.tf-active:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-active-bg) !important; }
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
 .td-datagrid-details > table > tbody > tr {   /* W22 Details grid - fw: backgrounds, paddings, label size, vendo: row hover, bs: .text-end, .fw-bold, .me-1, inline: icon size */
@@ -348,6 +348,12 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
   > .row > .col-auto .tn-toolbox > button { background: var(--p-send-bg) !important; border: 0 !important; color: var(--p-ink-primary) !important; } }
 .tc-tabs > section:has(> iframe.v-map) { padding: 4px 12px 12px !important; overflow: hidden !important;   /* W37 Map - fw: vendo-theme .v-map 100vh */
   > iframe.v-map { width: 100% !important; height: auto !important; border: 0 !important; } }
+/* W46 Record held for a drag and the place for it - fw: .dragging gives a blue background and white text and removes the shadow,
+   .drop gives a blue background and a 4 px border. The look: roles.css, cards: phone.css and W22 */
+.td-datagrid > section > table > tbody > tr:is(.dragging, .drop), .td-datagrid > section > table > tbody:is(.dragging, .drop) {
+  background-color: var(--p-rec-bg, transparent) !important; color: inherit !important; }
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging { box-shadow: 0 6px 16px -4px rgba(var(--bs-primary-rgb), .4) !important; }
+.td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { border: var(--p-rec-bd, 0) !important; }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }                             /* W38 File drop zone - fw: .visually-hidden removes the border */
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;   /* W39 Pagination - fw: vendo-theme active page */

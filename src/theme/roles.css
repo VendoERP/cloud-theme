@@ -1076,6 +1076,20 @@ footer .tn-navmenu {
   .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
   .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
 }
+/* A record held for a drag and the place for it, + W46. The application puts the classes on the element with data-handle:
+   a <tr> of a full list, a <tbody> on the phone (phone.css). The text keeps its color */
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging {
+  position: relative; z-index: 2; outline: 2px solid var(--bs-primary); outline-offset: -2px; border-radius: var(--p-r); cursor: grabbing; }
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging > tr {
+  --p-cell-bg: color-mix(in srgb, rgb(var(--bs-primary-rgb)) 9%, var(--p-surface)); --p-cell-line: transparent; }
+.td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { --p-drop: var(--bs-primary); }
+.td-datagrid > section > table > tbody > tr.drop-blocked, .td-datagrid > section > table > tbody.drop-blocked { --p-drop: var(--bs-danger); }
+.td-datagrid > section > table > tbody > tr.drop-child, .td-datagrid > section > table > tbody.drop-child { outline: 1px dashed var(--p-drop); outline-offset: -1px; border-radius: var(--p-r); }
+/* A thin dashed line between two rows. A background, because a pseudo-element of a <tr> takes the place of a cell */
+.td-datagrid > section > table > tbody > tr.drop-before, .td-datagrid > section > table > tbody > tr.drop-after {
+  --p-cell-line: transparent; background: repeating-linear-gradient(90deg, var(--p-drop) 0 5px, transparent 5px 9px) 0 0 / 100% 1px no-repeat; }
+.td-datagrid > section > table > tbody > tr.drop-after { background-position: 0 100%; }
+.td-datagrid > section > table > tbody > tr.drop-after + tr { --p-cell-line: transparent; }
 /* List states: :has() on the list pane with a child-only path, which is cheap */
 .td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child) {                 /* one row or empty: no fade */
   &::after, > table > thead::after { display: none; }

@@ -16,6 +16,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - On the phone, a tap on a link that opens only with Ctrl, e.g. `Numer`, selects the record. Before, it did nothing.
 
+- A record held for a drag, e.g. in `Zdarzenia - Priorytety`, has a frame in the main color and keeps the color of its text. A dashed line shows where it lands. Before, its text turned white.
+
 ## [0.1.11] - 2026-12-23
 
 ### Changed

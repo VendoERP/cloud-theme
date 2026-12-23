@@ -19723,6 +19723,19 @@ footer .tn-navmenu {
   .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
 }
 
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging {
+  position: relative; z-index: 2; outline: 2px solid var(--bs-primary); outline-offset: -2px; border-radius: var(--p-r); cursor: grabbing; }
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging > tr {
+  --p-cell-bg: color-mix(in srgb, rgb(var(--bs-primary-rgb)) 9%, var(--p-surface)); --p-cell-line: transparent; }
+.td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { --p-drop: var(--bs-primary); }
+.td-datagrid > section > table > tbody > tr.drop-blocked, .td-datagrid > section > table > tbody.drop-blocked { --p-drop: var(--bs-danger); }
+.td-datagrid > section > table > tbody > tr.drop-child, .td-datagrid > section > table > tbody.drop-child { outline: 1px dashed var(--p-drop); outline-offset: -1px; border-radius: var(--p-r); }
+
+.td-datagrid > section > table > tbody > tr.drop-before, .td-datagrid > section > table > tbody > tr.drop-after {
+  --p-cell-line: transparent; background: repeating-linear-gradient(90deg, var(--p-drop) 0 5px, transparent 5px 9px) 0 0 / 100% 1px no-repeat; }
+.td-datagrid > section > table > tbody > tr.drop-after { background-position: 0 100%; }
+.td-datagrid > section > table > tbody > tr.drop-after + tr { --p-cell-line: transparent; }
+
 .td-datagrid > section:has(> table > tbody:only-of-type > tr:only-child) {
   &::after, > table > thead::after { display: none; }
 }
@@ -20261,6 +20274,11 @@ html:not(#cloud-theme-off) {
       border-radius: var(--p-r); background: var(--p-card-bg); transition: box-shadow .15s, border-color .15s;
       &:last-child { margin-bottom: 4px; }
       &.tf-active { --p-card-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), .16); border-color: var(--bs-primary); }
+
+      &.dragging { --p-rec-bg: var(--p-card-bg); --p-card-shadow: 0 0 0 4px rgba(var(--bs-primary-rgb), .3); border-color: var(--bs-primary); outline: none; }
+      &.drop { --p-rec-bg: var(--p-card-bg); --p-rec-bd: 1px solid var(--p-border-strong); --p-drop-gap: 7px; overflow: visible; outline: none; }
+      &.drop.tf-active { --p-rec-bd: 1px solid var(--bs-primary); }
+      &.drop.drop-child { --p-rec-bd: 1px dashed var(--p-drop); }
       > tr { --p-cell-bg: transparent; }
       @media (hover: hover) {
         &:hover { background: linear-gradient(var(--p-row-hover), var(--p-row-hover)), var(--p-card-bg); } }
@@ -20359,11 +20377,21 @@ html:not(#cloud-theme-off) {
     > thead > tr { border-bottom: 1px solid var(--p-border);
       > th:last-child > a { width: 18px; margin-right: 2px; } }
     > tbody > tr { border: 0; }
+
+    > tbody:is(.dragging, .drop-child) { position: relative; outline: none; }
+    > tbody:is(.dragging, .drop-child)::after { content: ""; position: absolute; z-index: 3; inset: 0; height: auto; border: 1px dashed var(--p-drop); border-radius: var(--p-r); pointer-events: none; }
+    > tbody.dragging::after { border: 2px solid var(--bs-primary); }
     > tbody > tr + tr { display: block; }
     > tbody > tr + tr > td.td-datagrid-details { display: block; padding-bottom: 6px; }
     > tbody > tr + tr > td.td-datagrid-details > table > tbody { padding: 2px 10px 6px var(--p-plain-text-x);
       > tr:nth-child(1 of :not(:has(> td + td:empty))) > td:first-child::before { content: ""; position: absolute; z-index: -1; inset: -200vmax; } }
   }
+
+  .td-datagrid:not(.v-mail-client__list) > section > table > tbody.drop { position: relative; z-index: 1; }
+  .td-datagrid:not(.v-mail-client__list) > section > table > tbody.drop-before::before,
+  .td-datagrid:not(.v-mail-client__list) > section > table > tbody.drop-after::before {
+    content: ""; position: absolute; inset: calc(-1 * var(--p-drop-gap, 1px)) 0 auto; height: 0; border-top: 1px dashed var(--p-drop); pointer-events: none; }
+  .td-datagrid:not(.v-mail-client__list) > section > table > tbody.drop-after::before { inset: auto 0 calc(-1px - var(--p-drop-gap, 0px)); }
 }
 
 @layer theme-exceptions {
@@ -20518,7 +20546,7 @@ html:not(#cloud-theme-off) {
   > tbody { box-shadow: none !important; }
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }
-  > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-surface) !important; }
+  > tbody:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--p-cell-bg, var(--table-tile-surface)) !important; }
   > tbody.tf-active:not(.td-datagrid-rs) > tr > td:not([style*=background]) { background-color: var(--table-tile-active-bg) !important; }
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
 .td-datagrid-details > table > tbody > tr {
@@ -20659,6 +20687,11 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
   > .row > .col-auto .tn-toolbox > button { background: var(--p-send-bg) !important; border: 0 !important; color: var(--p-ink-primary) !important; } }
 .tc-tabs > section:has(> iframe.v-map) { padding: 4px 12px 12px !important; overflow: hidden !important;
   > iframe.v-map { width: 100% !important; height: auto !important; border: 0 !important; } }
+
+.td-datagrid > section > table > tbody > tr:is(.dragging, .drop), .td-datagrid > section > table > tbody:is(.dragging, .drop) {
+  background-color: var(--p-rec-bg, transparent) !important; color: inherit !important; }
+.td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging { box-shadow: 0 6px 16px -4px rgba(var(--bs-primary-rgb), .4) !important; }
+.td-datagrid > section > table > tbody > tr.drop, .td-datagrid > section > table > tbody.drop { border: var(--p-rec-bd, 0) !important; }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;
