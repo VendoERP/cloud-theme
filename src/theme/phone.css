@@ -135,6 +135,8 @@ html:not(#cloud-theme-off) {
     /* The pane scrolls, the list grows with its cards. fw: tf-fill max-height: 100% kept the list one pane tall with the cards
        overflowing, so the bottom fade, which cannot leave the list end, rose into the cards while scrolling */
     .tl-split-panel, .td-datagrid { overflow: visible; max-height: none; }
+    /* The same for a split right in the pane, e.g. Uprawnienia. fw: 100% kept it one pane tall, and the bottom fade stayed in the middle of the cards */
+    > .tl-split { height: auto; min-height: 100%; }
     .tl-split-panel { margin-inline: 0; }                                                  /* List starts at the pane edge (+ W22) */
   }
   .tc-tabs.tf-noborder > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { padding-top: 0; --p-fade-pad: 0px; }
@@ -172,7 +174,8 @@ html:not(#cloud-theme-off) {
     &:first-child + tr { border-top-color: var(--p-border); }
     &:first-child { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 8px 0;
       > td + td { color: var(--p-text); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
-        svg, img { width: 20px; height: 20px; vertical-align: -4px; } }
+        svg, img { width: 20px; height: 20px; vertical-align: -4px; }
+        .tp.tp-checkbox { transform-origin: left center; } }
     }
   }
   /* A group title in a list of detail cards. fw: the detail card mode hides every cell but the details and the checkbox */
@@ -195,6 +198,7 @@ html:not(#cloud-theme-off) {
       &:first-child { border-top: none; }
     }
     .tp-badge { display: inline-block; vertical-align: middle; }
+    .tp.tp-checkbox { transform-origin: right center; }                                   /* fw scales it by 1.2, and the cell cuts what sticks out */
   }
 
   /* Plain list, e.g. Zdarzenia: a line per record and per group, records apart by the 1 px separator like on the desktop.

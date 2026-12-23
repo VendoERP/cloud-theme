@@ -82,7 +82,7 @@ html:not(#cloud-theme-off) {
 /* W8 Fields. Input group buttons and addons - fw: .tc-input-group button border, vendo-theme color in dark mode.
    Checkbox - fw */
 .tc-input-group > button, .tc-input-group > span { border-color: var(--p-border-strong) !important; color: var(--p-in-fg) !important; }
-.tl-formgroup .tc-input-group:not(:has(> span)) > button { border: 0 !important; background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; }
+:is(.tl-formgroup .tc-input-group, .tl-stack > * > .tc-input-group):not(:has(> span)) > button { border: 0 !important; background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; }
 .tp.tp-checkbox { border: 1.5px solid var(--p-check-bd, var(--p-border-strong)) !important;   /* --p-check-bd / -r: settings `field-style` and `radius-scale` */
   border-radius: var(--p-check-r, clamp(2px, calc(var(--p-r) / 2 + 1px), 6px)) !important; }
 

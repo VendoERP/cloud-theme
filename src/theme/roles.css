@@ -469,6 +469,9 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         > .tl-split-panel:last-child { max-width: none; margin-right: -6px; } }
       /* A list under the label of its field group, e.g. Aktualne prace: in line with the label. fw: 12 px further in */
       > .tl-grid > .row > * > .tl-formgroup > .td-datagrid { margin-inline: 0; }
+      /* A list in a subgroup, e.g. Grupy in Uprawnienia: the title and the list on the lines of the fields above. fw: a card 14 px further in,
+         4 px of them stay as a forced margin, W7 */
+      .tc-group .tc-group:has(> section > .td-datagrid) { > header { --p-t-mx: 8px; } > section { margin-inline: -4px; padding-inline: 0; } }
     }
     /* The card next to a list ends where every pane ends, 17 px before the pane edge. Its scrollbar lies in this margin.
        The first label stands 14 px below the tabs like in a card window. */
@@ -535,7 +538,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-split) { padding: 8px 16px 0;
       > .tl-split > .tl-split-panel:first-child > .td-datagrid { margin-top: 0; }
       &:not(:has(tr:first-child > .td-datagrid-details)) > .tl-split > .tl-split-panel:first-child { padding-inline: 4px; }
-      > .tl-split > .tl-split-panel:last-child { margin-right: -12px; .row > :has(> .td-datagrid.tf-fill) { padding-inline: 12px; } } }
+      > .tl-split > .tl-split-panel:last-child { margin-right: -12px; .row > :has(> .td-datagrid.tf-fill) { padding-inline: 12px; > .tc-group-header { --p-t-mx: 0px; } } } }
   }
   /* Phone lists on the 16 px line: a list in a main window pane, a list alone in a card window pane, a list in a window like Wersja */
   @media (max-width: 767.98px) {
@@ -686,6 +689,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     top: 0; width: auto; max-width: none; height: auto; margin: 0 0 4px; padding-bottom: var(--p-grp-pb); border-bottom: 1px solid var(--p-gh-line, var(--p-grp-line));
     color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
 }
+/* A group on a settings page, e.g. Uprawnienia, has no section title above it, so it is the section and has its title. The phone already has it. */
+@container style(--p-flat: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child .tc-group:not(.tc-group .tc-group) > header {
+    --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child > * > :first-child > .tc-group:first-child > header,
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child > * > .row:first-child > * > .tc-group:first-child > header { --p-t-gap: 0px; }
+}
 /* Filters next to a list or the calendar are a narrow side panel, so their titles can be lighter than those of a form */
 .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
   --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
@@ -736,8 +746,10 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .te-tags { border-radius: var(--p-field-r, var(--p-r)); }
 /* Group inside a tag field: only .te-tags has a border. Specificity 1,3,1 beats 1,2,2 of the field group border below. */
 .te-tags > .tc-input-group, .tl-formgroup .te-tags > .tc-input-group { border: none; background: transparent; box-shadow: none; }
+/* A field group without a label stands in the stack with its 12 px margins. bs: width 100%, so it stuck out by them and lost its … button */
+.tl-stack > * > .tc-input-group { width: auto; }
 /* Field group without a suffix, i.e. field + × / … / ▾: the group has the border, the field and buttons inside have none. */
-.tl-formgroup .tc-input-group:not(:has(> span)) {
+.tl-formgroup .tc-input-group:not(:has(> span)), .tl-stack > * > .tc-input-group:not(:has(> span)) {
   flex-wrap: nowrap; border: 1px solid var(--p-field-bd, var(--p-border-strong)); border-radius: var(--p-field-r, var(--p-r)); background: var(--p-field-bg);
   transition: border-color .15s, box-shadow .15s;
   &:hover { border-color: var(--p-border-hover); }
@@ -753,7 +765,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tl-formgroup .te-tags > .tc-input-group > .te, .tl-formgroup .te-tags > .tc-input-group > input { height: calc(var(--p-field-h) - 2px); min-height: calc(var(--p-field-h) - 2px);
   border: none; background: transparent; box-shadow: none; }
 .te:not([type=checkbox], [type=radio]):focus, .te-combo:focus, .form-control:focus,
-.tl-formgroup .tc-input-group:not(:has(> span)):focus-within, .te-tags:focus-within {
+.tl-formgroup .tc-input-group:not(:has(> span)):focus-within, .tl-stack > * > .tc-input-group:not(:has(> span)):focus-within, .te-tags:focus-within {
   border-color: var(--p-focus); box-shadow: var(--p-field-ring, none); outline: none; }
 .tc-input-group {
   > input, > button, > span, > div { border-radius: 0; }

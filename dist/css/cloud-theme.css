@@ -19177,6 +19177,8 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
         > .tl-split-panel:last-child { max-width: none; margin-right: -6px; } }
 
       > .tl-grid > .row > * > .tl-formgroup > .td-datagrid { margin-inline: 0; }
+
+      .tc-group .tc-group:has(> section > .td-datagrid) { > header { --p-t-mx: 8px; } > section { margin-inline: -4px; padding-inline: 0; } }
     }
 
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-grid.v-list > .row > div:last-child:has(> .tc-tabs.v-card) {
@@ -19238,7 +19240,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section:has(> .tl-split) { padding: 8px 16px 0;
       > .tl-split > .tl-split-panel:first-child > .td-datagrid { margin-top: 0; }
       &:not(:has(tr:first-child > .td-datagrid-details)) > .tl-split > .tl-split-panel:first-child { padding-inline: 4px; }
-      > .tl-split > .tl-split-panel:last-child { margin-right: -12px; .row > :has(> .td-datagrid.tf-fill) { padding-inline: 12px; } } }
+      > .tl-split > .tl-split-panel:last-child { margin-right: -12px; .row > :has(> .td-datagrid.tf-fill) { padding-inline: 12px; > .tc-group-header { --p-t-mx: 0px; } } } }
   }
 
   @media (max-width: 767.98px) {
@@ -19379,6 +19381,13 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     color: var(--p-grp-color, var(--p-text)); font-size: var(--p-gh-size, var(--p-grp-size)); font-weight: var(--p-grp-weight); line-height: 1.5; letter-spacing: 0; }
 }
 
+@container style(--p-flat: 1) {
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child .tc-group:not(.tc-group .tc-group) > header {
+    --p-t-size: var(--p-gh-size, var(--p-grp-size)); --p-t-line: var(--p-gh-line, var(--p-grp-line)); --p-t-gap: var(--p-gh-gap, var(--p-grp-gap)); }
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child > * > :first-child > .tc-group:first-child > header,
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section > .tl-split > .tl-split-panel:last-child > * > .row:first-child > * > .tc-group:first-child > header { --p-t-gap: 0px; }
+}
+
 .tl-split-panel:has(> .tl-stack):has(+ .tl-split-splitter + .tl-split-panel > :is(.td-datagrid, .td-scheduler)) .tc-group-header {
   --p-t-size: var(--p-gh-filters-size, var(--p-gh-size, var(--p-grp-size))); --p-t-line: var(--p-gh-filters-line, var(--p-gh-line, var(--p-grp-line))); }
 .tc-group:not(.tc-group .tc-group) > header {
@@ -19427,7 +19436,9 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 
 .te-tags > .tc-input-group, .tl-formgroup .te-tags > .tc-input-group { border: none; background: transparent; box-shadow: none; }
 
-.tl-formgroup .tc-input-group:not(:has(> span)) {
+.tl-stack > * > .tc-input-group { width: auto; }
+
+.tl-formgroup .tc-input-group:not(:has(> span)), .tl-stack > * > .tc-input-group:not(:has(> span)) {
   flex-wrap: nowrap; border: 1px solid var(--p-field-bd, var(--p-border-strong)); border-radius: var(--p-field-r, var(--p-r)); background: var(--p-field-bg);
   transition: border-color .15s, box-shadow .15s;
   &:hover { border-color: var(--p-border-hover); }
@@ -19443,7 +19454,7 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
 .tl-formgroup .te-tags > .tc-input-group > .te, .tl-formgroup .te-tags > .tc-input-group > input { height: calc(var(--p-field-h) - 2px); min-height: calc(var(--p-field-h) - 2px);
   border: none; background: transparent; box-shadow: none; }
 .te:not([type=checkbox], [type=radio]):focus, .te-combo:focus, .form-control:focus,
-.tl-formgroup .tc-input-group:not(:has(> span)):focus-within, .te-tags:focus-within {
+.tl-formgroup .tc-input-group:not(:has(> span)):focus-within, .tl-stack > * > .tc-input-group:not(:has(> span)):focus-within, .te-tags:focus-within {
   border-color: var(--p-focus); box-shadow: var(--p-field-ring, none); outline: none; }
 .tc-input-group {
   > input, > button, > span, > div { border-radius: 0; }
@@ -20205,6 +20216,8 @@ html:not(#cloud-theme-off) {
       background: linear-gradient(transparent, var(--p-fade-bg)); animation-name: p-out; animation-range: max(0px, calc(100% - var(--p-fade-len))) 100%; }
 
     .tl-split-panel, .td-datagrid { overflow: visible; max-height: none; }
+
+    > .tl-split { height: auto; min-height: 100%; }
     .tl-split-panel { margin-inline: 0; }
   }
   .tc-tabs.tf-noborder > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { padding-top: 0; --p-fade-pad: 0px; }
@@ -20241,7 +20254,8 @@ html:not(#cloud-theme-off) {
     &:first-child + tr { border-top-color: var(--p-border); }
     &:first-child { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 8px 0;
       > td + td { color: var(--p-text); font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
-        svg, img { width: 20px; height: 20px; vertical-align: -4px; } }
+        svg, img { width: 20px; height: 20px; vertical-align: -4px; }
+        .tp.tp-checkbox { transform-origin: left center; } }
     }
   }
 
@@ -20264,6 +20278,7 @@ html:not(#cloud-theme-off) {
       &:first-child { border-top: none; }
     }
     .tp-badge { display: inline-block; vertical-align: middle; }
+    .tp.tp-checkbox { transform-origin: right center; }
   }
 
   .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(> tbody > tr[data-handle]))):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
@@ -20356,7 +20371,7 @@ html:not(#cloud-theme-off) {
     color: var(--p-grp-color, var(--p-text)) !important; } }
 
 .tc-input-group > button, .tc-input-group > span { border-color: var(--p-border-strong) !important; color: var(--p-in-fg) !important; }
-.tl-formgroup .tc-input-group:not(:has(> span)) > button { border: 0 !important; background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; }
+:is(.tl-formgroup .tc-input-group, .tl-stack > * > .tc-input-group):not(:has(> span)) > button { border: 0 !important; background-color: var(--p-btn-on-bg, var(--p-btn-bg)) !important; }
 .tp.tp-checkbox { border: 1.5px solid var(--p-check-bd, var(--p-border-strong)) !important;
   border-radius: var(--p-check-r, clamp(2px, calc(var(--p-r) / 2 + 1px), 6px)) !important; }
 

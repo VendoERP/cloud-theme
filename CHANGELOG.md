@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- With `panels` = `flat`, a group on a settings page, e.g. `Uprawnienia` or `Parametry pracy`, has the title of a section, with the size and the line of `section-titles`.
+
+### Fixed
+
+- On the phone, the fade at the bottom of record cards stays at the bottom of the screen in `Uprawnienia` and in lists without filters. Before, it stayed in the middle of a card after scrolling.
+
+- On the phone, a check box in a record card, e.g. in `Uprawnienia`, shows all its edges.
+
+- A field without a label, e.g. `Wybór schematu` on the card of an event, ends with the other fields and has one frame with its buttons. Before, it stuck out on the right and its last button was cut.
+
+- With `panels` = `flat`, a list in a subgroup, e.g. `Grupy` in `Uprawnienia`, stands in line with the fields above it. Before, it was 14 px further in and out of line with its title.
+
 ## [0.1.9] - 2026-12-23
 
 ### Changed
