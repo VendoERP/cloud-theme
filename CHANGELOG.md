@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-23
+
 ### Changed
 
 - On the phone, a record card starts with one line of its icons and its main column, e.g. `Numer` or `Temat`, without column names. The fields below stand closer together without lines, with values on the right and a dash for an empty value.
