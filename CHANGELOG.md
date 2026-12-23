@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-23
+
 ### Changed
 
 - With `panels` = `flat`, a group on a settings page, e.g. `Uprawnienia` or `Parametry pracy`, has the title of a section, with the size and the line of `section-titles`.
