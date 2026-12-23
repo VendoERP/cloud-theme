@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Makieta testowa Vendo.Cloud (Vendo Lite) — wierna struktura DOM zebrana z działającej aplikacji 03.12.2026.
+  Makieta testowa Vendo.Cloud (Vendo Lite) — budowa stron jak w aplikacji, dane są zmyślone.
   Parametry adresu:
     ?view=list | event | invoice      (lista faktur / karta zdarzenia / karta faktury)
     &theme=light | dark               (data-bs-theme na <html>)
@@ -48,10 +48,10 @@
         <div class="tc tc-widget">
           <table class="tl tl-grid">
             <colgroup><col style="width:40px"><col><col style="width:30px"></colgroup>
-            <tr><td class="align-middle" rowspan="2"><span style="display:inline-flex;width:32px;height:32px;border-radius:6px;background:#cddc39;align-items:center;justify-content:center;font-weight:600">CW</span></td>
+            <tr><td class="align-middle" rowspan="2"><span style="display:inline-flex;width:32px;height:32px;border-radius:6px;background:#cddc39;align-items:center;justify-content:center;font-weight:600">HW</span></td>
                 <td><span class="tp tp-text fw-bold">FIRMA</span></td>
                 <td class="text-center align-middle" rowspan="2"><i class="img-fluid fal tp tp-image ms-auto me-auto">&#xf078;</i></td></tr>
-            <tr><td><span class="tp tp-text text-secondary">Czarnecki Wojciech</span></td></tr>
+            <tr><td><span class="tp tp-text text-secondary">Wrona Halina</span></td></tr>
           </table>
         </div>
       </div>
@@ -185,7 +185,7 @@
           <button><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i></button>
           <button><i class="img-fluid fal fal-2x">&#xf078;</i></button>
           <a class="tf-active">Ogólne</a><a>Flagi</a><a>Działania</a>
-          <span class="flex-fill text-center">4289/ZAD</span>
+          <span class="flex-fill text-center">1206/ZAD</span>
           <div class="tn tn-toolbox">
             <button class="justify-content-start"><i class="img-fluid fal">&#xf2d1;</i></button>
             <button class="justify-content-start"><i class="img-fluid fal">&#xf00d;</i></button>
@@ -237,7 +237,7 @@
                         <label class="tp tp-label"><a>Właściciel</a></label>
                         <div class="tl tl-grid"><div class="row">
                           <div class="col"><div class="tc tc-input-group">
-                            <input class="te te-lookup" type="text" value="Czarnecki Wojciech"><button>x</button><button>...</button>
+                            <input class="te te-lookup" type="text" value="Wrona Halina"><button>x</button><button>...</button>
                           </div></div>
                           <div class="col-auto"><div class="tn tn-toolbox">
                             <button class="justify-content-start"><i class="img-fluid fal">&#xf133;</i></button>
@@ -247,21 +247,21 @@
                       </div></div>
                       <div class="col-lg-6"><div class="tl tl-formgroup">
                         <label class="tp tp-label"><a>Wpisujący</a></label>
-                        <input class="te te-lookup" type="text" value="Czarnecki Wojciech">
+                        <input class="te te-lookup" type="text" value="Wrona Halina">
                       </div></div>
                     </div>
                     <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup">
                       <label class="tp tp-label">Temat</label>
-                      <textarea class="te te-textarea" rows="1">Telefon po ofercie 34/POZ/22/OF</textarea>
+                      <textarea class="te te-textarea" rows="1">Telefon po ofercie 12/CEN/26/OF</textarea>
                     </div></div></div>
                     <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup">
                       <label class="tp tp-label">Opis</label>
-                      <textarea class="te te-textarea" rows="2">2022-08-30 10:41 [admin] fgsdfg fd sdfg sd</textarea>
+                      <textarea class="te te-textarea" rows="2">Prośba o potwierdzenie terminu dostawy</textarea>
                     </div></div></div>
                     <div class="row">
                       <div class="col-lg-6"><div class="tl tl-formgroup">
                         <label class="tp tp-label"><a>Klient</a></label>
-                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ALBA EKOPLUS sp.z o.o."><button>x</button><button>...</button></div>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="Szkółka Zielony Gaj"><button>x</button><button>...</button></div>
                       </div></div>
                       <div class="col-lg-6"><div class="tl tl-formgroup">
                         <label class="tp tp-label"><a>Osoba klienta</a></label>
@@ -308,9 +308,9 @@
                           <colgroup><col style="width:120px"><col style="width:90px"><col><col style="width:90px"><col style="width:50px"></colgroup>
                           <thead><tr class="td-datagrid-cols"><th><span>Użytkownik</span></th><th><span>Login</span></th><th><span>Opis</span></th><th class="text-center"><span>Do wiadomości</span></th><th class="text-center"></th></tr></thead>
                           <tbody>
-                            <tr class="tf-active"><td>Czarnecki Wojciech</td><td><a>admin</a></td><td></td><td class="text-center"></td>
+                            <tr class="tf-active"><td>Wrona Halina</td><td><a>hwrona</a></td><td></td><td class="text-center"></td>
                               <td class="td-datagrid-toolbox"><button><i class="img-fluid fal text-success">&#xf00c;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
-                            <tr><td>Kowalski Jan</td><td><a>jkowalski</a></td><td>Handlowiec</td><td class="text-center"></td>
+                            <tr><td>Sikora Paweł</td><td><a>psikora</a></td><td>Handlowiec</td><td class="text-center"></td>
                               <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
                           </tbody>
                         </table></section>
@@ -346,7 +346,7 @@
           <button><i class="img-fluid fal text-primary fal-2x">&#xf0c7;</i></button>
           <button><i class="img-fluid fal fal-2x">&#xf078;</i></button>
           <a class="tf-active">Ogólne</a><a>Działania</a><a>CRM</a>
-          <span class="flex-fill text-center">Faktura VAT 15/POZ/26/FV</span>
+          <span class="flex-fill text-center">Faktura VAT 627/CEN/26/FV</span>
           <div class="tn tn-toolbox">
             <button class="justify-content-start"><i class="img-fluid fal">&#xf2d1;</i></button>
             <button class="justify-content-start"><i class="img-fluid fal">&#xf00d;</i></button>
@@ -393,9 +393,9 @@
                     <div class="tc tc-group-header"><span>Dane kontrahenta</span></div>
                     <div class="tl tl-stack">
                       <div><div class="tl tl-formgroup"><label class="tp tp-label"><a>Nabywca</a></label>
-                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ABIS Sp. z o.o."><button>x</button><button>...</button></div></div></div>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="Meble Dąbrowa sp. z o.o."><button>x</button><button>...</button></div></div></div>
                       <div><div class="tl tl-formgroup"><label class="tp tp-label"><a>Odbiorca</a></label>
-                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="ABIS Sp. z o.o."><button>x</button><button>...</button></div></div></div>
+                        <div class="tc tc-input-group"><input class="te te-lookup" type="text" value="Meble Dąbrowa sp. z o.o."><button>x</button><button>...</button></div></div></div>
                     </div>
                   </div>
                   <div><div class="tl tl-grid">
@@ -413,7 +413,7 @@
                       <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Obrót magazynowy</label><span class="te te-combo form-control text-truncate text-success">Wydany</span></div></div>
                     </div>
                     <div class="row">
-                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Numer</label><span class="te te-combo form-control text-truncate">15/POZ/26/FV</span></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Numer</label><span class="te te-combo form-control text-truncate">627/CEN/26/FV</span></div></div>
                       <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Stan realizacji</label><span class="te te-combo form-control text-truncate text-primary"><i class="img-fluid fal text-primary me-2">&#xf044;</i>W buforze</span></div></div>
                     </div>
                     <div class="row">
@@ -421,13 +421,13 @@
                       <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Podrodzaj</label><span class="te te-combo form-control text-truncate">Kraj</span></div></div>
                     </div>
                     <div class="row"><div class="col-lg-12"><div class="tl tl-formgroup"><label class="tp tp-label">Pozostało do zapłaty</label>
-                      <div class="tc tc-input-group"><input class="te te-numeric text-end" type="text" value="797,04"><span class="input-group-text">PLN</span></div></div></div></div>
+                      <div class="tc tc-input-group"><input class="te te-numeric text-end" type="text" value="612,54"><span class="input-group-text">PLN</span></div></div></div></div>
                   </div></div>
                   <div>
                     <div class="tc tc-group-header"><span>Pozostałe</span></div>
                     <div class="tl tl-grid"><div class="row">
-                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Grupa cenowa</label><span class="te te-combo form-control text-truncate">2. Hurtowa</span></div></div>
-                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Oddział</label><input class="te te-text" type="text" value="Firma sp.z o.o."></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Grupa cenowa</label><span class="te te-combo form-control text-truncate">Podstawowa</span></div></div>
+                      <div class="col-lg-6"><div class="tl tl-formgroup"><label class="tp tp-label">Oddział</label><input class="te te-text" type="text" value="Oddział Tarnów"></div></div>
                     </div></div>
                   </div>
                 </div>
@@ -446,9 +446,9 @@
                       <colgroup><col style="width:30px"><col style="width:40px"><col style="width:220px"><col><col style="width:80px"><col style="width:100px"><col style="width:110px"><col style="width:90px"></colgroup>
                       <thead><tr class="td-datagrid-cols"><th class="text-center"><span class="tp tp-checkbox"><span></span></span></th><th class="text-end"><span>Lp</span></th><th><span>Towar</span></th><th><span>Nazwa</span></th><th class="text-end"><span>Ilość</span></th><th class="text-end"><span>Cena netto</span></th><th class="text-end"><span>Wartość netto</span></th><th></th></tr></thead>
                       <tbody>
-                        <tr class="tf-active"><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">1</td><td><a>KEAN - Rozrusznik KEAN</a></td><td class="fw-bold"><a>Rozrusznik KEAN</a></td><td class="text-end"><a>2 szt</a></td><td class="text-end">324,00 PLN</td><td class="text-end">648,00 PLN</td>
+                        <tr class="tf-active"><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">1</td><td><a>KRZ-01 - Krzesło dębowe</a></td><td class="fw-bold"><a>Krzesło dębowe</a></td><td class="text-end"><a>2 szt</a></td><td class="text-end">156,50 PLN</td><td class="text-end">313,00 PLN</td>
                           <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf0c5;</i></button><button><i class="img-fluid fal text-danger">&#xf1f8;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
-                        <tr><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">2</td><td><a>FILTR-01 - Filtr oleju</a></td><td class="fw-bold"><a>Filtr oleju</a></td><td class="text-end"><a>10 szt</a></td><td class="text-end">18,50 PLN</td><td class="text-end">185,00 PLN</td>
+                        <tr><td class="text-center"><span class="tp tp-checkbox"><span></span></span></td><td class="text-end">2</td><td><a>UCH-128 - Uchwyt meblowy</a></td><td class="fw-bold"><a>Uchwyt meblowy</a></td><td class="text-end"><a>10 szt</a></td><td class="text-end">18,50 PLN</td><td class="text-end">185,00 PLN</td>
                           <td class="td-datagrid-toolbox"><button><i class="img-fluid fal">&#xf0c5;</i></button><button><i class="img-fluid fal text-danger">&#xf1f8;</i></button><button><i class="img-fluid fal">&#xf141;</i></button></td></tr>
                       </tbody>
                     </table></section>
@@ -471,32 +471,32 @@
   const groups = ['Ogólne','Dokumenty','Sprzedaż','Zakupy','Magazyn','Kartoteki','Płatności','CRM','Projekty','Produkcja','Serwis','Analizy','Księga handlowa','Środki trwałe','Kadry i płace','Administracja','Pomoc'];
   const nb = document.getElementById('navbar');
   nb.innerHTML = '<li><span>Ulubione<i class="img-fluid fal me-2">&#xf078;</i></span><ul>'
-    + '<li><a><i class="img-fluid fal">&#xf005;</i><span>Marek</span></a></li>'
-    + '<li><a><i class="img-fluid fal">&#xf0ae;</i><span>Moje Akceptacje</span></a></li>'
-    + '<li><a><i class="img-fluid fal">&#xf080;</i><span>Pulpit menadżerski</span></a></li></ul></li>'
+    + '<li><a><i class="img-fluid fal">&#xf005;</i><span>Klienci</span></a></li>'
+    + '<li><a><i class="img-fluid fal">&#xf0ae;</i><span>Moje zadania</span></a></li>'
+    + '<li><a><i class="img-fluid fal">&#xf080;</i><span>Pulpit sprzedaży</span></a></li></ul></li>'
     + groups.map(g => '<li><span>' + g + '<i class="img-fluid fal me-2">&#xf054;</i></span></li>').join('');
 
   // wiersze listy faktur
   const data = [
-    ['489/KRA/26/FV','01-12-2026','Zamknięty','success','CFI Systemy Informatyczne sp. z o.o.','LB','1 000,00 EUR','1 000,00 EUR','0,00 EUR',1],
-    ['488/KRA/26/FV','01-12-2026','Zamknięty','success','CFI Systemy Informatyczne sp. z o.o.','LB','1 000,00 EUR','1 230,00 EUR','0,00 EUR',1],
-    ['16/POZ/26/FV','22-11-2026','W buforze','primary','BS ELECTRIC S.C. BARTŁOMIEJ ZIELONKA, SEBASTIAN','WC','780,00 PLN','959,40 PLN','959,40 PLN',1],
-    ['15/POZ/26/FV','31-10-2026','W buforze','primary','ABIS Sp. z o.o.','JK','648,00 PLN','797,04 PLN','797,04 PLN',0],
-    ['14/POZ/26/FV','31-10-2026','W buforze','primary','ABIS Sp. z o.o.','JK','648,00 PLN','797,04 PLN','797,04 PLN',0],
-    ['12/POZ/26/FV','27-10-2026','W buforze','primary','VERCOM SPÓŁKA AKCYJNA','AJ','1 217,38 PLN','1 497,38 PLN','1 497,38 PLN',1],
-    ['487/KRA/26/FV','16-10-2026','Zamknięty','success','VERCOM SPÓŁKA AKCYJNA','AJ','5 570,63 PLN','6 851,87 PLN','6 851,87 PLN',0],
-    ['486/KRA/26/FV','15-10-2026','Zamknięty','success','BANK POLSKA KASA OPIEKI - SPÓŁKA AKCYJNA','JN','3 515,53 PLN','4 324,10 PLN','4 324,10 PLN',0],
-    ['485/KRA/26/FV','15-10-2026','Zamknięty','success','BUDIMEX SPÓŁKA AKCYJNA','JK','3 264,12 PLN','4 014,87 PLN','4 014,87 PLN',0],
-    ['484/KRA/26/FV','14-10-2026','Zamknięty','success','ORANGE POLSKA SPÓŁKA AKCYJNA','JN','9 600,01 PLN','11 808,01 PLN','11 808,01 PLN',0],
-    ['483/KRA/26/FV','14-10-2026','Zamknięty','success','ORANGE POLSKA SPÓŁKA AKCYJNA','JN','6 590,89 PLN','8 106,79 PLN','8 106,79 PLN',0],
-    ['482/KRA/26/FV','14-10-2026','Zamknięty','success','LPP SPÓŁKA AKCYJNA','JK','9 705,91 PLN','11 938,27 PLN','11 938,27 PLN',0],
-    ['481/KRA/26/FV','13-10-2026','Zamknięty','success','VERCOM SPÓŁKA AKCYJNA','AJ','9 242,27 PLN','11 367,99 PLN','11 367,99 PLN',0],
-    ['480/KRA/26/FV','13-10-2026','Zamknięty','success','CD PROJEKT RED SPÓŁKA AKCYJNA','WC','7 551,41 PLN','9 288,23 PLN','9 288,23 PLN',0],
-    ['479/KRA/26/FV','12-10-2026','Zamknięty','success','SYNEKTIK SPÓŁKA AKCYJNA','MW','8 457,54 PLN','10 402,77 PLN','10 402,77 PLN',0],
-    ['478/KRA/26/FV','12-10-2026','Zamknięty','success','LPP SPÓŁKA AKCYJNA','JK','5 044,62 PLN','6 204,88 PLN','6 204,88 PLN',0],
-    ['477/KRA/26/FV','09-10-2026','Zamknięty','success','"AB SPÓŁKA AKCYJNA"','MW','4 030,36 PLN','4 957,34 PLN','4 957,34 PLN',0],
+    ['642/CEN/26/FV','28-09-2026','Zamknięty','success','Agro-Vita Kielce','PS','3 663,64 EUR','4 506,28 EUR','0,00 EUR',1],
+    ['641/GDA/26/FV','26-09-2026','Zamknięty','success','Hurtownia Elektra Instalacje i Oświetlenie','MZ','3 442,07 EUR','4 233,75 EUR','0,00 EUR',1],
+    ['640/GDA/26/FV','24-09-2026','W buforze','primary','Ceramika Bolimów Spółka Akcyjna','MZ','9 193,49 PLN','11 307,99 PLN','11 307,99 PLN',1],
+    ['639/CEN/26/FV','22-09-2026','W buforze','primary','Hurtownia Elektra Instalacje i Oświetlenie','EK','4 581,10 PLN','5 634,75 PLN','5 634,75 PLN',0],
+    ['638/GDA/26/FV','20-09-2026','W buforze','primary','Browar Nadwiślański','EK','2 730,26 PLN','3 358,22 PLN','3 358,22 PLN',0],
+    ['637/CEN/26/FV','18-09-2026','W buforze','primary','Okna Podhale sp. z o.o.','EK','326,31 PLN','401,36 PLN','401,36 PLN',1],
+    ['636/CEN/26/FV','16-09-2026','Zamknięty','success','Okna Podhale sp. z o.o.','PS','3 149,08 PLN','3 873,37 PLN','3 873,37 PLN',0],
+    ['635/CEN/26/FV','14-09-2026','Zamknięty','success','Agro-Vita Kielce','PS','5 633,50 PLN','6 929,20 PLN','6 929,20 PLN',0],
+    ['634/GDA/26/FV','12-09-2026','Zamknięty','success','Browar Nadwiślański','AG','3 216,40 PLN','3 956,17 PLN','3 956,17 PLN',0],
+    ['633/GDA/26/FV','10-09-2026','Zamknięty','success','Szkółka Zielony Gaj','AG','5 050,14 PLN','6 211,67 PLN','6 211,67 PLN',0],
+    ['632/CEN/26/FV','08-09-2026','Zamknięty','success','Agro-Vita Kielce','HW','4 232,89 PLN','5 206,45 PLN','5 206,45 PLN',0],
+    ['631/GDA/26/FV','06-09-2026','Zamknięty','success','Browar Nadwiślański','AG','5 556,13 PLN','6 834,04 PLN','6 834,04 PLN',0],
+    ['630/GDA/26/FV','04-09-2026','Zamknięty','success','Okna Podhale sp. z o.o.','AG','2 700,42 PLN','3 321,52 PLN','3 321,52 PLN',0],
+    ['629/GDA/26/FV','02-09-2026','Zamknięty','success','Szkółka Zielony Gaj','EK','9 231,39 PLN','11 354,61 PLN','11 354,61 PLN',0],
+    ['628/CEN/26/FV','28-08-2026','Zamknięty','success','Agro-Vita Kielce','RP','5 903,40 PLN','7 261,18 PLN','7 261,18 PLN',0],
+    ['627/GDA/26/FV','26-08-2026','Zamknięty','success','Ceramika Bolimów Spółka Akcyjna','AG','970,23 PLN','1 193,38 PLN','1 193,38 PLN',0],
+    ['626/CEN/26/FV','24-08-2026','Zamknięty','success','Hurtownia Elektra Instalacje i Oświetlenie','RP','3 372,98 PLN','4 148,77 PLN','4 148,77 PLN',0],
   ];
-  const av = {LB:'#7bd389',WC:'#e88fd0',JK:'#8f9ff0',AJ:'#6f7fe0',JN:'#f0a07a',MW:'#c58ff0'};
+  const av = {HW:'#7bd389',PS:'#e88fd0',MZ:'#8f9ff0',EK:'#6f7fe0',RP:'#f0a07a',AG:'#c58ff0'};
   document.getElementById('rows').innerHTML = data.map((r, i) =>
     '<tr' + (i === 0 ? ' class="tf-active"' : '') + '>'
     + '<td class="text-center"><span class="tp tp-checkbox"><span></span></span></td>'
