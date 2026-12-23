@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- On the phone, a value of several lines in a record card stands on the right like the other values. Before, its lines started on the left.
+
+- On the phone, a long label in a record card wraps, and a short value such as a date stays on one line. Before, the label was cut and the value wrapped.
+
+### Fixed
+
+- On the phone, a value with a background color in a record card, e.g. a flag, shows its whole text. Before, it was cut to 32 x 14 px.
+
+- On the phone, several icons in one field of a record card, e.g. `Statusy`, stand next to each other. Before, wide gaps pushed them into two lines.
+
+- On the phone, an icon in the first line of a record card stands in line with the title. Before, it was 1.5 px too low.
+
 ## [0.1.13] - 2026-12-23
 
 ### Changed

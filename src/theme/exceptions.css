@@ -200,9 +200,12 @@ html:not(#cloud-theme-off) {
   > tbody.td-datagrid-rs > tr > td { padding: 0 !important; } }
 .td-datagrid-details > table > tbody > tr {   /* W22 Details grid - fw: backgrounds, paddings, label size, vendo: row hover, bs: .text-end, .fw-bold, .me-1, inline: icon size */
   background-color: transparent !important;
-  > td { padding: 0 !important; text-align: left !important;
+  > td + td { text-align: var(--p-value-align, right) !important; }   /* --p-value-align: the title of a card */
+  > td:first-child { text-align: left !important; }
+  > td { padding: 0 !important;
     &:not([style*=background]) { background-color: transparent !important; } }
   > td:first-child { color: var(--p-muted) !important; font-size: 12.5px !important; font-weight: 500 !important; }
+  > td + td[style*=background] { padding-inline: 6px !important; }
   > td + td.fw-bold { font-weight: 600 !important; }
   > td + td > svg { width: 18px !important; height: 18px !important; }
   > td + td > img:last-child { margin-right: 0 !important; }
