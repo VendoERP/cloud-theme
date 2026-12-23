@@ -4,6 +4,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-24
+
+### Changed
+
+- Up to 700 px a value of several lines in a `cards` table stands on the right like the other values, and a long label wraps.
+
+### Fixed
+
+- Up to 700 px a text of several lines in a `cards` table does not cover the next field.
+
 ## [0.2.2] - 2026-12-23
 
 ### Changed

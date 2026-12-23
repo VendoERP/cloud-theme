@@ -584,11 +584,11 @@ select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; c
   /* A card without fields: the first cell is the title, then a line for each cell with the label on the left and the value on the right.
      The value is one anonymous table cell, so it can hold a text with elements */
   .data.cards:where(:not(:has(td .input))) tr { grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
-  .data.cards:where(:not(:has(td .input))) td:not(.corner, .empty, .hide-sm, .hide-md) { display: table; width: 100%; border-collapse: separate; border-spacing: 0; height: 26px; padding: 2px 0; line-height: 22px; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .data.cards:where(:not(:has(td .input))) td[data-label]::before { display: table-cell; padding-right: 14px; line-height: 22px; text-align: left; white-space: nowrap; }
+  .data.cards:where(:not(:has(td .input))) td:not(.corner, .empty, .hide-sm, .hide-md) { display: table; width: 100%; border-collapse: separate; border-spacing: 0; height: 26px; padding: 2px 0; line-height: 22px; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-wrap: pretty; }
+  .data.cards:where(:not(:has(td .input))) td[data-label]::before { display: table-cell; padding-right: 14px; line-height: 22px; text-align: left; }
   .data.cards:where(:not(:has(td .input))) td:empty::after { content: "–"; color: var(--text-faint); }
-  /* A short text stands on the right, a longer one fills the line and reads from the left */
-  .data.cards:where(:not(:has(td .input))) td[data-label]:not(.corner, .empty, .hide-sm, .hide-md):is(:not(:has(> *)), :has(> [data-rel]:only-child)) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; justify-items: end; text-align: left; }
+  /* A text of several lines keeps the label on its first line */
+  .data.cards:where(:not(:has(td .input))) td[data-label]:not(.corner, .empty, .hide-sm, .hide-md):is(:not(:has(> *)), :has(> [data-rel]:only-child)) { display: grid; grid-template-columns: minmax(min-content, 1fr) fit-content(70%); align-items: baseline; height: auto; min-height: 26px; }
   .data.cards:where(:not(:has(td .input))) .meter { justify-content: flex-end; }
   .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md)) { grid-column: 1 / -1; display: block; height: auto; padding: 0 0 6px; font-size: 16px; font-weight: 600; text-align: left; }
   .data.cards:where(:not(:has(td .input))) td:nth-child(1 of :not(.corner, .empty, .hide-sm, .hide-md))::before { content: none; }
