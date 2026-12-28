@@ -16,6 +16,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - A card window rises over the list below it in 0.25 s. Before, it faded in from an empty background in 0.4 s.
 
+### Fixed
+
+- The line under a tab does not slide across its text when the pointer enters the tab.
+
 ### Performance
 
 - A menu, a card window or a dialog opens over a long list without a delay. Before, each one styled the whole page again, which took seconds with 8 000 elements.

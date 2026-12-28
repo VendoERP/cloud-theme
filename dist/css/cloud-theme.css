@@ -12967,6 +12967,7 @@ table tbody tr:hover,
   background-color: #ebf1fa !important;
   background-color: color-mix(in srgb, #3b71ca, #ffffff 90%) !important;
   transition: 0.1s;
+  transition-property: background-color, border-color, box-shadow, color;
   border-radius: 6px;
 }
 

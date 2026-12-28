@@ -180,7 +180,8 @@ table tbody tr:hover,
 .td-datagrid-toolbox button:hover {
     background-color: #ebf1fa !important; //Primary color with 0.1 transparency
     background-color: color-mix(in srgb, #3b71ca, #ffffff 90%) !important;
-    transition: 0.1s;
+    transition: 0.1s; // Named, because a line drawn as a background would slide to its place
+    transition-property: background-color, border-color, box-shadow, color;
     border-radius: 6px;
 }
 .tn-navbar li>span:hover{
