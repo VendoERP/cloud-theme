@@ -15423,7 +15423,6 @@ html[data-ui-mode=mini] .td-datagrid .tf-editor .te-combo {
 .ts-popup,
 .ts-wait {
   position: absolute !important;
-  backdrop-filter: blur(1.5px);
   overflow-y: hidden;
   max-height: 100svh;
   display: flex;
@@ -15639,7 +15638,6 @@ html[data-ui-mode=mini] .td-datagrid .tf-editor .te-combo {
 }
 .ts-popup {
   height: 100%;
-  backdrop-filter: none;
 }
 .ts-popup .tw-popup {
   height: auto !important;
@@ -18311,7 +18309,6 @@ button[class*=btn-]:hover i {
 .tw-window.v-card {
   border-radius: 10px;
   will-change: transform, opacity;
-  transition: opacity 0.4s ease-out, transform;
   position: absolute;
   --new-card-margin: 16px;
   --new-card-margin-x2: calc(var(--new-card-margin) * 2);
@@ -18333,12 +18330,6 @@ html[data-bs-theme=dark] .tw-window.v-card {
 @media (max-width: 767px) {
   .tw-window.v-card {
     --new-card-margin: 8px;
-  }
-}
-@starting-style {
-  .tw-window.v-card {
-    opacity: 0;
-    transform: scale(0.1);
   }
 }
 .tw-split .tw-window.v-card {
@@ -18817,6 +18808,8 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
 
 @keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
 @keyframes p-oko-wjazd { from { opacity: 0; transform: translateX(16px); } }
+@keyframes p-card-open { from { opacity: 0; transform: translateY(48px); } }
+@keyframes p-menu-open { from { transform: translateX(-100%); } }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; background-color: transparent; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
@@ -19877,6 +19870,14 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   > header > span.flex-fill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
   > header > .tn-toolbox:last-child { margin-left: auto; }
 }
+
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .tw-window.v-card { animation: p-card-open .25s cubic-bezier(.1, .9, .2, 1); }
+  .tw-window.opacity-0:has(+ .tw-window.v-card) { transition: opacity 0s .25s; }
+  .tw-window:not(.v-card) > aside.position-absolute { animation: p-menu-open .2s cubic-bezier(.1, .9, .2, 1); }
+}
+
+.tn-ribbon > :is(header, footer) > .tn-toolbox:first-child > button { -webkit-tap-highlight-color: rgba(var(--bs-primary-rgb), .2); }
 
 @media (min-width: 768px) {
   .tw-modal .page > section:has(.td-datagrid.tf-fill) {

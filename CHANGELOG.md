@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- On a touch screen, the menu slides in from the left and a card window rises over the list below it. With a mouse, also over RDP or TeamViewer, both appear at once.
+
+- On a touch screen, the menu button lights up on tap, before the menu opens.
+
+### Performance
+
+- With a mouse, a card window opens at once. Before, it faded in for 0.4 s, which was slow over a remote desktop.
+
+- The screen behind a dialog is not blurred, so typing in the dialog does not slow down.
+
 ## [0.1.14] - 2026-12-24
 
 ### Changed

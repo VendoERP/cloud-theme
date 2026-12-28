@@ -55,6 +55,8 @@
    Show only, because the framework removes a hidden panel from the DOM. */
 @keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
 @keyframes p-oko-wjazd { from { opacity: 0; transform: translateX(16px); } }
+@keyframes p-card-open { from { opacity: 0; transform: translateY(48px); } }   /* Short on purpose: focus in a field below the screen edge would scroll the page */
+@keyframes p-menu-open { from { transform: translateX(-100%); } }
 
 /* Global scrollbars: thin with a transparent track. The thumb color comes from a variable, see W2.
    No html:not(#cloud-theme-off) ancestor on purpose. A scrollbar pseudo-element rule matches every element,

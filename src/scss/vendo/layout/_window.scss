@@ -2,7 +2,6 @@
 
 border-radius: 10px;
   will-change: transform, opacity;
-  transition: opacity .4s ease-out, transform;
 
   position: absolute;
     --new-card-margin: 16px;
@@ -29,14 +28,6 @@ border-radius: 10px;
     --new-card-margin: 8px;
   }
 }
-
-@starting-style{
-  .tw-window.v-card{
-    opacity:0;
-    transform: scale(0.1)
-  }
-}
-
 
 .tw-split .tw-window.v-card{
   position: relative;

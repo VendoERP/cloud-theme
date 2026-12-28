@@ -21,6 +21,16 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {               
   > header > .tn-toolbox:last-child { margin-left: auto; }
 }
 
+/* A card window and the menu slide in on a touch device only. A remote desktop sends every frame of a moving window,
+   and CSS cannot detect RDP or TeamViewer, so with a mouse both appear at once */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .tw-window.v-card { animation: p-card-open .25s cubic-bezier(.1, .9, .2, 1); }
+  .tw-window.opacity-0:has(+ .tw-window.v-card) { transition: opacity 0s .25s; }            /* The window below stays visible until the card covers it */
+  .tw-window:not(.v-card) > aside.position-absolute { animation: p-menu-open .2s cubic-bezier(.1, .9, .2, 1); }
+}
+/* The server opens the menu, so the tap shows at once that it was received */
+.tn-ribbon > :is(header, footer) > .tn-toolbox:first-child > button { -webkit-tap-highlight-color: rgba(var(--bs-primary-rgb), .2); }
+
 /* Modal with a list: only the rows scroll, not the whole window. This applies to any modal with a filling list,
    also with tabs or document kinds above the list. The container chain is a column flexbox without wrapping */
 @media (min-width: 768px) {
