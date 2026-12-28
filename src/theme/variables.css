@@ -223,7 +223,6 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-list-pane-pt: gap between the tabs and the list in a card window or modal, 0 by default - `tab-strips`
 
    Document kinds
-   --p-kind-off-fg / -on-bg / -on-fg: inactive text, active fill, the kind color by default - `form-tabs`, `tab-strips`
    --p-tr-x / --p-kind-fs: track inset and font size - `tab-strips`
    --p-kind-h: track height, --p-tor-h by default
    --p-kind-pane-pb: space under the document kinds, 0 by default - `tab-strips`

@@ -669,22 +669,12 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page > nav > .tn-ribb
     &.tf-active.tf-topactive { --p-pill-fg: var(--p-active-text); }                        /* active card panel */
   }
 }
-/* Document kinds above a list, in line with the search field. The kind color comes from the kind icon in the list rows.
-   :has() looks only into list cells, because in eye preview the pane also holds a card with its own icons. */
+/* Document kinds above a list, in line with the search field. */
 .tc-tabs.tf-noborder {
   &:has(> section .tl-split-panel > .td-datagrid.tf-fill) { --p-tor-x: var(--p-tr-x, var(--p-list-x)); --p-tor-top: 4px; }   /* --p-tr-x: setting `tab-strips` */
   /* --p-kind-*: setting `tab-strips`. The fallbacks are the track above and the framework font size. */
   > header > ul { height: var(--p-kind-h, var(--p-tor-h, calc(28px + var(--p-track-pad, 3px)))); }
   > header > ul > li { font-size: var(--p-kind-fs, var(--tabs-font-size)); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"]) > header > ul > li { --p-pill-fg: var(--p-kind-off-fg, rgb(var(--p-kind-rgb))); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"]) > header > ul > li.tf-active { --p-pill-bg: var(--p-kind-on-bg, var(--p-kind));
-    --p-pill-fg: var(--p-kind-on-fg, var(--p-kind-ink)); }                                  /* no fill with `form-tabs` = `underline` */
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-primary-rgb"])   { --p-kind: var(--bs-primary);   --p-kind-rgb: var(--bs-primary-rgb);   --p-kind-ink: var(--p-ink-primary); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-secondary-rgb"]) { --p-kind: var(--bs-secondary); --p-kind-rgb: var(--bs-secondary-rgb); --p-kind-ink: var(--p-ink-secondary); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-success-rgb"])   { --p-kind: var(--bs-success);   --p-kind-rgb: var(--bs-success-rgb);   --p-kind-ink: var(--p-ink-success); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-info-rgb"])      { --p-kind: var(--bs-info);      --p-kind-rgb: var(--bs-info-rgb);      --p-kind-ink: var(--p-ink-info); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-warning-rgb"])   { --p-kind: var(--bs-warning);   --p-kind-rgb: var(--bs-warning-rgb);   --p-kind-ink: var(--p-ink-warning); }
-  &:has(> section .tl-split-panel > .td-datagrid td circle[r="70"][style*="--bs-danger-rgb"])    { --p-kind: var(--bs-danger);    --p-kind-rgb: var(--bs-danger-rgb);    --p-kind-ink: var(--p-ink-danger); }
   @media (min-width: 768px) {
     &:has(> section .tl-split-panel > .td-datagrid.tf-fill) > section { padding-block: var(--p-kind-pane-pb, 0); }   /* setting `tab-strips`: 10 px below the kind line */
   }
