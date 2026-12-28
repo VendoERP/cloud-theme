@@ -580,6 +580,8 @@ select.input { appearance: none; padding-right: 30px; text-overflow: ellipsis; c
   .data.cards tbody tr.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .16); }
   /* The ring of a selected card reaches out of the list, and the page scrolls as a whole */
   :is(.scroll, .table-scroll):has(> .data.cards) { overflow: visible; }
+  /* The cells of the totals lie one under another, so each would stick to the same place at the bottom of the screen */
+  .data.cards.sticky tfoot td { position: static; }
 
   /* A card without fields: the first cell is the title, then a line for each cell with the label on the left and the value on the right.
      The value is one anonymous table cell, so it can hold a text with elements */

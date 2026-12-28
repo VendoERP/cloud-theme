@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Up to 700 px the totals of a `sticky cards` table do not cover each other at the bottom of the screen.
+
 ## [0.2.3] - 2026-12-24
 
 ### Changed

@@ -215,6 +215,18 @@ describe('sample page', () => {
         assert.ok(top >= 0 && top < 100, `${top} px`);
     });
 
+    test('list: totals do not cover each other at the bottom of a phone', async () => {
+        await openWholeList(390);
+        const cells = await page.evaluate(() => {
+            const row = document.querySelector('.data.cards tfoot tr');
+            window.scrollBy(0, row.getBoundingClientRect().top - innerHeight + 40);
+            return [...row.cells].map(x => x.getBoundingClientRect()).filter(x => x.height > 0).map(x => [x.top, x.bottom]);
+        });
+        assert.ok(cells.length > 1 && cells.at(-1)[1] > cells[0][1] + 10, JSON.stringify(cells));
+        for (let i = 1; i < cells.length; i++)
+            assert.ok(cells[i][0] >= cells[i - 1][1] - 1, JSON.stringify(cells));
+    });
+
     test('list: dates have the year first', async () => {
         await openWholeList();
         assert.match(await page.locator('td[data-label="Data"]').first().textContent(), /^\d{4}\.\d{2}\.\d{2}$/);
