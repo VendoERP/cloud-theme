@@ -1006,10 +1006,10 @@ footer .tn-navmenu {
   > span, > div, > div > span { letter-spacing: inherit; } }
 /* --p-dtab: 1 gives a table of rows the desktop look at every width, a wide list on the phone too. The framework rebuilds
    a list for the phone about 0.3 s after the width crosses 768 px, so the look follows the rows, not the width.
-   A phone list has a <tbody> per record or detail cards, and while it loads a main column of 100 % with an arrow in the header. The mail list has its own phone records. */
+   A phone list has a <tbody> per record or detail cards, and while it loads an arrow for all details in the header. The mail list has its own phone records. */
 .td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details)) {
   --p-dtab: 1;
-  &:has(> table > colgroup > col[style*="width: 100%"]):has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
+  &:has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
 @container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;

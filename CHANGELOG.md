@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Performance
+
+- Typing in a text field that grows with its text, e.g. the description of an event, no longer restyles the whole page on every letter.
+
 ## [0.1.15] - 2026-12-28
 
 ### Added

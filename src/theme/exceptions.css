@@ -191,7 +191,7 @@ html:not(#cloud-theme-off) {
 /* W22c Plain list, e.g. Zdarzenia - fw: tile shadow, a frame around every header cell of a list with groups.
    With one record open the detail card mode sets padding 0 and no border on every cell and a line under the checkbox.
    W22c and the details grid hold at every width, the framework rebuilds a list for the phone 0.3 s after the width crosses 768 px */
-.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
+.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
   > tbody { box-shadow: none !important; }                                                  /* fw: also a shadow under the separator on the desktop */
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }   /* a row of --p-row-h */

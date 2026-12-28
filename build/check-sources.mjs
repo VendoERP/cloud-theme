@@ -67,6 +67,19 @@ export function checkSources(sources, settings, dark) {
         }
     }
 
+    // Every change of a `style` attribute, e.g. of a text field that grows with its text, restyles the page when a :has() reads the attribute
+    for (const name of ThemeFiles) {
+        const text = code[name];
+        for (const match of text.matchAll(/:has\(/g)) {
+            let i = match.index + match[0].length;
+            for (let depth = 1; depth && i < text.length; i++)
+                depth += (text[i] === '(') - (text[i] === ')');
+            const condition = text.slice(match.index, i);
+            if (condition.includes('[style'))
+                errors.push(`${name}.css: :has() reads the style attribute: ${condition.slice(0, 90)}`);
+        }
+    }
+
     // Role index in roles.css: every listed selector occurs in the code
     const index = /Role index[^\n]*\n([\s\S]*?)\*\//.exec(sources.roles)?.[1] ?? '';
     const roles = [...index.matchAll(/^\s{3}(\S.*?) \.{2,} (.+?)\s*$/gm)].map(m => [m[1], m[2]]);

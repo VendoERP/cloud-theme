@@ -19649,7 +19649,7 @@ footer .tn-navmenu {
 
 .td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details)) {
   --p-dtab: 1;
-  &:has(> table > colgroup > col[style*="width: 100%"]):has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
+  &:has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
 @container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;
@@ -20358,7 +20358,7 @@ html:not(#cloud-theme-off) {
 
   @media (hover: none) { .td-datagrid-details a[data-link-ctrl] { pointer-events: none; } }
 
-  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
+  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
     --p-plain-text-x: calc(34px + .38rem);
     &:has(> thead > tr > th.td-datagrid-expand) { --p-plain-text-x: calc(24px + 34px + .38rem); }
     display: block; width: 100%;
@@ -20542,7 +20542,7 @@ html:not(#cloud-theme-off) {
   &.td-datagrid-details { width: auto !important; } }
 .td-datagrid > section > table:has(tbody > tr:first-child > td.td-datagrid-details) > tbody.td-datagrid-rs { box-shadow: none !important; }
 
-.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
+.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
   > tbody { box-shadow: none !important; }
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }
