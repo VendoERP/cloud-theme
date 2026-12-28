@@ -18809,7 +18809,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
 @keyframes p-filtry-wjazd { from { opacity: 0; transform: translateX(-16px); } }
 @keyframes p-oko-wjazd { from { opacity: 0; transform: translateX(16px); } }
 @keyframes p-card-open { from { opacity: 0; transform: translateY(48px); } }
-@keyframes p-menu-open { from { transform: translateX(-100%); } }
+@keyframes p-menu-open { from { opacity: var(--p-menu-from-opacity); transform: translateX(var(--p-menu-from)); } }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; background-color: transparent; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
@@ -19871,10 +19871,11 @@ app > div > .tw-window:not(.v-card, .position-absolute) > .page {
   > header > .tn-toolbox:last-child { margin-left: auto; }
 }
 
-@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .tw-window.v-card { animation: p-card-open .25s cubic-bezier(.1, .9, .2, 1); }
-  .tw-window.opacity-0:has(+ .tw-window.v-card) { transition: opacity 0s .25s; }
-  .tw-window:not(.v-card) > aside.position-absolute { animation: p-menu-open .2s cubic-bezier(.1, .9, .2, 1); }
+  .tw-window.opacity-0:has(+ .tw-window.v-card) { transition: opacity .1s .15s; }
+  .tw-window:not(.v-card) > aside { animation: p-menu-open .2s cubic-bezier(.1, .9, .2, 1); --p-menu-from: -16px; --p-menu-from-opacity: 0;
+    &.position-absolute { --p-menu-from: -100%; --p-menu-from-opacity: 1; } }
 }
 
 .tn-ribbon > :is(header, footer) > .tn-toolbox:first-child > button { -webkit-tap-highlight-color: rgba(var(--bs-primary-rgb), .2); }
@@ -20711,6 +20712,11 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
 
 .tw-menu .tn-menu > li:focus:not(:has(> hr)) { background-color: var(--p-hover) !important; }
 .tw-menu .tn-menu:hover > li:focus:not(:hover) { background-color: transparent !important; }
+
+&[data-vendo-animations=off] {
+  &, *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .tw-window.v-card, .tw-window > aside, .ts-wait, .tl-grid.v-list > .row > div > .tc-tabs.v-card { animation: none !important; } }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;

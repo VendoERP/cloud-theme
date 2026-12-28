@@ -10,12 +10,13 @@ The file replaces both `TagBites.UI.Blazor.Bootstrap@0.1/css/style.css` and `ven
 
 ## Runtime switches
 
-The file has two switches on the `<html>` element. Every other setting is fixed by the theme at build time.
+The file has three switches on the `<html>` element. Every other setting is fixed by the theme at build time.
 
 | Attribute | Values | Effect |
 |---|---|---|
 | `data-bs-theme` | `light`, `dark` | Color mode, the same attribute Bootstrap uses. |
 | `data-vendo-mesh` | `off` | Turns off the form background of the theme, e.g. the lavender mesh. Lists keep their shape, which comes from setting `list-style`. |
+| `data-vendo-animations` | `off` | Turns off every animation and transition, e.g. for work over a remote desktop. The fades at the scroll edges stay. |
 
 ```html
 <html data-bs-theme="dark" data-vendo-mesh="off">

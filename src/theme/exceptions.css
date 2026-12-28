@@ -361,6 +361,13 @@ i[style*="color: #6610f2" i] { color: var(--bs-indigo) !important; }
    and looked like a chosen one. It has the look of the hover, and only until the mouse is over the menu */
 .tw-menu .tn-menu > li:focus:not(:has(> hr)) { background-color: var(--p-hover) !important; }
 .tw-menu .tn-menu:hover > li:focus:not(:hover) { background-color: transparent !important; }
+/* W48 Switch of all animations - bs, fw and the icon font animate many elements. An animation takes 1 ms instead of none,
+   because the fades at the scroll edges are animations too, and with 0 s or a delay they show at the wrong edge.
+   What opens with an animation has none at all, otherwise its first frame would be empty */
+&[data-vendo-animations=off] {
+  &, *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .tw-window.v-card, .tw-window > aside, .ts-wait, .tl-grid.v-list > .row > div > .tc-tabs.v-card { animation: none !important; } }
 .td-filedropzone { border-color: var(--p-drop-bd) !important; }                             /* W38 File drop zone - fw: .visually-hidden removes the border */
 .tc-tabs > section .td-filedropzone:not(.visually-hidden) { margin-inline: calc(var(--p-form-x) - var(--p-pad)) !important; }
 .tn-pagination > ul > li > a { background: var(--p-page-bg) !important; color: var(--p-page-fg) !important;   /* W39 Pagination - fw: vendo-theme active page */

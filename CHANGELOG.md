@@ -6,13 +6,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Added
 
-- On a touch screen, the menu slides in from the left and a card window rises over the list below it. With a mouse, also over RDP or TeamViewer, both appear at once.
+- Attribute `data-vendo-animations="off"` on `<html>` turns off every animation and transition, e.g. for work over RDP or TeamViewer.
+
+- The menu slides in when it opens.
 
 - On a touch screen, the menu button lights up on tap, before the menu opens.
 
-### Performance
+### Changed
 
-- With a mouse, a card window opens at once. Before, it faded in for 0.4 s, which was slow over a remote desktop.
+- A card window rises over the list below it in 0.25 s. Before, it faded in from an empty background in 0.4 s.
+
+### Performance
 
 - The screen behind a dialog is not blurred, so typing in the dialog does not slow down.
 
