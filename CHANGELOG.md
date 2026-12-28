@@ -4,9 +4,15 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-28
+
+### Changed
+
+- With setting `tab-strips` = `standard`, the tabs of document kinds no longer take the color of the kind icons in the list.
+
 ### Performance
 
-- Typing in a text field that grows with its text, e.g. the description of an event, no longer restyles the whole page on every letter.
+- Typing in a text field that grows with its text, e.g. the description of an event, is not slower beside a long list. Before, one letter took up to 0.4 s in the preview card.
 
 ## [0.1.15] - 2026-12-28
 
