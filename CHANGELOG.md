@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-28
+
 ### Added
 
 - Attribute `data-vendo-animations="off"` on `<html>` turns off every animation and transition, e.g. for work over RDP or TeamViewer.
