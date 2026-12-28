@@ -938,6 +938,13 @@ footer .tn-navmenu {
   /* The list is a column: the search field and the footer stay, the list pane scrolls */
   .tl-split-panel:has(> .td-datagrid.tf-fill), .tl-split-panel > .td-datagrid.tf-fill { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .tl-split-panel > .td-datagrid.tf-fill { flex: 1 1 auto; }
+  /* A list that fills a pane of the main window, also with document kinds or a preview card, takes its height from the window.
+     Without `contain` Chrome lays out every row again when anything beside the list changes its height, e.g. on every letter in a text field
+     of the preview card, but only with scrollbars that take room. In a card the rows give the list its height, so `contain` would cut it. */
+  .tw-window:not(.v-card) > .page > section > .tc-workspace > .tc-tabs > section {
+    &, > .tc-tabs.tf-noborder > section {
+      > .tl-split, > .tl-grid.v-list > .row > div > .tl-split {
+        > .tl-split-panel > .td-datagrid.tf-fill > section { contain: var(--p-list-contain, size layout); } } } }
   /* The search field is as wide as the list, so the clip would cut the sides of its focus ring.
      While it has focus the list clips 4 px further out, the :has() sits on the list only, never on a row. */
   .tl-split-panel > .td-datagrid.tf-fill:has(> header .te-search:focus) { overflow: clip; overflow-clip-margin: 4px; }

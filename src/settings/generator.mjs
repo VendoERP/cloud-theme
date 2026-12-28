@@ -210,7 +210,7 @@ const VariantSettings = {
     'list-search': { 'full-width': {}, narrow: { light: { '--p-search-w': 'min(100%, 360px)' } } },
     // A card: one border around the list pane, a square header bar and square rows, the pane keeps the height of its rows
     'list-style': { bar: {},
-        card: { light: { '--p-list-bw': '1px', '--p-list-r': 'var(--p-r-card)', '--p-list-bg': Surface, '--p-list-grow': '0',
+        card: { light: { '--p-list-bw': '1px', '--p-list-r': 'var(--p-r-card)', '--p-list-bg': Surface, '--p-list-grow': '0', '--p-list-contain': 'none',
             '--p-belt-bg': Surface, '--p-belt-edge': 'var(--p-belt-bg)', '--p-belt-r': '0px', '--p-row-r': '0px',
             '--p-list-pas': 'linear-gradient(var(--p-border), var(--p-border)), linear-gradient(var(--p-belt-bg), var(--p-belt-bg))',
             '--p-belt-cap': 'none', '--p-pick-h': '100%' } } },

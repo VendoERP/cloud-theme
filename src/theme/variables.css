@@ -262,7 +262,7 @@ html:not(#cloud-theme-off)[data-bs-theme=dark] {
    --p-sort-mt: sort arrow in the header bar, W43 - `column-header-bar`
    --p-row-zebra: stripe of even rows - `column-header`
    --p-row-active-hover: selected row under the cursor - `selection`
-   --p-list-bw / -grow: list pane border width and growth - `list-style`
+   --p-list-bw / -grow / -contain: list pane border width, growth and containment - `list-style`
    --p-list-pas: header bar line and bar drawn over the scrollbar lane - `list-style`
    --p-num: digits in numeric cells - `digits`
    --p-ava-d / -m / -h / -va: avatar in a row - `row-avatars`
