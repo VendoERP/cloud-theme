@@ -18,7 +18,7 @@
         }
         span {
             margin-left: 30px;
-            + *{
+            + :is(i, span){
                 flex: 1 0 auto;
                 text-align: end;
             }

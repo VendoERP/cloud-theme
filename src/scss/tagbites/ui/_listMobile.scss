@@ -87,7 +87,7 @@
             // Akcent rekordu bieżącego (tylko po bokach) dostają ramki
             // skrajnych komórek pierwszego wiersza — bez pozycjonowania,
             // którego Safari w tabelach nie obsługuje.
-            &:not(:has(> tbody > tr > td.td-datagrid-details)) > tbody.tf-active:not(.td-datagrid-rs) > tr:first-child {
+            &:not(:has(tbody > tr > td.td-datagrid-details)) > tbody.tf-active:not(.td-datagrid-rs) > tr:first-child {
                 > td:first-child {
                     border-left-color: var(--table-tile-accent) !important;
                 }
@@ -104,7 +104,7 @@
             // nie traktuje tbody/tr jako punktu odniesienia — kwadraciki
             // i obrys lądowały poza kafelkiem. Blok nie ma tego problemu.
             // Rogi celowo proste (bez border-radius).
-            &:has(> tbody > tr > td.td-datagrid-details) {
+            &:has(tbody > tr > td.td-datagrid-details) {
                 display: block;
                 width: 100%;
 

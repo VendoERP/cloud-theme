@@ -502,9 +502,7 @@ legend {
   font-weight: $legend-font-weight;
   line-height: inherit;
 
-  + * {
-    clear: left; // 2
-  }
+  // No `+ *` rule: with `*` after `+` or `~`, a new element between two others makes the browser style the whole page again
 }
 
 // Fix height of inputs with a type of datetime-local, date, month, week, or time

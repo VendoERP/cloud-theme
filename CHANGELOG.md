@@ -18,6 +18,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Performance
 
+- A menu, a card window or a dialog opens over a long list without a delay. Before, each one styled the whole page again, which took seconds with 8 000 elements.
+
+- In a long list, a click on a record, the pointer over the list and a change of a cell respond about ten times faster.
+
 - The screen behind a dialog is not blurred, so typing in the dialog does not slow down.
 
 ## [0.1.14] - 2026-12-24

@@ -165,7 +165,7 @@ html:not(#cloud-theme-off) {
   /* W22a Empty or loading list: a single row with a [colspan] cell and no detail cards.
      fw: margin -4px gives a horizontal scrollbar and a clipped search field, and a card border and shadow frame the ∅ sign.
      Shallow :has(), once per list */
-  .td-datagrid:has(> section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
+  .td-datagrid:has(section > table > tbody:only-of-type > tr:only-child > td[colspan]:not(.td-datagrid-details)) {
     margin-inline: 0 !important;
     > section > table > tbody, > section > table > tbody > tr { border: 0 !important; box-shadow: none !important; } }
 }
@@ -173,25 +173,25 @@ html:not(#cloud-theme-off) {
    and a narrow window of the same session can keep the cards at any width */
 .tc-tabs > section:not(:has(> .tc-tabs)):has(tr:first-child > .td-datagrid-details) { background: var(--p-m-list-bg) !important;   /* W22 Detail cards - fw: margin -4px. The pane background beats the card panel pane */
   .td-datagrid { margin-inline: 0 !important; } }
-.td-datagrid:has(> section > table > tbody > tr:first-child > td.td-datagrid-details) { margin-inline: 4px !important; }
-.td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) {
+.td-datagrid:has(section > table > tbody > tr:first-child > td.td-datagrid-details) { margin-inline: 4px !important; }
+.td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(tr:first-child > td.td-datagrid-details) {
   box-shadow: var(--p-card-shadow) !important;
   > tr > td { background-color: transparent !important; }
   &.tf-active .tp.tp-checkbox { border-color: var(--bs-primary) !important; } }
-.td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody:has(> tr > td.td-datagrid-group) {   /* W22 Group title - fw: card shadow, padding, background */
+.td-datagrid > section > table:has(tbody > tr:first-child > td.td-datagrid-details) > tbody:has(tr > td.td-datagrid-group) {   /* W22 Group title - fw: card shadow, padding, background */
   box-shadow: none !important;
   > tr > td { padding: 0 !important; border: 0 !important; background-color: transparent !important; } }
 .td-datagrid > section > table > tbody > tr:has(> td.td-datagrid-details) > td:not(.td-datagrid-details) { width: 32px !important; border: 0 !important; }   /* W22 Detail card checkbox - fw: width, bottom border */
 .td-datagrid > section > table > tbody > tr > td.td-datagrid-details { border-bottom: 0 !important; }   /* W22b Detail card content with a checkbox inside - fw: td:has(.tp-checkbox) bottom line */
 /* W22d Detail card cells on the desktop - fw: cell padding, the frame of every cell of a list with several <tbody>, a separator shadow */
-.td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(> tr:first-child > td.td-datagrid-details) > tr > td {
+.td-datagrid > section > table > tbody:not(.td-datagrid-rs):has(tr:first-child > td.td-datagrid-details) > tr > td {
   padding: 0 !important; border: 0 !important;
   &.td-datagrid-details { width: auto !important; } }
-.td-datagrid > section > table:has(> tbody > tr:first-child > td.td-datagrid-details) > tbody.td-datagrid-rs { box-shadow: none !important; }
+.td-datagrid > section > table:has(tbody > tr:first-child > td.td-datagrid-details) > tbody.td-datagrid-rs { box-shadow: none !important; }
 /* W22c Plain list, e.g. Zdarzenia - fw: tile shadow, a frame around every header cell of a list with groups.
    With one record open the detail card mode sets padding 0 and no border on every cell and a line under the checkbox.
    W22c and the details grid hold at every width, the framework rebuilds a list for the phone 0.3 s after the width crosses 768 px */
-.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(> tbody > tr[data-handle]))):not(:has(> tbody > tr:first-child > td.td-datagrid-details)) {
+.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> colgroup > col[style*="width: 100%"]):has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
   > tbody { box-shadow: none !important; }                                                  /* fw: also a shadow under the separator on the desktop */
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }   /* a row of --p-row-h */
