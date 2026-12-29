@@ -214,17 +214,17 @@ html:not(#cloud-theme-off) {
     .tp.tp-checkbox { transform: none; }                                                    /* fw: scale(1.2) */
   }
   /* The title line of a detail card. The title is the column that the application makes bold, without one the first column with a text */
-  /* :where() comes first, so a row of a long list on the desktop does not get as far as :nth-child(of) */
+  /* :where() adds nothing to the meaning. It stops the row or the cell of a long list before the slow :nth-child(of) */
   tr:first-child > .td-datagrid-details > table > tbody {
     > tr:where(.td-datagrid-details > table > tbody > tr):nth-child(1 of :has(> td + td.fw-bold:not(:empty)):not(:has(> td + td > :is(i, svg, img)))),
     &:not(:has(> tr > td + td.fw-bold:not(:empty))) > tr:where(.td-datagrid-details > table > tbody > tr):nth-child(1 of :not(:has(> td + td:empty), :has(> td + td :is(i, svg, img, .tp-checkbox, .tp-badge)))) {
       --p-value-align: left; display: block; order: -2; flex: 1 1 0; min-width: 0; min-height: 0; padding: 0 var(--p-title-pad, 0px) 6px 0;
       > td:first-child { display: none; }
-      > td + td { color: var(--p-text); font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; justify-self: start; }
-      > td + td::after { right: auto; left: 0; }
-      > td + td::before { content: ""; position: absolute; z-index: -1; inset: -200vmax; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td) { color: var(--p-text); font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; justify-self: start; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td)::after { right: auto; left: 0; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td)::before { content: ""; position: absolute; z-index: -1; inset: -200vmax; }
       @container p-card (min-width: 560px) {
-        ~ tr:has(> td + td:empty) { display: grid; > td + td { align-self: start; min-height: 20px; } } }
+        ~ tr:has(> td + td:empty) { display: grid; > td + td:where(.td-datagrid-details > table > tbody > tr > td) { align-self: start; min-height: 20px; } } }
     }
     /* Icons and avatars in front of the title */
     > tr:where(.td-datagrid-details > table > tbody > tr):has(> td + td > :is(i, svg, img):only-child):not(
@@ -233,7 +233,7 @@ html:not(#cloud-theme-off) {
       display: block; order: -3; flex: none; align-self: flex-start; min-height: 0; padding: 0 0 6px;
       > td:first-child { display: none; }
       /* vertical-align: middle of the framework is the middle of small letters, 1.5px below the middle of capitals and digits */
-      > td + td { font-size: 16px; line-height: 22px; justify-self: start; > i { position: relative; top: -1.5px; } }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td) { font-size: 16px; line-height: 22px; justify-self: start; > i { position: relative; top: -1.5px; } }
       @container p-card (min-width: 560px) { margin-right: -32px; }
     }
     @container p-card (min-width: 560px) { &::after { content: ""; order: -1; flex: 0 0 100%; height: 0; } }
@@ -252,7 +252,7 @@ html:not(#cloud-theme-off) {
      and the details open under the line, in line with the text. A record or a group is a <tbody> of its own
      and while the list loads, only the header arrow for all details tells it from a table of rows such as Zadania or Załączniki.
      The mail list has its own records of three rows. */
-  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {   /* + W22c */
+  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {   /* + W22c */
     --p-plain-text-x: calc(34px + .38rem);                                                 /* checkbox column + cell padding */
     &:has(> thead > tr > th.td-datagrid-expand) { --p-plain-text-x: calc(24px + 34px + .38rem); }   /* + the expand column of groups */
     display: block; width: 100%;

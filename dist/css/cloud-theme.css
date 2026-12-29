@@ -19542,7 +19542,7 @@ footer .tn-navmenu {
 }
 @media (min-width: 992px) {
   @container style(--p-solo-grow: 1) {
-    .tl-grid > .row:has(> [class*="col-lg-"]:empty) {
+    .tl-grid > .row:has(> :empty) {
       > [class*="col-lg-"]:not(:empty) { flex-basis: 0; max-width: none; }
       > [class~="col-lg-1"]:not(:empty) { flex-grow: 1; }
       > [class~="col-lg-2"]:not(:empty) { flex-grow: 2; }
@@ -19611,6 +19611,7 @@ footer .tn-navmenu {
     background-color: var(--p-list-bg); background-image: var(--p-list-pas, none); background-origin: border-box; background-repeat: no-repeat;
     background-position: right 0 top var(--p-head-h), right 0 top 0; background-size: 12px 1px, 12px var(--p-head-h);
     &:hover { --p-thumb-c: var(--p-thumb); }
+    > table { --p-thumb-c: var(--p-thumb); }
     &::-webkit-scrollbar-button { display: none; height: 0; }
     &::-webkit-scrollbar-track { margin-top: calc(var(--p-head-h) + 4px); }
 
@@ -19654,7 +19655,7 @@ footer .tn-navmenu {
 
 .td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details)) {
   --p-dtab: 1;
-  &:has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
+  &:has(table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
 @container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;
@@ -19702,13 +19703,13 @@ footer .tn-navmenu {
     > tbody > tr > .td-datagrid-expand { border-right-width: 0; }
   }
 
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:hover > tr { --p-cell-state: var(--p-row-hover); --p-cell-bg: var(--p-row-hover); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):hover > tr { --p-cell-state: var(--p-row-hover); --p-cell-bg: var(--p-row-hover); }
   .td-datagrid > section > table > tbody.td-datagrid-rs + tbody.tf-active > tr { --p-cell-state: var(--p-row-active); --p-cell-bg: var(--p-row-active); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr {
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr {
     --p-cell-line: transparent; --p-cell-bline: transparent; --p-r-top: 0px; --p-r-bot: 0px; }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:first-child { --p-r-top: var(--p-row-r); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr:first-child { --p-r-top: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
 }
 
 .td-datagrid > section > table > tbody > tr.dragging, .td-datagrid > section > table > tbody.dragging {
@@ -20337,11 +20338,11 @@ html:not(#cloud-theme-off) {
     &:not(:has(> tr > td + td.fw-bold:not(:empty))) > tr:where(.td-datagrid-details > table > tbody > tr):nth-child(1 of :not(:has(> td + td:empty), :has(> td + td :is(i, svg, img, .tp-checkbox, .tp-badge)))) {
       --p-value-align: left; display: block; order: -2; flex: 1 1 0; min-width: 0; min-height: 0; padding: 0 var(--p-title-pad, 0px) 6px 0;
       > td:first-child { display: none; }
-      > td + td { color: var(--p-text); font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; justify-self: start; }
-      > td + td::after { right: auto; left: 0; }
-      > td + td::before { content: ""; position: absolute; z-index: -1; inset: -200vmax; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td) { color: var(--p-text); font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; justify-self: start; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td)::after { right: auto; left: 0; }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td)::before { content: ""; position: absolute; z-index: -1; inset: -200vmax; }
       @container p-card (min-width: 560px) {
-        ~ tr:has(> td + td:empty) { display: grid; > td + td { align-self: start; min-height: 20px; } } }
+        ~ tr:has(> td + td:empty) { display: grid; > td + td:where(.td-datagrid-details > table > tbody > tr > td) { align-self: start; min-height: 20px; } } }
     }
 
     > tr:where(.td-datagrid-details > table > tbody > tr):has(> td + td > :is(i, svg, img):only-child):not(
@@ -20350,7 +20351,7 @@ html:not(#cloud-theme-off) {
       display: block; order: -3; flex: none; align-self: flex-start; min-height: 0; padding: 0 0 6px;
       > td:first-child { display: none; }
 
-      > td + td { font-size: 16px; line-height: 22px; justify-self: start; > i { position: relative; top: -1.5px; } }
+      > td + td:where(.td-datagrid-details > table > tbody > tr > td) { font-size: 16px; line-height: 22px; justify-self: start; > i { position: relative; top: -1.5px; } }
       @container p-card (min-width: 560px) { margin-right: -32px; }
     }
     @container p-card (min-width: 560px) { &::after { content: ""; order: -1; flex: 0 0 100%; height: 0; } }
@@ -20363,7 +20364,7 @@ html:not(#cloud-theme-off) {
 
   @media (hover: none) { .td-datagrid-details a[data-link-ctrl] { pointer-events: none; } }
 
-  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
+  .td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
     --p-plain-text-x: calc(34px + .38rem);
     &:has(> thead > tr > th.td-datagrid-expand) { --p-plain-text-x: calc(24px + 34px + .38rem); }
     display: block; width: 100%;
@@ -20547,7 +20548,7 @@ html:not(#cloud-theme-off) {
   &.td-datagrid-details { width: auto !important; } }
 .td-datagrid > section > table:has(tbody > tr:first-child > td.td-datagrid-details) > tbody.td-datagrid-rs { box-shadow: none !important; }
 
-.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(> thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
+.td-datagrid:not(.v-mail-client__list) > section > table:is(:has(> tbody:is(.td-datagrid-rs, [data-handle])), :has(thead > tr > th:last-child > a):not(:has(tbody > tr[data-handle]))):not(:has(tbody > tr:first-child > td.td-datagrid-details)) {
   > tbody { box-shadow: none !important; }
   > thead > tr > th { padding: .38rem !important; border: 0 !important; }
   > tbody:not(.td-datagrid-rs) > tr:first-child > td { padding: calc((var(--p-row-h) - 21px) / 2) .38rem !important; border: 0 !important; }

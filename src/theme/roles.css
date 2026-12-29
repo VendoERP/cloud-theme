@@ -885,7 +885,7 @@ footer .tn-navmenu {
 }
 @media (min-width: 992px) {
   @container style(--p-solo-grow: 1) {
-    .tl-grid > .row:has(> [class*="col-lg-"]:empty) {
+    .tl-grid > .row:has(> :empty) {
       > [class*="col-lg-"]:not(:empty) { flex-basis: 0; max-width: none; }
       > [class~="col-lg-1"]:not(:empty) { flex-grow: 1; }
       > [class~="col-lg-2"]:not(:empty) { flex-grow: 2; }
@@ -964,6 +964,7 @@ footer .tn-navmenu {
     background-color: var(--p-list-bg); background-image: var(--p-list-pas, none); background-origin: border-box; background-repeat: no-repeat;
     background-position: right 0 top var(--p-head-h), right 0 top 0; background-size: 12px 1px, 12px var(--p-head-h);   /* layers: line, header bar */
     &:hover { --p-thumb-c: var(--p-thumb); }
+    > table { --p-thumb-c: var(--p-thumb); }                                               /* no cell inherits the change on hover, or Chrome restyles them all */
     &::-webkit-scrollbar-button { display: none; height: 0; }
     &::-webkit-scrollbar-track { margin-top: calc(var(--p-head-h) + 4px); }                /* scrollbar below the header bar */
     /* Fade: the bottom by ::after, the sides by a mask driven by horizontal scrolling.
@@ -1016,7 +1017,7 @@ footer .tn-navmenu {
    A phone list has a <tbody> per record or detail cards, and while it loads an arrow for all details in the header. The mail list has its own phone records. */
 .td-datagrid:not(.v-mail-client__list) > section:not(:has(> table > tbody:is(.td-datagrid-rs, [data-handle]), > table > tbody > tr:first-child > td.td-datagrid-details)) {
   --p-dtab: 1;
-  &:has(> table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
+  &:has(table > thead > tr > th:last-child > a):not(:has(> table > tbody > tr[data-handle])) { --p-dtab: 0; } }
 @container style(--p-dtab: 1) {
   .td-datagrid > section > table {
     border-collapse: separate; border-spacing: 0;
@@ -1069,13 +1070,13 @@ footer .tn-navmenu {
   }
   /* Multi-row record in mail: one row bar over the whole record. tbody.td-datagrid-rs separates the records. */
   /* States written out without &, rows are many and & skips the ancestor filter */
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:hover > tr { --p-cell-state: var(--p-row-hover); --p-cell-bg: var(--p-row-hover); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):hover > tr { --p-cell-state: var(--p-row-hover); --p-cell-bg: var(--p-row-hover); }
   .td-datagrid > section > table > tbody.td-datagrid-rs + tbody.tf-active > tr { --p-cell-state: var(--p-row-active); --p-cell-bg: var(--p-row-active); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr {
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr {
     --p-cell-line: transparent; --p-cell-bline: transparent; --p-r-top: 0px; --p-r-bot: 0px; }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:first-child { --p-r-top: var(--p-row-r); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
-  .td-datagrid > section > table > tbody.td-datagrid-rs + tbody:is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr:first-child { --p-r-top: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr:last-child { --p-r-bot: var(--p-row-r); }
+  .td-datagrid > section > table > :is(tbody.td-datagrid-rs + tbody):is(:hover, .tf-active) > tr > td[rowspan]:first-child { border-bottom-left-radius: var(--p-row-r); }
 }
 /* A record held for a drag and the place for it, + W46. The application puts the classes on the element with data-handle:
    a <tr> of a full list, a <tbody> on the phone (phone.css). The text keeps its color */
