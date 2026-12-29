@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-29
+
+### Changed
+
+- The `info` color is light blue instead of violet, e.g. in a pop-up message with information, in icons, badges and event labels.
+
+### Performance
+
+- A list of several hundred rows reacts at once when the cursor enters it or a row is selected. Before, each of them took seconds with 500 rows.
+
 ## [0.1.16] - 2026-12-28
 
 ### Changed
