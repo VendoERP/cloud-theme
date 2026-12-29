@@ -67,7 +67,7 @@ export function checkSources(sources, settings, dark) {
         }
     }
 
-    // Every change of a `style` attribute, e.g. of a text field that grows with its text, restyles the page when a :has() reads the attribute
+    // Every change of the `style` or `class` attribute, e.g. a text field that grows or a selected row, restyles the page when a :has() reads the attribute
     for (const name of ThemeFiles) {
         const text = code[name];
         for (const match of text.matchAll(/:has\(/g)) {
@@ -75,8 +75,8 @@ export function checkSources(sources, settings, dark) {
             for (let depth = 1; depth && i < text.length; i++)
                 depth += (text[i] === '(') - (text[i] === ')');
             const condition = text.slice(match.index, i);
-            if (condition.includes('[style'))
-                errors.push(`${name}.css: :has() reads the style attribute: ${condition.slice(0, 90)}`);
+            if (/\[(style|class)/.test(condition))
+                errors.push(`${name}.css: :has() reads the style or class attribute: ${condition.slice(0, 90)}`);
         }
     }
 
