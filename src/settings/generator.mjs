@@ -14,7 +14,7 @@ export const Palettes = {
     vapor: [['#6f42c1', '#ea39b8', '#3cf281', '#1ba2f6', '#ffc107', '#e44c55']],
     dracula: [['#644ac9', '#635d97', '#14710a', '#036a96', '#846e15', '#cb3a2a'], ['#bd93f9', '#6272a4', '#50fa7b', '#8be9fd', '#f1fa8c', '#ff5555']],
     flatly: [['#2c3e50', '#95a5a6', '#18bc9c', '#3498db', '#f39c12', '#e74c3c']],
-    cosmo: [['#2780e3', '#373a3c', '#3fb618', '#9954bb', '#ffb020', '#ff0039']],
+    cosmo: [['#2780e3', '#373a3c', '#3fb618', '#1a9fd9', '#ffb020', '#ff0039']],   // Info is blue, in Bootswatch it is violet
     pulse: [['#593196', '#a991d4', '#13b955', '#009cdc', '#efa31d', '#fc3939']],
     united: [['#e95420', '#aea79f', '#38b44a', '#17a2b8', '#efb73e', '#df382c']],
     solar: [['#b58900', '#839496', '#2aa198', '#268bd2', '#cb4b16', '#d33682']],
